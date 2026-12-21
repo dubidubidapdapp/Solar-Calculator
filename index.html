@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SolarSpec Pro — Solar PV Sizing & Proposal Generator</title>
+  <title>SolarSpec Pro — Skyworth PV Sizing & Proposal Generator</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -13,9 +13,8 @@
       color: #0f172a;
     }
     input[type="range"] {
-      accent-color: #d97706;
+      accent-color: #0284c7;
     }
-    /* Clean Executive Print Styles */
     @media print {
       body {
         background-color: #ffffff !important;
@@ -51,7 +50,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <!-- Brand -->
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-slate-950 font-extrabold shadow-inner">
+        <div class="w-10 h-10 rounded-xl bg-sky-500 flex items-center justify-center text-slate-950 font-extrabold shadow-inner">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <circle cx="12" cy="12" r="4" />
             <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
@@ -60,9 +59,9 @@
         <div>
           <div class="flex items-center gap-2">
             <span class="font-bold text-lg tracking-tight">SolarSpec Pro</span>
-            <span class="text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold">PV Engineering & Proposal</span>
+            <span class="text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-semibold">Skyworth PV &amp; ESS Edition</span>
           </div>
-          <p class="text-xs text-slate-400">Interactive Bill-to-System Sizing & Live Quotation Engine</p>
+          <p class="text-xs text-slate-400">Skyworth QM Modules • SWH Hybrid • SW C&amp;I KTL • SWR LFP Storage</p>
         </div>
       </div>
 
@@ -82,10 +81,10 @@
 
         <!-- View Tabs -->
         <div class="inline-flex rounded-lg bg-slate-800 p-1 border border-slate-700">
-          <button id="tab-btn-calc" type="button" class="px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 transition">
+          <button id="tab-btn-calc" type="button" class="px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-sky-500 text-slate-950 transition cursor-pointer">
             1. Sizing &amp; Quote
           </button>
-          <button id="tab-btn-proposal" type="button" class="px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
+          <button id="tab-btn-proposal" type="button" class="px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer">
             2. Client Proposal
           </button>
         </div>
@@ -106,14 +105,14 @@
   <!-- ========================================================= -->
   <main id="view-calculator" class="no-print flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- TOP ROW: CLIENT DETAILS + BILLING / LOAD INPUTS -->
+    <!-- TOP ROW: CLIENT DETAILS + BILLING / kWh / LOAD INPUTS -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
       <!-- LEFT COLUMN (4 cols): Client & Site Conditions -->
       <section class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
           <h2 class="font-bold text-slate-800 text-base flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
             Client &amp; Site Profile
           </h2>
           <span class="text-xs text-slate-400 font-medium">Step 1</span>
@@ -122,32 +121,32 @@
         <div class="space-y-3">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Client / Account Name</label>
-            <input id="inp-client-name" type="text" value="Juan Dela Cruz Residence" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            <input id="inp-client-name" type="text" value="Juan Dela Cruz Residence" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Installation Address</label>
-            <input id="inp-client-address" type="text" value="Makati City, Metro Manila" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            <input id="inp-client-address" type="text" value="Makati City, Metro Manila" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Your Company Name</label>
-              <input id="inp-company-name" type="text" value="SolarSpec Energy Solutions" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+              <input id="inp-company-name" type="text" value="Skyworth Solar Partner" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Proposal Ref #</label>
-              <input id="inp-prop-ref" type="text" value="SSP-2026-104" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+              <input id="inp-prop-ref" type="text" value="SW-2026-104" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
             </div>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Prepared By / Contact Info</label>
-            <input id="inp-company-contact" type="text" value="Engineering Team • proposals@solarspec.example" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            <input id="inp-company-contact" type="text" value="Solar Engineering Team • Authorized Skyworth PV Installer" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
           </div>
         </div>
 
         <div class="pt-2 border-t border-slate-100 space-y-3">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Regional Solar Irradiance Preset</label>
-            <select id="sel-psh-preset" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:ring-2 focus:ring-amber-500 focus:outline-none">
+            <select id="sel-psh-preset" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:ring-2 focus:ring-sky-500 focus:outline-none">
               <option value="4.6">Metro Manila / Luzon (4.6 Peak Sun Hrs)</option>
               <option value="4.8">Cebu / Visayas (4.8 Peak Sun Hrs)</option>
               <option value="5.0">Davao / Mindanao (5.0 Peak Sun Hrs)</option>
@@ -161,7 +160,7 @@
           <div>
             <div class="flex justify-between text-xs font-semibold mb-1">
               <span class="text-slate-600">Peak Sun Hours (PSH)</span>
-              <span id="lbl-psh" class="text-amber-700 font-bold">4.6 hrs/day</span>
+              <span id="lbl-psh" class="text-sky-700 font-bold">4.6 hrs/day</span>
             </div>
             <input id="inp-psh" type="range" min="2.5" max="7.0" step="0.1" value="4.6" class="w-full" />
           </div>
@@ -169,62 +168,92 @@
           <div>
             <div class="flex justify-between text-xs font-semibold mb-1">
               <span class="text-slate-600">System Performance Ratio (Derating)</span>
-              <span id="lbl-derate" class="text-slate-800 font-bold">80%</span>
+              <span id="lbl-derate" class="text-slate-800 font-bold">82%</span>
             </div>
-            <input id="inp-derate" type="range" min="65" max="90" step="1" value="80" class="w-full" />
-            <p class="text-[11px] text-slate-400 mt-0.5">Accounts for heat, wiring, inverter &amp; soiling losses.</p>
+            <input id="inp-derate" type="range" min="65" max="92" step="1" value="82" class="w-full" />
+            <p class="text-[11px] text-slate-400 mt-0.5">Accounts for temperature, wiring, inverter &amp; soiling losses.</p>
           </div>
         </div>
       </section>
 
-      <!-- RIGHT COLUMN (8 cols): Monthly Billing & Savings Goal OR Load Audit -->
+      <!-- RIGHT COLUMN (8 cols): Monthly Billing / Monthly kWh / Appliance Audit -->
       <section class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
             <h2 class="font-bold text-slate-800 text-base flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-              Client Monthly Billing &amp; Desired Savings Goal
+              Client Consumption Basis &amp; Desired Savings Goal
             </h2>
-            <p class="text-xs text-slate-500">Enter the monthly electric bill and target offset to generate an engineering recommendation.</p>
+            <p class="text-xs text-slate-500">Size Residential (SWH + SWR) or C&amp;I (SW030KTL–SW125KTL) systems from Monthly Bill, Monthly kWh, or Load Audit.</p>
           </div>
 
-          <!-- Input Mode Switch -->
+          <!-- 3-Way Basis / Mode Switch -->
           <div class="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200">
-            <button id="btn-mode-bill" type="button" class="px-3 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition">
-              Monthly Bill Mode
+            <button id="btn-mode-bill" type="button" class="px-3 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition cursor-pointer">
+              Monthly Bill
             </button>
-            <button id="btn-mode-audit" type="button" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
-              Appliance Audit Mode
+            <button id="btn-mode-kwh" type="button" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              Monthly kWh
+            </button>
+            <button id="btn-mode-audit" type="button" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              Appliance Audit
             </button>
           </div>
         </div>
 
-        <!-- MODE A: MONTHLY BILLING INPUTS -->
-        <div id="panel-mode-bill" class="space-y-4">
+        <!-- MODE A: UTILITY BASIS (MONTHLY BILL OR MONTHLY kWh) -->
+        <div id="panel-mode-utility" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
-            <!-- Monthly Bill -->
-            <div class="sm:col-span-7 bg-amber-50/60 border border-amber-200 rounded-xl p-4">
-              <label class="block text-xs font-bold uppercase tracking-wider text-amber-900 mb-1">
-                Average Monthly Electric Bill (<span id="lbl-curr-bill">₱</span>)
-              </label>
-              <input id="inp-monthly-bill" type="number" min="0" step="100" value="18000" class="w-full rounded-lg border border-amber-300 bg-white px-3.5 py-2.5 text-xl font-extrabold text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-              <div id="bill-presets-container" class="flex flex-wrap gap-1.5 mt-2.5">
-                <!-- Populated dynamically per currency -->
+
+            <!-- Left Primary Input Card -->
+            <div id="utility-primary-card" class="sm:col-span-7 bg-amber-50/60 border border-amber-200 rounded-xl p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sizing Basis:</span>
+                <div class="inline-flex rounded-lg bg-white/90 p-0.5 border border-slate-200 shadow-xs">
+                  <button id="btn-basis-bill" type="button" class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500 text-slate-950 transition cursor-pointer">
+                    Monthly Bill
+                  </button>
+                  <button id="btn-basis-kwh" type="button" class="px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                    Monthly kWh
+                  </button>
+                </div>
+              </div>
+
+              <!-- Sub-panel 1: Monthly Bill Input -->
+              <div id="wrap-input-bill">
+                <label for="inp-monthly-bill" class="block text-xs font-bold uppercase tracking-wider text-amber-900 mb-1">
+                  Average Monthly Electric Bill (<span id="lbl-curr-bill">₱</span>)
+                </label>
+                <input id="inp-monthly-bill" type="number" min="0" step="100" value="18000" class="w-full rounded-lg border border-amber-300 bg-white px-3.5 py-2.5 text-xl font-extrabold text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+                <div id="bill-presets-container" class="flex flex-wrap gap-1.5 mt-2.5"></div>
+              </div>
+
+              <!-- Sub-panel 2: Monthly kWh Input -->
+              <div id="wrap-input-kwh" class="hidden">
+                <label for="inp-monthly-kwh" class="block text-xs font-bold uppercase tracking-wider text-sky-900 mb-1">
+                  Average Monthly Consumption (kWh / Month)
+                </label>
+                <div class="relative">
+                  <input id="inp-monthly-kwh" type="number" min="0" step="10" value="1155" class="w-full rounded-lg border border-sky-300 bg-white px-3.5 py-2.5 pr-16 text-xl font-extrabold text-slate-900 focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+                  <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">kWh/mo</span>
+                </div>
+                <div id="kwh-presets-container" class="flex flex-wrap gap-1.5 mt-2.5"></div>
               </div>
             </div>
 
-            <!-- Tariff & Derived kWh -->
+            <!-- Right Tariff & Derived Values Card -->
             <div class="sm:col-span-5 bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between">
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">
+                <label for="inp-tariff" class="block text-xs font-semibold text-slate-600 mb-1">
                   Utility Tariff Rate (<span id="lbl-curr-rate">₱</span> / kWh)
                 </label>
-                <input id="inp-tariff" type="number" min="0.01" step="0.01" value="15.59" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-bold text-slate-800 focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+                <input id="inp-tariff" type="number" min="0.01" step="0.01" value="15.59" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-bold text-slate-800 focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+                <p id="lbl-tariff-hint" class="text-[11px] text-slate-400 mt-1">Converts monthly bill into estimated kWh usage.</p>
               </div>
               <div class="grid grid-cols-2 gap-2 pt-3 mt-3 border-t border-slate-200">
                 <div>
-                  <span class="block text-[11px] text-slate-500">Monthly Usage</span>
-                  <span id="out-monthly-kwh" class="text-sm font-extrabold text-slate-900">1,155 kWh</span>
+                  <span id="lbl-derived-primary" class="block text-[11px] text-slate-500">Monthly Usage</span>
+                  <span id="out-derived-primary" class="text-sm font-extrabold text-slate-900">1,155 kWh</span>
                 </div>
                 <div>
                   <span class="block text-[11px] text-slate-500">Daily Average</span>
@@ -232,10 +261,11 @@
                 </div>
               </div>
             </div>
+
           </div>
         </div>
 
-        <!-- MODE B: APPLIANCE LOAD AUDIT (Hidden by default) -->
+        <!-- MODE B: APPLIANCE LOAD AUDIT -->
         <div id="panel-mode-audit" class="hidden space-y-3">
           <div class="overflow-x-auto border border-slate-200 rounded-xl">
             <table class="w-full text-left border-collapse text-xs">
@@ -267,19 +297,19 @@
           <div id="audit-summary-bar" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
         </div>
 
-        <!-- SAVINGS GOAL & LOAD PROFILE CONTROLS (Shared across both modes) -->
+        <!-- SAVINGS GOAL & LOAD PROFILE CONTROLS -->
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-2 border-t border-slate-100">
           <!-- Desired Savings Goal Slider -->
           <div class="md:col-span-5 bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-900">Desired Bill Savings Goal</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-900">Desired Savings / Offset Goal</span>
               <span id="lbl-savings-goal" class="text-lg font-extrabold text-emerald-700">80%</span>
             </div>
             <input id="inp-savings-goal" type="range" min="10" max="100" step="5" value="80" class="w-full accent-emerald-600" />
             <div class="flex justify-between text-[11px] text-emerald-800/80 mt-1">
-              <span>Partial Daytime (30%)</span>
+              <span>Daytime (30%)</span>
               <span>High Offset (80%)</span>
-              <span>Near-Zero Bill (100%)</span>
+              <span>Full Offset (100%)</span>
             </div>
           </div>
 
@@ -290,11 +320,11 @@
                 <span class="text-slate-600">Daytime Load Usage (8am–4pm)</span>
                 <span id="lbl-daytime-pct" class="font-bold text-slate-900">45%</span>
               </div>
-              <input id="inp-daytime-pct" type="range" min="15" max="85" step="5" value="45" class="w-full" />
+              <input id="inp-daytime-pct" type="range" min="15" max="90" step="5" value="45" class="w-full" />
             </div>
             <div class="flex items-center justify-between pt-1 border-t border-slate-200">
               <label class="inline-flex items-center gap-2 cursor-pointer">
-                <input id="chk-net-metering" type="checkbox" checked class="rounded text-amber-600 focus:ring-amber-500 w-4 h-4" />
+                <input id="chk-net-metering" type="checkbox" checked class="rounded text-sky-600 focus:ring-sky-500 w-4 h-4" />
                 <span class="text-xs font-semibold text-slate-700">Net Metering Export</span>
               </label>
               <div id="wrap-export-credit" class="flex items-center gap-1">
@@ -309,7 +339,7 @@
           <div class="md:col-span-3 bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
             <div>
               <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Est. Peak Load (kW)</label>
-              <input id="inp-peak-load" type="number" min="0.5" max="200" step="0.5" value="4.5" class="w-full rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-900" />
+              <input id="inp-peak-load" type="number" min="0.5" max="1000" step="0.5" value="4.5" class="w-full rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-900" />
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Target Backup Hours</label>
@@ -320,67 +350,77 @@
       </section>
     </div>
 
-    <!-- RECOMMENDED SYSTEM BANNER -->
-    <section class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white rounded-2xl p-4 sm:p-5 shadow-md flex flex-wrap items-center justify-between gap-4">
-      <div class="space-y-1">
-        <div class="flex items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500 text-slate-950">Recommended System</span>
-          <span id="badge-sync-status" class="text-xs text-emerald-300 font-medium">✓ Active hardware matches recommendation</span>
+    <!-- RECOMMENDED SKYWORTH SYSTEM BANNER -->
+    <section class="bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 text-white rounded-2xl p-4 sm:p-5 shadow-md flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1 max-w-4xl">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-400 text-slate-950">Skyworth Recommended System</span>
+          <span id="badge-sync-status" class="text-xs text-emerald-300 font-medium">✓ Active hardware matches Skyworth datasheet recommendation</span>
         </div>
         <p id="rec-summary-text" class="text-sm sm:text-base font-semibold text-slate-100">
-          Calculating optimal PV, Inverter &amp; Battery sizing...
+          Calculating Skyworth PV, Inverter &amp; SWR Battery configuration...
         </p>
       </div>
-      <button id="btn-apply-suggested" type="button" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow transition cursor-pointer">
-        Apply Suggested System
+      <button id="btn-apply-suggested" type="button" class="px-4 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs sm:text-sm shadow transition cursor-pointer">
+        Apply Suggested Skyworth Setup
       </button>
     </section>
 
     <!-- ========================================================= -->
-    <!-- INTERACTIVE HARDWARE CUSTOMIZER (PANELS, INVERTER, BATT)  -->
+    <!-- INTERACTIVE SKYWORTH HARDWARE CUSTOMIZER                  -->
     <!-- ========================================================= -->
     <section class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="font-bold text-slate-800 text-lg">Interactive Hardware Customizer</h2>
-        <p class="text-xs text-slate-500">Every change to wattage, panel count, inverter, or battery updates your savings, engineering checks &amp; quotation below.</p>
+        <h2 class="font-bold text-slate-800 text-lg">Skyworth Equipment Customizer</h2>
+        <p class="text-xs text-slate-500">Select exact Skyworth models or enter custom specs — every adjustment updates savings, string diagnostics &amp; BOM pricing.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
 
-        <!-- 1. SOLAR PANELS CARD -->
+        <!-- 1. SKYWORTH SOLAR PV MODULES CARD -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="font-bold text-slate-800 flex items-center gap-2">
                 <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-xs">PV</span>
-                Solar Panels
+                Skyworth PV Modules
               </h3>
               <span id="badge-rec-panels" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Suggested</span>
             </div>
 
-            <!-- Panel Wattage Presets + Input -->
+            <!-- Skyworth PV Model Dropdown -->
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1.5">Module Wattage (Wp)</label>
-              <div id="panel-watt-presets" class="flex flex-wrap gap-1.5 mb-2">
-                <button type="button" data-watt="450" class="watt-btn px-2.5 py-1 rounded-md text-xs font-semibold border">450W</button>
-                <button type="button" data-watt="550" class="watt-btn px-2.5 py-1 rounded-md text-xs font-semibold border">550W</button>
-                <button type="button" data-watt="585" class="watt-btn px-2.5 py-1 rounded-md text-xs font-semibold border">585W</button>
-                <button type="button" data-watt="620" class="watt-btn px-2.5 py-1 rounded-md text-xs font-semibold border">620W</button>
-                <button type="button" data-watt="650" class="watt-btn px-2.5 py-1 rounded-md text-xs font-semibold border">650W</button>
+              <label for="sel-panel-model" class="block text-xs font-semibold text-slate-600 mb-1">Skyworth Module Model</label>
+              <select id="sel-panel-model" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold bg-slate-50 text-slate-900 focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                <!-- Populated from SKYWORTH_PANELS -->
+              </select>
+            </div>
+
+            <!-- Quick Wattage Presets + Custom Wattage -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Quick Wattage Select / Manual Wp</label>
+              <div id="panel-watt-presets" class="flex flex-wrap gap-1 mb-2">
+                <button type="button" data-pmodel="QM210R-620" class="watt-btn px-2 py-1 rounded-md text-[11px] font-semibold border">620W</button>
+                <button type="button" data-pmodel="QM210R-640" class="watt-btn px-2 py-1 rounded-md text-[11px] font-semibold border">640W</button>
+                <button type="button" data-pmodel="QM192-650" class="watt-btn px-2 py-1 rounded-md text-[11px] font-semibold border">650W</button>
+                <button type="button" data-pmodel="QM192-670" class="watt-btn px-2 py-1 rounded-md text-[11px] font-semibold border">670W</button>
+                <button type="button" data-pmodel="QM192-685" class="watt-btn px-2 py-1 rounded-md text-[11px] font-semibold border">685W</button>
+                <button type="button" data-pmodel="QM210N-710" class="watt-btn px-2 py-1 rounded-md text-[11px] font-semibold border">710W</button>
+                <button type="button" data-pmodel="QM210N-730" class="watt-btn px-2 py-1 rounded-md text-[11px] font-semibold border">730W</button>
               </div>
               <div class="flex items-center gap-2">
-                <input id="inp-panel-watt" type="number" min="100" max="1000" step="5" value="585" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-900" />
+                <input id="inp-panel-watt" type="number" min="100" max="1000" step="5" value="620" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-900" />
                 <span class="text-xs font-semibold text-slate-500">Watts</span>
               </div>
             </div>
 
             <!-- Panel Quantity Stepper -->
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1.5">Number of Solar Panels</label>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Number of Solar Panels</label>
               <div class="flex items-center gap-2">
-                <button id="btn-panel-dec" type="button" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 font-extrabold text-lg text-slate-700">−</button>
-                <input id="inp-panel-qty" type="number" min="0" max="2000" step="1" value="14" class="flex-1 text-center rounded-lg border border-slate-300 py-2 text-lg font-extrabold text-slate-900" />
-                <button id="btn-panel-inc" type="button" class="w-10 h-10 rounded-lg bg-amber-500 hover:bg-amber-400 font-extrabold text-lg text-slate-950">+</button>
+                <button id="btn-panel-dec" type="button" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 font-extrabold text-lg text-slate-700 cursor-pointer">−</button>
+                <input id="inp-panel-qty" type="number" min="0" max="5000" step="1" value="13" class="flex-1 text-center rounded-lg border border-slate-300 py-2 text-lg font-extrabold text-slate-900" />
+                <button id="btn-panel-inc" type="button" class="w-10 h-10 rounded-lg bg-amber-500 hover:bg-amber-400 font-extrabold text-lg text-slate-950 cursor-pointer">+</button>
               </div>
             </div>
           </div>
@@ -388,52 +428,53 @@
           <div id="hw-panel-stats" class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-xs space-y-1.5"></div>
         </div>
 
-        <!-- 2. SOLAR INVERTER CARD -->
+        <!-- 2. SKYWORTH SOLAR INVERTER CARD -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="font-bold text-slate-800 flex items-center gap-2">
-                <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-extrabold text-xs">AC</span>
-                Solar Inverter
+                <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center font-extrabold text-xs">AC</span>
+                Skyworth Inverter
               </h3>
               <span id="badge-rec-inv" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Suggested</span>
             </div>
 
-            <!-- System Type -->
+            <!-- System Architecture -->
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1.5">Inverter Architecture</label>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">System Architecture</label>
               <div id="inv-type-btns" class="grid grid-cols-3 gap-1.5">
-                <button type="button" data-arch="Hybrid" class="arch-btn py-1.5 px-2 rounded-lg text-xs font-bold border">Hybrid</button>
-                <button type="button" data-arch="Grid-Tied" class="arch-btn py-1.5 px-2 rounded-lg text-xs font-bold border">Grid-Tied</button>
-                <button type="button" data-arch="Off-Grid" class="arch-btn py-1.5 px-2 rounded-lg text-xs font-bold border">Off-Grid</button>
+                <button type="button" data-arch="Hybrid" class="arch-btn py-1.5 px-2 rounded-lg text-xs font-bold border">Hybrid (SWH)</button>
+                <button type="button" data-arch="Grid-Tied" class="arch-btn py-1.5 px-2 rounded-lg text-xs font-bold border">Grid-Tied (SW)</button>
+                <button type="button" data-arch="Off-Grid" class="arch-btn py-1.5 px-2 rounded-lg text-xs font-bold border">Off-Grid (SWH)</button>
               </div>
             </div>
 
-            <!-- Unit kW Presets + Input -->
+            <!-- Skyworth Inverter Model Dropdown -->
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1.5">Inverter Unit Size (kW AC)</label>
-              <div id="inv-kw-presets" class="flex flex-wrap gap-1.5 mb-2">
-                <button type="button" data-kw="3" class="invkw-btn px-2 py-1 rounded-md text-xs font-semibold border">3kW</button>
-                <button type="button" data-kw="5" class="invkw-btn px-2 py-1 rounded-md text-xs font-semibold border">5kW</button>
-                <button type="button" data-kw="6" class="invkw-btn px-2 py-1 rounded-md text-xs font-semibold border">6kW</button>
-                <button type="button" data-kw="8" class="invkw-btn px-2 py-1 rounded-md text-xs font-semibold border">8kW</button>
-                <button type="button" data-kw="10" class="invkw-btn px-2 py-1 rounded-md text-xs font-semibold border">10kW</button>
-                <button type="button" data-kw="12" class="invkw-btn px-2 py-1 rounded-md text-xs font-semibold border">12kW</button>
-                <button type="button" data-kw="15" class="invkw-btn px-2 py-1 rounded-md text-xs font-semibold border">15kW</button>
+              <label for="sel-inv-model" class="block text-xs font-semibold text-slate-600 mb-1">Skyworth Inverter Model</label>
+              <select id="sel-inv-model" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold bg-slate-50 text-slate-900 focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                <!-- Populated dynamically based on architecture -->
+              </select>
+            </div>
+
+            <!-- Quick kW Pills + Manual Unit kW -->
+            <div>
+              <div id="inv-kw-presets" class="flex flex-wrap gap-1 mb-2">
+                <!-- Populated dynamically for SWH (3–12kW) or SW KTL (30–125kW) -->
               </div>
               <div class="flex items-center gap-2">
-                <input id="inp-inv-kw" type="number" min="1" max="500" step="0.5" value="8" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-900" />
+                <input id="inp-inv-kw" type="number" min="1" max="500" step="0.1" value="8" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-900" />
                 <span class="text-xs font-semibold text-slate-500">kW / unit</span>
               </div>
             </div>
 
             <!-- Inverter Qty -->
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1.5">Inverter Quantity (Parallel)</label>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Inverter Quantity (Parallel)</label>
               <div class="flex items-center gap-2">
-                <button id="btn-inv-dec" type="button" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 font-extrabold text-lg text-slate-700">−</button>
+                <button id="btn-inv-dec" type="button" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 font-extrabold text-lg text-slate-700 cursor-pointer">−</button>
                 <input id="inp-inv-qty" type="number" min="1" max="50" step="1" value="1" class="flex-1 text-center rounded-lg border border-slate-300 py-2 text-lg font-extrabold text-slate-900" />
-                <button id="btn-inv-inc" type="button" class="w-10 h-10 rounded-lg bg-blue-600 hover:bg-blue-500 font-extrabold text-lg text-white">+</button>
+                <button id="btn-inv-inc" type="button" class="w-10 h-10 rounded-lg bg-sky-600 hover:bg-sky-500 font-extrabold text-lg text-white cursor-pointer">+</button>
               </div>
             </div>
           </div>
@@ -441,48 +482,49 @@
           <div id="hw-inv-stats" class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-xs space-y-1.5"></div>
         </div>
 
-        <!-- 3. BATTERY STORAGE CARD -->
+        <!-- 3. SKYWORTH LFP BATTERY STORAGE CARD -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="font-bold text-slate-800 flex items-center gap-2">
                 <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-xs">ESS</span>
-                Battery Storage
+                Skyworth LFP Battery
               </h3>
               <span id="badge-rec-batt" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Suggested</span>
             </div>
 
-            <!-- Chemistry -->
+            <!-- Skyworth Battery Model Dropdown -->
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1.5">Battery Chemistry</label>
-              <select id="sel-batt-chem" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-bold bg-slate-50 text-slate-800">
-                <option value="LiFePO4">LiFePO4 Lithium (90% DoD • 6,000 Cycles)</option>
-                <option value="AGM">Lead-Acid / Tubular AGM (50% DoD • 1,200 Cycles)</option>
+              <label for="sel-batt-model" class="block text-xs font-semibold text-slate-600 mb-1">Skyworth Storage Battery Model</label>
+              <select id="sel-batt-model" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold bg-slate-50 text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <!-- Populated from SKYWORTH_BATTERIES -->
               </select>
             </div>
 
-            <!-- Module kWh Presets -->
+            <!-- Module kWh Quick Buttons -->
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1.5">Module Capacity (kWh)</label>
-              <div id="batt-kwh-presets" class="flex flex-wrap gap-1.5 mb-2">
-                <button type="button" data-kwh="5.12" class="battkwh-btn px-2 py-1 rounded-md text-xs font-semibold border">5.12</button>
-                <button type="button" data-kwh="10.24" class="battkwh-btn px-2 py-1 rounded-md text-xs font-semibold border">10.24</button>
-                <button type="button" data-kwh="14.33" class="battkwh-btn px-2 py-1 rounded-md text-xs font-semibold border">14.33</button>
-                <button type="button" data-kwh="15.36" class="battkwh-btn px-2 py-1 rounded-md text-xs font-semibold border">15.36</button>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Quick Model Select / Unit Capacity (kWh)</label>
+              <div id="batt-kwh-presets" class="grid grid-cols-3 gap-1.5 mb-2">
+                <button type="button" data-bmodel="SWR5.12" class="battkwh-btn px-2 py-1.5 rounded-md text-[11px] font-bold border">SWR 5.12 kWh</button>
+                <button type="button" data-bmodel="SWR10.49" class="battkwh-btn px-2 py-1.5 rounded-md text-[11px] font-bold border">SWR 10.49 kWh</button>
+                <button type="button" data-bmodel="SWR16.07" class="battkwh-btn px-2 py-1.5 rounded-md text-[11px] font-bold border">SWR 16.07 kWh</button>
               </div>
               <div class="flex items-center gap-2">
-                <input id="inp-batt-kwh" type="number" min="1" max="200" step="0.01" value="10.24" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-900" />
+                <input id="inp-batt-kwh" type="number" min="1" max="200" step="0.01" value="10.49" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-900" />
                 <span class="text-xs font-semibold text-slate-500">kWh / unit</span>
               </div>
             </div>
 
-            <!-- Battery Qty -->
+            <!-- Battery Qty (1-16 parallel per Skyworth datasheet) -->
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1.5">Battery Module Quantity</label>
+              <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1">
+                <span>Battery Quantity (Parallel)</span>
+                <span class="text-[11px] text-slate-400">Max 16 parallel</span>
+              </div>
               <div class="flex items-center gap-2">
-                <button id="btn-batt-dec" type="button" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 font-extrabold text-lg text-slate-700">−</button>
-                <input id="inp-batt-qty" type="number" min="0" max="100" step="1" value="1" class="flex-1 text-center rounded-lg border border-slate-300 py-2 text-lg font-extrabold text-slate-900" />
-                <button id="btn-batt-inc" type="button" class="w-10 h-10 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-extrabold text-lg text-white">+</button>
+                <button id="btn-batt-dec" type="button" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 font-extrabold text-lg text-slate-700 cursor-pointer">−</button>
+                <input id="inp-batt-qty" type="number" min="0" max="64" step="1" value="1" class="flex-1 text-center rounded-lg border border-slate-300 py-2 text-lg font-extrabold text-slate-900" />
+                <button id="btn-batt-inc" type="button" class="w-10 h-10 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-extrabold text-lg text-white cursor-pointer">+</button>
               </div>
             </div>
           </div>
@@ -494,11 +536,11 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- LIVE BILL SAVINGS ACHIEVED & ENGINEERING DIAGNOSTICS      -->
+    <!-- LIVE BILL SAVINGS ACHIEVED & SKYWORTH DIAGNOSTICS         -->
     <!-- ========================================================= -->
     <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-        <h2 class="font-bold text-slate-800 text-base">Achieved Monthly Savings &amp; Engineering Diagnostics</h2>
+        <h2 class="font-bold text-slate-800 text-base">Achieved Monthly Offset &amp; Skyworth Datasheet Diagnostics</h2>
         <span id="goal-progress-label" class="text-xs font-bold text-emerald-700">Achieved vs. Goal</span>
       </div>
 
@@ -510,7 +552,7 @@
       <!-- Before / After Bill Cards -->
       <div id="savings-comparison-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
-      <!-- 4 Engineering Checks -->
+      <!-- 4 Datasheet Engineering Checks -->
       <div id="diagnostics-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2"></div>
     </section>
 
@@ -522,10 +564,10 @@
       <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
-            <h2 class="font-bold text-slate-800 text-base">Live Itemized Quotation (Bill of Materials)</h2>
-            <p class="text-xs text-slate-500">Quantities sync automatically with hardware above. Edit any unit price to match your supplier rates.</p>
+            <h2 class="font-bold text-slate-800 text-base">Live Skyworth Itemized Quotation (Bill of Materials)</h2>
+            <p class="text-xs text-slate-500">Model numbers &amp; quantities sync automatically. Edit any unit price to match your dealer cost sheet.</p>
           </div>
-          <button id="btn-reset-prices" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          <button id="btn-reset-prices" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
             Reset Default Pricing
           </button>
         </div>
@@ -534,7 +576,7 @@
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
-                <th class="py-2 pr-2">Item &amp; Specification</th>
+                <th class="py-2 pr-2">Skyworth Equipment &amp; Specification</th>
                 <th class="py-2 px-2 text-center w-16">Qty</th>
                 <th class="py-2 px-2 text-right w-32">Unit Price</th>
                 <th class="py-2 pl-2 text-right w-32">Line Total</th>
@@ -562,10 +604,10 @@
 
         <!-- Proposal Terms -->
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Warranty, Payment Milestones &amp; Proposal Notes</label>
-          <textarea id="inp-terms" rows="3" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-700 focus:ring-2 focus:ring-amber-500 focus:outline-none">• Warranties: 25-Year Linear Performance Warranty on Tier-1 Solar PV Modules; 5-to-10-Year Manufacturer Warranty on Inverter & LiFePO4 Battery; 2-Year Workmanship Warranty.
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Skyworth Warranties, Payment Milestones &amp; Proposal Notes</label>
+          <textarea id="inp-terms" rows="3" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-700 focus:ring-2 focus:ring-sky-500 focus:outline-none">• Skyworth Warranties: 15-Year Product Warranty & 30-Year Linear Power Output Warranty (0.4%/yr annual degradation) on Skyworth Bifacial Dual-Glass PV Modules; Manufacturer Warranty on Skyworth Inverter & SWR 6,000-Cycle LFP Storage Battery; 2-Year Installation Workmanship Warranty.
 • Payment Milestones: 50% Downpayment upon Contract Signing, 40% upon Equipment Delivery on Site, 10% upon Testing & Commissioning.
-• Quotation Validity: 15 calendar days from proposal date. Net Metering processing fees (if applicable) billed at cost.</textarea>
+• Quotation Validity: 15 calendar days from proposal date. Utility Net Metering & permitting fees (if applicable) billed at cost.</textarea>
         </div>
       </div>
 
@@ -579,7 +621,7 @@
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">25-Year Cumulative Net Cash Flow</h3>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">25-Year Cumulative Net Cash Flow (0.4%/yr PV Degradation)</h3>
           <div id="chart-cashflow-calc" class="w-full"></div>
         </div>
       </div>
@@ -591,25 +633,85 @@
   <!-- VIEW 2: PRINT-READY EXECUTIVE CLIENT PROPOSAL             -->
   <!-- ========================================================= -->
   <section id="view-proposal" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6">
-    <div id="proposal-content" class="proposal-sheet bg-white rounded-2xl border border-slate-200 shadow-lg p-6 sm:p-10 space-y-6">
-      <!-- Populated dynamically -->
-    </div>
+    <div id="proposal-content" class="proposal-sheet bg-white rounded-2xl border border-slate-200 shadow-lg p-6 sm:p-10 space-y-6"></div>
   </section>
 
   <!-- ========================================================= -->
-  <!-- APPLICATION LOGIC                                         -->
+  <!-- APPLICATION LOGIC & SKYWORTH DATASHEET CATALOG            -->
   <!-- ========================================================= -->
   <script>
     (function () {
-      // Currency configurations (PHP rate grounded on Meralco Dec 2026 residential tariff ~15.59/kWh)
+      // =========================================================
+      // 1. SKYWORTH TECHNICAL DATASHEET CATALOGS
+      // =========================================================
+
+      // Skyworth Bifacial Dual-Glass N-Type PV Modules (QM210R, QM192, QM210N)
+      const SKYWORTH_PANELS = [
+        // QM210R THCD-xxx-66 Series (132 cells, 2382x1134x30mm = 2.701 m², 32.5kg)
+        { id: 'QM210R-620', series: 'QM210R (620W–640W)', model: 'QM210R THCD-620-66', watt: 620, eff: 23.0, vmp: 41.40, imp: 14.99, voc: 49.60, isc: 15.91, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.5, cells: '132 (66×2) N-Type Bifacial Dual-Glass' },
+        { id: 'QM210R-625', series: 'QM210R (620W–640W)', model: 'QM210R THCD-625-66', watt: 625, eff: 23.2, vmp: 41.70, imp: 15.00, voc: 49.90, isc: 15.92, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.5, cells: '132 (66×2) N-Type Bifacial Dual-Glass' },
+        { id: 'QM210R-630', series: 'QM210R (620W–640W)', model: 'QM210R THCD-630-66', watt: 630, eff: 23.4, vmp: 42.00, imp: 15.01, voc: 50.20, isc: 15.93, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.5, cells: '132 (66×2) N-Type Bifacial Dual-Glass' },
+        { id: 'QM210R-635', series: 'QM210R (620W–640W)', model: 'QM210R THCD-635-66', watt: 635, eff: 23.6, vmp: 42.30, imp: 15.02, voc: 50.50, isc: 15.94, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.5, cells: '132 (66×2) N-Type Bifacial Dual-Glass' },
+        { id: 'QM210R-640', series: 'QM210R (620W–640W)', model: 'QM210R THCD-640-66', watt: 640, eff: 23.7, vmp: 42.60, imp: 15.03, voc: 50.80, isc: 15.95, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.5, cells: '132 (66×2) N-Type Bifacial Dual-Glass' },
+
+        // QM192 AFCD-xxx-72 Series (144 cells, 2382x1134x30mm = 2.701 m², 32.2kg, Fire Class A)
+        { id: 'QM192-650', series: 'QM192 (650W–685W)', model: 'QM192 AFCD-650-72', watt: 650, eff: 24.1, vmp: 45.30, imp: 14.35, voc: 54.00, isc: 15.06, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.2, cells: '144 (72×2) Bifacial Dual-Glass • Class A' },
+        { id: 'QM192-655', series: 'QM192 (650W–685W)', model: 'QM192 AFCD-655-72', watt: 655, eff: 24.2, vmp: 45.40, imp: 14.43, voc: 54.10, isc: 15.12, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.2, cells: '144 (72×2) Bifacial Dual-Glass • Class A' },
+        { id: 'QM192-660', series: 'QM192 (650W–685W)', model: 'QM192 AFCD-660-72', watt: 660, eff: 24.4, vmp: 45.50, imp: 14.51, voc: 54.20, isc: 15.18, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.2, cells: '144 (72×2) Bifacial Dual-Glass • Class A' },
+        { id: 'QM192-665', series: 'QM192 (650W–685W)', model: 'QM192 AFCD-665-72', watt: 665, eff: 24.6, vmp: 45.60, imp: 14.59, voc: 54.40, isc: 15.24, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.2, cells: '144 (72×2) Bifacial Dual-Glass • Class A' },
+        { id: 'QM192-670', series: 'QM192 (650W–685W)', model: 'QM192 AFCD-670-72', watt: 670, eff: 24.8, vmp: 45.70, imp: 14.67, voc: 54.60, isc: 15.30, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.2, cells: '144 (72×2) Bifacial Dual-Glass • Class A' },
+        { id: 'QM192-675', series: 'QM192 (650W–685W)', model: 'QM192 AFCD-675-72', watt: 675, eff: 25.0, vmp: 45.80, imp: 14.74, voc: 54.80, isc: 15.36, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.2, cells: '144 (72×2) Bifacial Dual-Glass • Class A' },
+        { id: 'QM192-680', series: 'QM192 (650W–685W)', model: 'QM192 AFCD-680-72', watt: 680, eff: 25.2, vmp: 45.90, imp: 14.82, voc: 55.00, isc: 15.42, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.2, cells: '144 (72×2) Bifacial Dual-Glass • Class A' },
+        { id: 'QM192-685', series: 'QM192 (650W–685W)', model: 'QM192 AFCD-685-72', watt: 685, eff: 25.4, vmp: 46.00, imp: 14.90, voc: 55.20, isc: 15.48, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.2, cells: '144 (72×2) Bifacial Dual-Glass • Class A' },
+
+        // QM210N THCD-xxx-66 Series (132 cells, 2384x1303x33mm = 3.106 m², 37.9kg)
+        { id: 'QM210N-710', series: 'QM210N (710W–730W)', model: 'QM210N THCD-710-66', watt: 710, eff: 22.9, vmp: 40.90, imp: 17.36, voc: 49.00, isc: 18.40, dim: '2384×1303×33 mm', areaM2: 3.106, weightKg: 37.9, cells: '132 (66×2) Large-Format Bifacial Dual-Glass' },
+        { id: 'QM210N-715', series: 'QM210N (710W–730W)', model: 'QM210N THCD-715-66', watt: 715, eff: 23.1, vmp: 41.10, imp: 17.40, voc: 49.20, isc: 18.44, dim: '2384×1303×33 mm', areaM2: 3.106, weightKg: 37.9, cells: '132 (66×2) Large-Format Bifacial Dual-Glass' },
+        { id: 'QM210N-720', series: 'QM210N (710W–730W)', model: 'QM210N THCD-720-66', watt: 720, eff: 23.2, vmp: 41.30, imp: 17.44, voc: 49.40, isc: 18.49, dim: '2384×1303×33 mm', areaM2: 3.106, weightKg: 37.9, cells: '132 (66×2) Large-Format Bifacial Dual-Glass' },
+        { id: 'QM210N-725', series: 'QM210N (710W–730W)', model: 'QM210N THCD-725-66', watt: 725, eff: 23.4, vmp: 41.50, imp: 17.48, voc: 49.60, isc: 18.53, dim: '2384×1303×33 mm', areaM2: 3.106, weightKg: 37.9, cells: '132 (66×2) Large-Format Bifacial Dual-Glass' },
+        { id: 'QM210N-730', series: 'QM210N (710W–730W)', model: 'QM210N THCD-730-66', watt: 730, eff: 23.6, vmp: 41.70, imp: 17.52, voc: 49.80, isc: 18.57, dim: '2384×1303×33 mm', areaM2: 3.106, weightKg: 37.9, cells: '132 (66×2) Large-Format Bifacial Dual-Glass' }
+      ];
+
+      // Skyworth SWH Single-Phase 48V Hybrid Inverters (3.0kW – 12.0kW)
+      const SKYWORTH_HYBRID_INVERTERS = [
+        { id: 'SWH3000L-S1-G2', model: 'SWH3000L-S1-G2', kw: 3.0, maxAcKw: 3.3, maxPvKw: 6.0, maxDcV: 600, mpptRange: '60–550V', mppts: 1, strings: 1, battMaxA: 70, battDischgKw: 3.3, surgeKva10s: 6.0, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 14.5, ip: 'IP66' },
+        { id: 'SWH3600L-S1-G2', model: 'SWH3600L-S1-G2', kw: 3.6, maxAcKw: 3.96, maxPvKw: 7.2, maxDcV: 600, mpptRange: '60–550V', mppts: 2, strings: 2, battMaxA: 90, battDischgKw: 3.96, surgeKva10s: 7.2, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 15.5, ip: 'IP66' },
+        { id: 'SWH5000L-S1-G2', model: 'SWH5000L-S1-G2', kw: 5.0, maxAcKw: 5.5, maxPvKw: 10.0, maxDcV: 600, mpptRange: '60–550V', mppts: 2, strings: 2, battMaxA: 120, battDischgKw: 5.0, surgeKva10s: 10.0, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 15.5, ip: 'IP66' },
+        { id: 'SWH6000L-S1-G2', model: 'SWH6000L-S1-G2', kw: 6.0, maxAcKw: 6.6, maxPvKw: 12.0, maxDcV: 600, mpptRange: '60–550V', mppts: 2, strings: 2, battMaxA: 140, battDischgKw: 6.6, surgeKva10s: 12.0, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 15.5, ip: 'IP66' },
+        { id: 'SWH8000L-S1-G2', model: 'SWH8000L-S1-G2', kw: 8.0, maxAcKw: 8.8, maxPvKw: 16.0, maxDcV: 600, mpptRange: '60–550V', mppts: 2, strings: 3, battMaxA: 160, battDischgKw: 8.8, surgeKva10s: 16.0, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 27.0, ip: 'IP66' },
+        { id: 'SWH010KL-S1-G2', model: 'SWH010KL-S1-G2', kw: 10.0, maxAcKw: 11.0, maxPvKw: 20.0, maxDcV: 600, mpptRange: '60–550V', mppts: 2, strings: 4, battMaxA: 200, battDischgKw: 11.0, surgeKva10s: 20.0, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 29.0, ip: 'IP66' },
+        { id: 'SWH012KL-S1-G2', model: 'SWH012KL-S1-G2', kw: 12.0, maxAcKw: 13.2, maxPvKw: 24.0, maxDcV: 600, mpptRange: '60–550V', mppts: 2, strings: 4, battMaxA: 240, battDischgKw: 13.2, surgeKva10s: 24.0, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 29.0, ip: 'IP66' }
+      ];
+
+      // Skyworth SW Three-Phase C&I On-Grid Inverters (30kW – 125kW)
+      const SKYWORTH_GRID_INVERTERS = [
+        { id: 'SW030KTL-T1-G2', model: 'SW030KTL-T1-G2', kw: 30.0, maxAcKw: 33.0, maxPvKw: 45.0, maxDcV: 1100, mpptRange: '140–1000V', mppts: 2, strings: 4, phase: '3-Phase 220/380V, 230/400V', eff: 98.6, weightKg: 21.1, ip: 'IP66' },
+        { id: 'SW040KTL-T1-G2', model: 'SW040KTL-T1-G2', kw: 40.0, maxAcKw: 40.0, maxPvKw: 60.0, maxDcV: 1100, mpptRange: '140–1000V', mppts: 3, strings: 6, phase: '3-Phase 220/380V, 230/400V', eff: 98.6, weightKg: 28.0, ip: 'IP66' },
+        { id: 'SW050KTL-T1-G2', model: 'SW050KTL-T1-G2', kw: 50.0, maxAcKw: 50.0, maxPvKw: 75.0, maxDcV: 1100, mpptRange: '140–1000V', mppts: 4, strings: 8, phase: '3-Phase 220/380V, 230/400V', eff: 98.7, weightKg: 33.0, ip: 'IP66' },
+        { id: 'SW075KTL-T1-L-G2', model: 'SW075KTL-T1-L-G2', kw: 75.0, maxAcKw: 75.0, maxPvKw: 112.5, maxDcV: 800, mpptRange: '180–800V', mppts: 8, strings: 16, phase: '3-Phase 127/220V (Low-Voltage)', eff: 98.8, weightKg: 88.0, ip: 'IP66' },
+        { id: 'SW100KTL-T1-G2', model: 'SW100KTL-T1-G2', kw: 100.0, maxAcKw: 110.0, maxPvKw: 150.0, maxDcV: 1100, mpptRange: '180–1000V', mppts: 8, strings: 16, phase: '3-Phase 220/380V, 230/400V', eff: 98.8, weightKg: 85.0, ip: 'IP66' },
+        { id: 'SW110KTL-T1-G2', model: 'SW110KTL-T1-G2', kw: 110.0, maxAcKw: 121.0, maxPvKw: 165.0, maxDcV: 1100, mpptRange: '180–1000V', mppts: 10, strings: 20, phase: '3-Phase 220/380V, 230/400V', eff: 98.8, weightKg: 88.0, ip: 'IP66' },
+        { id: 'SW125KTL-T1-G2', model: 'SW125KTL-T1-G2', kw: 125.0, maxAcKw: 137.5, maxPvKw: 187.5, maxDcV: 1100, mpptRange: '180–1000V', mppts: 10, strings: 20, phase: '3-Phase 220/380V, 230/400V', eff: 99.0, weightKg: 88.0, ip: 'IP66' }
+      ];
+
+      // Skyworth SWR 51.2V LFP Storage Batteries (5.12kWh – 16.07kWh)
+      const SKYWORTH_BATTERIES = [
+        { id: 'SWR5.12', model: 'SWR5.12-L2-SW-SA', kwh: 5.12, voltage: 51.2, ah: 100, chem: 'LiFePO4', cycles: 6000, maxParallel: 16, stdA: 50, maxA: 100, peakA3s: 120, weightKg: 44, dim: '646×399×150 mm', dod: 0.90, rtEff: 0.93 },
+        { id: 'SWR10.49', model: 'SWR10.49-L2-SW-SA', kwh: 10.49, voltage: 51.2, ah: 205, chem: 'LiFePO4', cycles: 6000, maxParallel: 16, stdA: 100, maxA: 200, peakA3s: 240, weightKg: 88, dim: '690×436×256 mm', dod: 0.90, rtEff: 0.93 },
+        { id: 'SWR16.07', model: 'SWR16.07-L2-SW-SA', kwh: 16.07, voltage: 51.2, ah: 314, chem: 'LiFePO4', cycles: 6000, maxParallel: 16, stdA: 150, maxA: 200, peakA3s: 240, weightKg: 127, dim: '839×432×270 mm', dod: 0.90, rtEff: 0.93 },
+        { id: 'CUSTOM-AGM', model: '48V Lead-Acid / Tubular Bank', kwh: 4.80, voltage: 48.0, ah: 100, chem: 'Lead-Acid', cycles: 1200, maxParallel: 16, stdA: 20, maxA: 40, peakA3s: 60, weightKg: 130, dim: 'Custom Rack', dod: 0.50, rtEff: 0.82 }
+      ];
+
+      // Currency & Preset Configurations (Residential + C&I)
       const CURRENCIES = {
-        PHP: { symbol: '₱', rate: 15.59, mult: 1.0, presets: [8000, 15000, 25000, 45000, 80000] },
-        USD: { symbol: '$', rate: 0.18, mult: 0.018, presets: [150, 250, 400, 750, 1200] },
-        EUR: { symbol: '€', rate: 0.28, mult: 0.0165, presets: [150, 250, 450, 800, 1400] },
-        GBP: { symbol: '£', rate: 0.26, mult: 0.0145, presets: [120, 220, 400, 700, 1200] },
-        AUD: { symbol: 'A$', rate: 0.32, mult: 0.027, presets: [200, 350, 600, 1000, 1800] }
+        PHP: { symbol: '₱', rate: 15.59, mult: 1.0, presets: [8000, 18000, 32000, 65000, 220000, 550000] },
+        USD: { symbol: '$', rate: 0.18, mult: 0.018, presets: [150, 300, 600, 1200, 3500, 8500] },
+        EUR: { symbol: '€', rate: 0.28, mult: 0.0165, presets: [150, 320, 650, 1400, 4200, 9500] },
+        GBP: { symbol: '£', rate: 0.26, mult: 0.0145, presets: [120, 280, 550, 1200, 3800, 8500] },
+        AUD: { symbol: 'A$', rate: 0.32, mult: 0.027, presets: [200, 420, 850, 1800, 5200, 12000] }
       };
 
+      const KWH_PRESETS = [500, 1150, 2200, 4500, 15000, 35000];
       const SEASONAL_FACTORS = [0.94, 1.02, 1.12, 1.16, 1.10, 0.96, 0.88, 0.86, 0.92, 0.98, 1.02, 1.04];
       const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -617,8 +719,10 @@
       const state = {
         activeTab: 'calc',
         currency: 'PHP',
-        mode: 'bill', // 'bill' | 'audit'
+        mode: 'utility',        // 'utility' | 'audit'
+        utilityBasis: 'bill',   // 'bill' | 'kwh'
         monthlyBill: 18000,
+        monthlyKwhInput: 1155,
         tariff: 15.59,
         savingsGoalPct: 80,
         daytimePct: 45,
@@ -627,20 +731,24 @@
         peakLoadKw: 4.5,
         backupHrs: 4,
         psh: 4.6,
-        deratePct: 80,
+        deratePct: 82,
         diversityPct: 65,
 
-        // Hardware Customizer
-        panelWatt: 585,
-        panelQty: 14,
+        // Selected Skyworth Hardware
+        panelModelId: 'QM210R-620',
+        panelWatt: 620,
+        panelQty: 13,
+
         invType: 'Hybrid', // 'Hybrid' | 'Grid-Tied' | 'Off-Grid'
-        invUnitKw: 8,
+        invModelId: 'SWH8000L-S1-G2',
+        invUnitKw: 8.0,
         invQty: 1,
-        battChem: 'LiFePO4', // 'LiFePO4' | 'AGM'
-        battUnitKwh: 10.24,
+
+        battModelId: 'SWR10.49',
+        battUnitKwh: 10.49,
         battQty: 1,
 
-        // Commercial overrides (null = auto-calculated from currency & specs)
+        // Commercial overrides (null = auto-estimated)
         customUnitPrices: {
           panel: null,
           inverter: null,
@@ -653,26 +761,28 @@
         taxPct: 0,
         escalationPct: 4.0,
 
-        // Default Appliance Audit List
         appliances: [
           { id: 1, name: '1.5 HP Split Inverter Aircon', qty: 2, watts: 1050, surge: 1.5, hours: 8, critical: true },
           { id: 2, name: 'Inverter Refrigerator', qty: 1, watts: 150, surge: 2.2, hours: 24, critical: true },
           { id: 3, name: 'LED Home Lighting & Fans', qty: 8, watts: 35, surge: 1.0, hours: 7, critical: true },
-          { id: 4, name: 'Workstation / Wi-Fi / TV', qty: 2, watts: 180, surge: 1.1, hours: 8, critical: true },
+          { id: 4, name: 'Workstation / Wi-Fi / Smart TV', qty: 2, watts: 180, surge: 1.1, hours: 8, critical: true },
           { id: 5, name: 'Water Pressure Pump (0.5 HP)', qty: 1, watts: 450, surge: 3.0, hours: 1.5, critical: true },
           { id: 6, name: 'Washing Machine / Iron / Misc', qty: 1, watts: 1200, surge: 1.8, hours: 1.5, critical: false }
         ],
 
-        // Latest computed recommendation
         recommended: {
-          panelQty: 14,
-          invUnitKw: 8,
+          panelQty: 13,
+          invModelId: 'SWH8000L-S1-G2',
+          invUnitKw: 8.0,
           invQty: 1,
-          battQty: 1
+          battModelId: 'SWR10.49',
+          battUnitKwh: 10.49,
+          battQty: 1,
+          reqPvKwp: 8.06
         }
       };
 
-      // Helpers
+      // Lookup Helpers
       const $ = (id) => document.getElementById(id);
       const fmtNum = (n, dec = 0) => Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: dec, maximumFractionDigits: dec });
       const fmtCurr = (n) => {
@@ -685,33 +795,113 @@
         return sym + Math.round(Number(n || 0)).toLocaleString();
       };
 
-      // Default Auto-Pricing Estimator (Base PHP scaled by currency multiplier)
+      function getActivePanelSpec() {
+        const found = SKYWORTH_PANELS.find((p) => p.id === state.panelModelId);
+        if (found) return found;
+        return {
+          id: 'CUSTOM',
+          series: 'Custom PV',
+          model: `Custom ${state.panelWatt}W Solar PV Module`,
+          watt: state.panelWatt,
+          eff: 23.0,
+          vmp: 41.5,
+          imp: state.panelWatt / 41.5,
+          voc: 50.0,
+          isc: (state.panelWatt / 41.5) * 1.06,
+          dim: '2382×1134×30 mm (est.)',
+          areaM2: 2.701,
+          weightKg: 32.5,
+          cells: 'Mono Bifacial N-Type'
+        };
+      }
+
+      function getActiveInverterCatalog() {
+        return state.invType === 'Grid-Tied' ? SKYWORTH_GRID_INVERTERS : SKYWORTH_HYBRID_INVERTERS;
+      }
+
+      function getActiveInverterSpec() {
+        const list = getActiveInverterCatalog();
+        const found = list.find((i) => i.id === state.invModelId);
+        if (found) return found;
+        const isGrid = state.invType === 'Grid-Tied';
+        return {
+          id: 'CUSTOM',
+          model: `Skyworth ${state.invUnitKw} kW ${state.invType} Inverter`,
+          kw: state.invUnitKw,
+          maxAcKw: state.invUnitKw * 1.1,
+          maxPvKw: state.invUnitKw * (isGrid ? 1.5 : 2.0),
+          maxDcV: isGrid ? 1100 : 600,
+          mpptRange: isGrid ? '140–1000V' : '60–550V',
+          mppts: isGrid ? 2 : 2,
+          strings: isGrid ? 4 : 2,
+          battMaxA: isGrid ? 0 : Math.round((state.invUnitKw * 1000) / 50),
+          battDischgKw: isGrid ? 0 : state.invUnitKw * 1.1,
+          surgeKva10s: isGrid ? state.invUnitKw * 1.1 : state.invUnitKw * 2.0,
+          phase: state.invUnitKw >= 20 ? '3-Phase 220/380V, 230/400V' : '1-Phase 220/230/240V',
+          eff: isGrid ? 98.5 : 97.6,
+          weightKg: 25.0,
+          ip: 'IP66'
+        };
+      }
+
+      function getActiveBatterySpec() {
+        const found = SKYWORTH_BATTERIES.find((b) => b.id === state.battModelId);
+        if (found) return found;
+        return {
+          id: 'CUSTOM',
+          model: `Custom ${state.battUnitKwh} kWh 51.2V LFP Module`,
+          kwh: state.battUnitKwh,
+          voltage: 51.2,
+          ah: Math.round((state.battUnitKwh * 1000) / 51.2),
+          chem: 'LiFePO4',
+          cycles: 6000,
+          maxParallel: 16,
+          stdA: Math.round((state.battUnitKwh * 500) / 51.2),
+          maxA: Math.round((state.battUnitKwh * 1000) / 51.2),
+          peakA3s: Math.round((state.battUnitKwh * 1200) / 51.2),
+          weightKg: Math.round(state.battUnitKwh * 8.4),
+          dim: 'Wall / Floor Mount',
+          dod: 0.90,
+          rtEff: 0.93
+        };
+      }
+
+      // Illustrative Skyworth Equipment Unit Price Estimator (editable in BOM)
       function getDefaultUnitPrices() {
         const m = CURRENCIES[state.currency].mult;
         const roundNice = (val) => state.currency === 'PHP' ? Math.round(val / 50) * 50 : Math.round(val * 100) / 100;
 
-        // Panel ~ ₱11.50/Wp
-        const panelPrice = roundNice(state.panelWatt * 11.5 * m);
+        // Skyworth Bifacial Dual-Glass N-Type Module ~ ₱11.20/Wp illustrative base
+        const panelPrice = roundNice(state.panelWatt * 11.2 * m);
 
-        // Inverter unit price by type & kW
-        let invBasePhp = 28000 + state.invUnitKw * 9500;
-        if (state.invType === 'Grid-Tied') invBasePhp = 18000 + state.invUnitKw * 5500;
-        if (state.invType === 'Off-Grid') invBasePhp = 22000 + state.invUnitKw * 8000;
+        // Skyworth SWH Hybrid vs SW C&I KTL Grid-Tied
+        let invBasePhp = 0;
+        if (state.invType === 'Grid-Tied') {
+          invBasePhp = state.invUnitKw >= 30
+            ? (38000 + state.invUnitKw * 3400)
+            : (18000 + state.invUnitKw * 5200);
+        } else {
+          invBasePhp = 26000 + state.invUnitKw * 9200;
+        }
         const inverterPrice = roundNice(invBasePhp * m);
 
-        // Battery module price by chemistry & kWh
-        const perKwhPhp = state.battChem === 'LiFePO4' ? 14200 : 8500;
+        // Skyworth SWR LFP 51.2V Battery
+        const battSpec = getActiveBatterySpec();
+        const perKwhPhp = battSpec.chem === 'LiFePO4' ? 13800 : 8500;
         const batteryPrice = roundNice(state.battUnitKwh * perKwhPhp * m);
 
-        // Racking per panel
-        const rackingPrice = roundNice(1850 * m);
+        // Racking per panel (scaled slightly for larger 710W-730W QM210N modules)
+        const pSpec = getActivePanelSpec();
+        const rackPerPanelPhp = pSpec.areaM2 > 2.9 ? 2100 : 1850;
+        const rackingPrice = roundNice(rackPerPanelPhp * m);
 
-        // BOS (1 lot scaled by PV kWp & battery presence)
+        // Electrical BOS
+        const effBattQty = state.invType === 'Grid-Tied' ? 0 : state.battQty;
         const pvKwp = (state.panelWatt * state.panelQty) / 1000;
-        const bosPrice = roundNice((14000 + pvKwp * 2800 + (state.battQty > 0 ? 6500 : 0)) * m);
+        const bosPrice = roundNice((14000 + pvKwp * 2650 + (effBattQty > 0 ? 6500 : 0)) * m);
 
-        // Installation & Engineering Labor (1 lot scaled by panel count & battery count)
-        const laborPrice = roundNice((18000 + state.panelQty * 1250 + state.battQty * 3500) * m);
+        // Turnkey Engineering & Installation Labor
+        const laborPrice = roundNice((18000 + state.panelQty * 1200 + effBattQty * 3500) * m);
 
         return {
           panel: panelPrice,
@@ -723,19 +913,72 @@
         };
       }
 
-      // Pick clean standard inverter unit size & parallel count
-      function suggestInverterConfig(reqKw) {
-        const standards = [3, 5, 6, 8, 10, 12, 15, 20, 30, 50];
-        for (const s of standards) {
-          if (s >= reqKw) return { unitKw: s, qty: 1 };
+      // Suggest Skyworth Inverter Model & Quantity from Datasheet Lineup
+      function suggestSkyworthInverter(reqAcKw, pvKwp) {
+        if (state.invType === 'Grid-Tied') {
+          // Check Skyworth SW030KTL - SW125KTL C&I Series
+          if (reqAcKw < 20 && pvKwp < 24) {
+            // Small residential Grid-Tied (<20kW): allow clean custom on-grid size so residential on-grid isn't forced to 30kW 3-phase
+            const smallSizes = [3, 3.6, 5, 6, 8, 10, 12, 15, 20];
+            const picked = smallSizes.find((s) => s >= reqAcKw) || 20;
+            return { modelId: 'CUSTOM', unitKw: picked, qty: 1, note: 'Residential Grid-Tied size (uploaded SW-KTL 3-phase sheets start at 30 kW)' };
+          }
+          for (const inv of SKYWORTH_GRID_INVERTERS) {
+            if (inv.maxAcKw >= reqAcKw && inv.maxPvKw >= pvKwp * 0.92) {
+              return { modelId: inv.id, unitKw: inv.kw, qty: 1, note: inv.model };
+            }
+          }
+          const largest = SKYWORTH_GRID_INVERTERS[SKYWORTH_GRID_INVERTERS.length - 1]; // SW125KTL-T1-G2
+          const qty = Math.max(1, Math.ceil(Math.max(reqAcKw / largest.kw, pvKwp / largest.maxPvKw)));
+          return { modelId: largest.id, unitKw: largest.kw, qty, note: `${qty}× ${largest.model}` };
+        } else {
+          // Skyworth SWH3000L - SWH012KL Single-Phase 48V Hybrid Series
+          for (const inv of SKYWORTH_HYBRID_INVERTERS) {
+            if (inv.kw >= reqAcKw * 0.96 && inv.maxPvKw >= pvKwp) {
+              return { modelId: inv.id, unitKw: inv.kw, qty: 1, note: inv.model };
+            }
+          }
+          const largestH = SKYWORTH_HYBRID_INVERTERS[SKYWORTH_HYBRID_INVERTERS.length - 1]; // SWH012KL-S1-G2 (12kW AC / 24kWp PV)
+          const qty = Math.max(1, Math.ceil(Math.max(reqAcKw / largestH.kw, pvKwp / largestH.maxPvKw)));
+          return { modelId: largestH.id, unitKw: largestH.kw, qty, note: `${qty}× ${largestH.model}` };
         }
-        const unitKw = 50;
-        return { unitKw, qty: Math.max(1, Math.ceil(reqKw / unitKw)) };
+      }
+
+      // Suggest Skyworth SWR Battery Model & Parallel Count (1-16 units)
+      function suggestSkyworthBattery(reqNominalKwh, criticalLoadKw) {
+        if (state.invType === 'Grid-Tied' || reqNominalKwh <= 0) {
+          return { modelId: state.battModelId, unitKwh: state.battUnitKwh, qty: 0 };
+        }
+        const currBatt = getActiveBatterySpec();
+        if (currBatt.id !== 'CUSTOM') {
+          const maxDischgPerUnitKw = (currBatt.voltage * currBatt.maxA) / 1000;
+          const qtyByEnergy = Math.ceil(reqNominalKwh / currBatt.kwh);
+          const qtyByCurrent = maxDischgPerUnitKw > 0 ? Math.ceil(criticalLoadKw / maxDischgPerUnitKw) : 1;
+          const qty = Math.max(1, qtyByEnergy, qtyByCurrent);
+
+          // If user's selected small model needs > 3 units, check if a larger SWR module is cleaner, but still return suggestion clearly
+          if (currBatt.id === 'SWR5.12' && reqNominalKwh >= 9.5) {
+            const alt = reqNominalKwh >= 14.5 ? SKYWORTH_BATTERIES[2] : SKYWORTH_BATTERIES[1];
+            const altQty = Math.max(1, Math.ceil(reqNominalKwh / alt.kwh));
+            return { modelId: alt.id, unitKwh: alt.kwh, qty: altQty, qtyForCurrentModel: qty };
+          }
+          if (currBatt.id === 'SWR10.49' && reqNominalKwh >= 14.8 && reqNominalKwh <= 16.5) {
+            const alt = SKYWORTH_BATTERIES[2]; // SWR16.07
+            return { modelId: alt.id, unitKwh: alt.kwh, qty: 1, qtyForCurrentModel: qty };
+          }
+          return { modelId: currBatt.id, unitKwh: currBatt.kwh, qty, qtyForCurrentModel: qty };
+        }
+        const qty = Math.max(1, Math.ceil(reqNominalKwh / Math.max(0.5, state.battUnitKwh)));
+        return { modelId: 'CUSTOM', unitKwh: state.battUnitKwh, qty, qtyForCurrentModel: qty };
       }
 
       // Core Engineering & Financial Calculation Engine
       function computeSystem() {
-        // 1. Determine Energy Demand & Peak Loads
+        const panelSpec = getActivePanelSpec();
+        const invSpec = getActiveInverterSpec();
+        const battSpec = getActiveBatterySpec();
+
+        // 1. Baseline Demand
         let dailyKwh = 0;
         let monthlyKwh = 0;
         let effectiveBill = state.monthlyBill;
@@ -743,8 +986,14 @@
         let peakSurgeKw = peakLoadKw * 1.65;
         let criticalLoadKw = peakLoadKw * 0.55;
 
-        if (state.mode === 'bill') {
-          monthlyKwh = state.tariff > 0 ? state.monthlyBill / state.tariff : 0;
+        if (state.mode === 'utility') {
+          if (state.utilityBasis === 'bill') {
+            effectiveBill = Math.max(0, state.monthlyBill);
+            monthlyKwh = state.tariff > 0 ? effectiveBill / state.tariff : 0;
+          } else {
+            monthlyKwh = Math.max(0, state.monthlyKwhInput);
+            effectiveBill = monthlyKwh * state.tariff;
+          }
           dailyKwh = monthlyKwh / 30;
           peakLoadKw = Math.max(0.5, state.peakLoadKw);
           peakSurgeKw = peakLoadKw * 1.7;
@@ -775,28 +1024,26 @@
         const nighttimeLoadKwh = Math.max(0, dailyKwh - daytimeLoadKwh);
         const yieldPerKwpDaily = state.psh * (state.deratePct / 100);
 
-        const dod = state.battChem === 'LiFePO4' ? 0.90 : 0.50;
-        const cRate = state.battChem === 'LiFePO4' ? 0.50 : 0.20;
-        const rtEff = state.battChem === 'LiFePO4' ? 0.92 : 0.82;
+        const dod = battSpec.dod;
+        const rtEff = battSpec.rtEff;
 
-        // 2. Compute Recommended Hardware for Desired Savings Goal
+        // 2. Recommended Skyworth System for Desired Savings Goal
         const goalFrac = state.savingsGoalPct / 100;
         const targetOffsetDailyKwh = dailyKwh * goalFrac;
 
-        let recBattQty = 0;
+        let reqNominalBatt = 0;
         if (state.invType !== 'Grid-Tied') {
           const backupUsableNeeded = criticalLoadKw * state.backupHrs;
           const nightShiftNeeded = (!state.netMetering || state.invType === 'Off-Grid' || state.exportCreditPct < 85)
             ? Math.min(nighttimeLoadKwh, Math.max(0, targetOffsetDailyKwh - daytimeLoadKwh))
             : 0;
           const usableTarget = Math.max(backupUsableNeeded, nightShiftNeeded);
-          const nominalByEnergy = dod > 0 ? usableTarget / dod : 0;
-          const nominalByCRate = state.backupHrs > 0 ? criticalLoadKw / cRate : 0;
-          const reqNominalBatt = Math.max(nominalByEnergy, nominalByCRate);
-          recBattQty = state.battUnitKwh > 0 ? Math.max(1, Math.ceil(reqNominalBatt / state.battUnitKwh)) : 1;
+          reqNominalBatt = dod > 0 ? usableTarget / dod : 0;
         }
 
-        const recBattDeliveredMax = recBattQty * state.battUnitKwh * dod * rtEff;
+        const recBatt = suggestSkyworthBattery(reqNominalBatt, criticalLoadKw);
+        const recBattDeliveredMax = recBatt.qty * recBatt.unitKwh * dod * rtEff;
+
         let reqGenDaily = 0;
         if (targetOffsetDailyKwh <= daytimeLoadKwh) {
           reqGenDaily = targetOffsetDailyKwh;
@@ -816,39 +1063,60 @@
         const recPanelQty = state.panelWatt > 0 ? Math.max(2, Math.ceil((reqPvKwp * 1000) / state.panelWatt)) : 0;
         const recPvActualKwp = (recPanelQty * state.panelWatt) / 1000;
 
-        const reqInvKw = state.invType === 'Grid-Tied'
-          ? Math.max(2, recPvActualKwp / 1.22)
-          : Math.max(3, recPvActualKwp / 1.22, peakLoadKw * 1.25, peakSurgeKw / 2.0);
-        const recInvSuggestion = suggestInverterConfig(reqInvKw);
-        const recInvQtyForCurrentUnit = state.invUnitKw > 0 ? Math.max(1, Math.ceil(reqInvKw / state.invUnitKw)) : 1;
+        const reqInvAcKw = state.invType === 'Grid-Tied'
+          ? Math.max(2, recPvActualKwp / 1.25)
+          : Math.max(3, recPvActualKwp / 1.35, peakLoadKw * 1.15, peakSurgeKw / 2.0);
+
+        const recInv = suggestSkyworthInverter(reqInvAcKw, recPvActualKwp);
 
         state.recommended = {
           panelQty: recPanelQty,
-          invUnitKw: recInvSuggestion.unitKw,
-          invQty: recInvSuggestion.qty,
-          invQtyForCurrentUnit: recInvQtyForCurrentUnit,
-          battQty: recBattQty,
+          invModelId: recInv.modelId,
+          invUnitKw: recInv.unitKw,
+          invQty: recInv.qty,
+          invNote: recInv.note,
+          battModelId: recBatt.modelId,
+          battUnitKwh: recBatt.unitKwh,
+          battQty: recBatt.qty,
           reqPvKwp: recPvActualKwp
         };
 
-        // 3. Simulate Active User-Selected Hardware Configuration
+        // 3. Active Skyworth Hardware Simulation
         const pvKwp = (state.panelWatt * state.panelQty) / 1000;
         const totalInvKw = state.invUnitKw * state.invQty;
+        const totalInvMaxAcKw = invSpec.maxAcKw * state.invQty;
+        const totalInvMaxPvKw = invSpec.maxPvKw * state.invQty;
+        const totalInvSurgeKva = (invSpec.surgeKva10s || (state.invUnitKw * 2)) * state.invQty;
         const dcAcRatio = totalInvKw > 0 ? pvKwp / totalInvKw : 0;
 
-        // Mild clipping penalty if DC/AC > 1.35
-        const clipFactor = dcAcRatio > 1.35 ? Math.max(0.72, 1 - (dcAcRatio - 1.35) * 0.22) : 1.0;
+        // String sizing check based on Skyworth module Voc (with 1.08 cold-morning safety factor) vs Inverter Max DC V
+        const coldVoc = panelSpec.voc * 1.08;
+        const maxPanelsPerString = coldVoc > 0 ? Math.floor(invSpec.maxDcV / coldVoc) : 10;
+        const minPanelsPerString = panelSpec.vmp > 0 ? Math.max(2, Math.ceil((state.invType === 'Grid-Tied' ? 180 : 90) / panelSpec.vmp)) : 3;
+        const totalMaxStrings = (invSpec.strings || 2) * state.invQty;
+
+        // Clipping check (SWH allows up to 2.0x DC/AC input into battery+AC, AC clipping above ~1.35 if no battery headroom)
+        const clipThreshold = state.invType === 'Grid-Tied' ? 1.35 : 1.55;
+        const clipFactor = dcAcRatio > clipThreshold ? Math.max(0.72, 1 - (dcAcRatio - clipThreshold) * 0.22) : 1.0;
         const dailyGenKwh = pvKwp * yieldPerKwpDaily * clipFactor;
         const monthlyGenKwh = dailyGenKwh * 30;
         const annualGenKwh = dailyGenKwh * 365;
 
-        const roofAreaM2 = state.panelQty * 2.58; // ~2.58 m² per modern module incl. spacing
+        // Exact Roof Area & Weight from Skyworth Mechanical Specs (+5% clamp gap allowance)
+        const roofAreaM2 = state.panelQty * panelSpec.areaM2 * 1.05;
         const roofAreaFt2 = roofAreaM2 * 10.7639;
+        const totalPanelWeightKg = state.panelQty * panelSpec.weightKg;
 
-        const nominalBattKwh = state.invType === 'Grid-Tied' ? 0 : state.battQty * state.battUnitKwh;
+        // Battery Bank Specs (from SWR5.12 / SWR10.49 / SWR16.07 Datasheet)
+        const effBattQty = state.invType === 'Grid-Tied' ? 0 : state.battQty;
+        const nominalBattKwh = effBattQty * state.battUnitKwh;
         const usableBattKwh = nominalBattKwh * dod;
-        const maxBattDischargeKw = nominalBattKwh * cRate;
+        const battStdDischgKw = effBattQty * ((battSpec.voltage * battSpec.stdA) / 1000);
+        const battMaxDischgKw = effBattQty * ((battSpec.voltage * battSpec.maxA) / 1000);
+        const invBattPortLimKw = state.invType === 'Grid-Tied' ? 0 : (invSpec.battDischgKw || state.invUnitKw) * state.invQty;
+        const effectiveBackupDischgKw = effBattQty > 0 ? Math.min(battMaxDischgKw, invBattPortLimKw) : 0;
         const estBackupAutonomyHrs = criticalLoadKw > 0 ? usableBattKwh / criticalLoadKw : 0;
+        const totalBattWeightKg = effBattQty * battSpec.weightKg;
 
         // Daily Energy Flow
         const directDayUsed = Math.min(dailyGenKwh, daytimeLoadKwh);
@@ -871,7 +1139,7 @@
         const achievedSavingsPct = effectiveBill > 0 ? (achievedMonthlySavings / effectiveBill) * 100 : 0;
         const annualSavingsYr1 = achievedMonthlySavings * 12;
 
-        // 4. BOM & Pricing
+        // 4. Skyworth Itemized Bill of Materials
         const defaults = getDefaultUnitPrices();
         const unitPrices = {
           panel: state.customUnitPrices.panel !== null ? state.customUnitPrices.panel : defaults.panel,
@@ -882,47 +1150,45 @@
           labor: state.customUnitPrices.labor !== null ? state.customUnitPrices.labor : defaults.labor
         };
 
-        const effBattQty = state.invType === 'Grid-Tied' ? 0 : state.battQty;
-
         const bomItems = [
           {
             key: 'panel',
-            title: `Tier-1 Mono PERC / TOPCon Solar PV Module (${state.panelWatt}W)`,
-            spec: `${fmtNum(pvKwp, 2)} kWp Total DC Array`,
+            title: `Skyworth ${panelSpec.model} Solar PV Module (${state.panelWatt}W)`,
+            spec: `${panelSpec.cells} • ${panelSpec.eff}% Eff • ${panelSpec.dim} • ${fmtNum(pvKwp, 2)} kWp Array`,
             qty: state.panelQty,
             unitPrice: unitPrices.panel,
             total: state.panelQty * unitPrices.panel
           },
           {
             key: 'inverter',
-            title: `${state.invUnitKw} kW ${state.invType} Solar Inverter`,
-            spec: `Total AC Capacity: ${fmtNum(totalInvKw, 1)} kW • Pure Sine Wave MPPT`,
+            title: `Skyworth ${invSpec.model} ${state.invType} Inverter (${state.invUnitKw} kW)`,
+            spec: `${invSpec.phase} • ${invSpec.mppts} MPPT (${invSpec.mpptRange}, Max ${invSpec.maxDcV}V) • ${invSpec.ip}`,
             qty: state.invQty,
             unitPrice: unitPrices.inverter,
             total: state.invQty * unitPrices.inverter
           },
           {
             key: 'battery',
-            title: `${state.battUnitKwh} kWh ${state.battChem} Energy Storage Module`,
+            title: `Skyworth ${battSpec.model} Energy Storage (${state.battUnitKwh} kWh)`,
             spec: effBattQty > 0
-              ? `${fmtNum(nominalBattKwh, 2)} kWh Nominal (${fmtNum(usableBattKwh, 2)} kWh Usable @ ${Math.round(dod * 100)}% DoD)`
-              : 'Grid-Tied Mode (No Battery Storage Included)',
+              ? `${battSpec.voltage}V ${battSpec.ah}Ah ${battSpec.chem} • ${battSpec.cycles.toLocaleString()} Cycles • ${fmtNum(nominalBattKwh, 2)} kWh Nom (${fmtNum(usableBattKwh, 2)} kWh Usable)`
+              : 'Grid-Tied Configuration (No Battery Storage Included)',
             qty: effBattQty,
             unitPrice: unitPrices.battery,
             total: effBattQty * unitPrices.battery
           },
           {
             key: 'racking',
-            title: 'Anodized Aluminum Roof Mounting Rails, Clamps & L-Feet',
-            spec: `Engineered wind-load racking for ${state.panelQty} PV modules`,
+            title: 'Anodized Aluminum Solar Roof Mounting Structure & Hardware',
+            spec: `Rails, mid/end clamps & L-feet engineered for ${state.panelQty} × Skyworth Dual-Glass modules`,
             qty: state.panelQty,
             unitPrice: unitPrices.racking,
             total: state.panelQty * unitPrices.racking
           },
           {
             key: 'bos',
-            title: 'Electrical Balance of System (DC/AC Breakers, SPD, PV Cable & Conduits)',
-            spec: 'UV-rated 1500V DC cabling, surge protection & safety disconnects',
+            title: 'Electrical Balance of System (DC/AC Breakers, Type II SPD, PV Cable)',
+            spec: '1500V DC UV-rated cabling, combiner protection, grounding & conduits',
             qty: 1,
             unitPrice: unitPrices.bos,
             total: unitPrices.bos
@@ -930,7 +1196,7 @@
           {
             key: 'labor',
             title: 'System Engineering, Installation, Testing & Commissioning',
-            spec: 'Turnkey installation, single-line diagram & client handover',
+            spec: 'Turnkey installation, single-line diagram, Skyworth Cloud Wi-Fi setup & handover',
             qty: 1,
             unitPrice: unitPrices.labor,
             total: unitPrices.labor
@@ -942,13 +1208,13 @@
         const taxAmount = afterDiscount * ((state.taxPct || 0) / 100);
         const netContractPrice = afterDiscount + taxAmount;
 
-        // 5. 25-Year Cash Flow Projection (0.5%/yr PV degradation + tariff escalation)
+        // 5. 25-Year Cash Flow Projection (Skyworth Datasheet 0.4%/yr Linear PV Degradation)
         const cashflow = [-netContractPrice];
         let cum = -netContractPrice;
         let paybackYears = null;
 
         for (let yr = 1; yr <= 25; yr++) {
-          const degFactor = Math.pow(0.995, yr - 1);
+          const degFactor = yr === 1 ? 0.99 : Math.max(0.85, 0.99 - (yr - 1) * 0.004);
           const escFactor = Math.pow(1 + (state.escalationPct / 100), yr - 1);
           const yrSavings = annualSavingsYr1 * degFactor * escFactor;
           const prevCum = cum;
@@ -963,6 +1229,10 @@
         const annualizedRoiPct = netContractPrice > 0 ? ((annualSavingsYr1 / netContractPrice) * 100) : 0;
 
         return {
+          panelSpec,
+          invSpec,
+          battSpec,
+          effBattQty,
           dailyKwh,
           monthlyKwh,
           effectiveBill,
@@ -973,18 +1243,28 @@
           nighttimeLoadKwh,
           pvKwp,
           totalInvKw,
+          totalInvMaxAcKw,
+          totalInvMaxPvKw,
+          totalInvSurgeKva,
           dcAcRatio,
+          minPanelsPerString,
+          maxPanelsPerString,
+          totalMaxStrings,
           dailyGenKwh,
           monthlyGenKwh,
           annualGenKwh,
           roofAreaM2,
           roofAreaFt2,
+          totalPanelWeightKg,
           nominalBattKwh,
           usableBattKwh,
-          maxBattDischargeKw,
+          battStdDischgKw,
+          battMaxDischgKw,
+          invBattPortLimKw,
+          effectiveBackupDischgKw,
           estBackupAutonomyHrs,
+          totalBattWeightKg,
           surplusSolar,
-          battChargeInput,
           newMonthlyBill,
           achievedMonthlySavings,
           extraExportCredit,
@@ -1002,9 +1282,84 @@
         };
       }
 
-      // Generate Seasonal Monthly Generation vs Demand SVG
+      // Populate Skyworth Dropdown Menus
+      function populatePanelDropdown() {
+        const sel = $('sel-panel-model');
+        const groups = {};
+        SKYWORTH_PANELS.forEach((p) => {
+          if (!groups[p.series]) groups[p.series] = [];
+          groups[p.series].push(p);
+        });
+        let html = '';
+        Object.keys(groups).forEach((gName) => {
+          html += `<optgroup label="Skyworth ${gName}">`;
+          groups[gName].forEach((p) => {
+            html += `<option value="${p.id}">${p.model} — ${p.watt}W (${p.eff}% Eff)</option>`;
+          });
+          html += `</optgroup>`;
+        });
+        html += `<optgroup label="Manual Override"><option value="CUSTOM">Custom PV Module Wattage</option></optgroup>`;
+        sel.innerHTML = html;
+        sel.value = state.panelModelId;
+      }
+
+      function populateInverterDropdownAndPresets() {
+        const sel = $('sel-inv-model');
+        const list = getActiveInverterCatalog();
+        const groupLabel = state.invType === 'Grid-Tied'
+          ? 'Skyworth SW-KTL-G2 3-Phase C&I On-Grid (30kW–125kW)'
+          : 'Skyworth SWH-L-S1-G2 1-Phase 48V Hybrid (3kW–12kW)';
+
+        let html = `<optgroup label="${groupLabel}">`;
+        list.forEach((inv) => {
+          html += `<option value="${inv.id}">${inv.model} — ${inv.kw} kW (${inv.mppts} MPPT, Max PV ${inv.maxPvKw} kWp)</option>`;
+        });
+        html += `</optgroup><optgroup label="Manual Override"><option value="CUSTOM">Custom ${state.invType} Inverter Size</option></optgroup>`;
+        sel.innerHTML = html;
+
+        if (!list.some((i) => i.id === state.invModelId) && state.invModelId !== 'CUSTOM') {
+          state.invModelId = list[0].id;
+          state.invUnitKw = list[0].kw;
+          $('inp-inv-kw').value = state.invUnitKw;
+        }
+        sel.value = state.invModelId;
+
+        // Render Quick kW Preset Buttons for current Skyworth series
+        $('inv-kw-presets').innerHTML = list.map((inv) => `
+          <button type="button" data-imodel="${inv.id}" class="invkw-btn px-2 py-1 rounded-md text-[11px] font-semibold border cursor-pointer">
+            ${inv.kw}kW
+          </button>
+        `).join('');
+
+        document.querySelectorAll('.invkw-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const picked = list.find((i) => i.id === btn.dataset.imodel);
+            if (picked) {
+              state.invModelId = picked.id;
+              state.invUnitKw = picked.kw;
+              $('sel-inv-model').value = picked.id;
+              $('inp-inv-kw').value = picked.kw;
+              state.customUnitPrices.inverter = null;
+              refreshAll(true);
+            }
+          });
+        });
+      }
+
+      function populateBatteryDropdown() {
+        const sel = $('sel-batt-model');
+        let html = `<optgroup label="Skyworth SWR 51.2V LFP Series (6,000 Cycles, 1–16 Parallel)">`;
+        SKYWORTH_BATTERIES.slice(0, 3).forEach((b) => {
+          html += `<option value="${b.id}">${b.model} — ${b.kwh} kWh (51.2V ${b.ah}Ah, Max ${b.maxA}A)</option>`;
+        });
+        html += `</optgroup><optgroup label="Other / Custom"><option value="CUSTOM-AGM">${SKYWORTH_BATTERIES[3].model} (4.8 kWh, 50% DoD)</option><option value="CUSTOM">Custom LFP Battery Capacity</option></optgroup>`;
+        sel.innerHTML = html;
+        sel.value = state.battModelId;
+      }
+
+      // SVG Charts
       function buildSeasonalSvg(monthlyGenKwh, monthlyDemandKwh) {
-        const w = 560, h = 215, padL = 44, padR = 16, padT = 18, padB = 30;
+        const w = 560, h = 215, padL = 46, padR = 16, padT = 18, padB = 30;
         const plotW = w - padL - padR;
         const plotH = h - padT - padB;
         const vals = SEASONAL_FACTORS.map((f) => monthlyGenKwh * f);
@@ -1018,7 +1373,7 @@
           const x = padL + idx * barSlot + (barSlot - barW) / 2;
           const y = padT + plotH - bh;
           barsSvg += `
-            <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, bh).toFixed(1)}" rx="3" fill="#f59e0b" />
+            <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, bh).toFixed(1)}" rx="3" fill="#0ea5e9" />
             <text x="${(x + barW / 2).toFixed(1)}" y="${h - 10}" text-anchor="middle" font-size="10" fill="#64748b">${MONTHS[idx]}</text>
           `;
         });
@@ -1038,15 +1393,14 @@
             ${gridLines}
             ${barsSvg}
             <line x1="${padL}" y1="${demY.toFixed(1)}" x2="${w - padR}" y2="${demY.toFixed(1)}" stroke="#0f172a" stroke-width="2" stroke-dasharray="5,4" />
-            <rect x="${w - 175}" y="4" width="10" height="10" rx="2" fill="#f59e0b" />
-            <text x="${w - 160}" y="13" font-size="10" fill="#475569">PV Yield</text>
-            <line x1="${w - 105}" y1="9" x2="${w - 87}" y2="9" stroke="#0f172a" stroke-width="2" stroke-dasharray="4,3" />
-            <text x="${w - 82}" y="13" font-size="10" fill="#475569">Usage (${fmtNum(monthlyDemandKwh, 0)})</text>
+            <rect x="${w - 185}" y="4" width="10" height="10" rx="2" fill="#0ea5e9" />
+            <text x="${w - 170}" y="13" font-size="10" fill="#475569">Skyworth Yield</text>
+            <line x1="${w - 98}" y1="9" x2="${w - 82}" y2="9" stroke="#0f172a" stroke-width="2" stroke-dasharray="4,3" />
+            <text x="${w - 78}" y="13" font-size="10" fill="#475569">Usage (${fmtNum(monthlyDemandKwh, 0)})</text>
           </svg>
         `;
       }
 
-      // Generate 25-Year Cumulative Cash Flow SVG
       function buildCashflowSvg(cashflow) {
         const w = 560, h = 215, padL = 58, padR = 16, padT = 18, padB = 28;
         const plotW = w - padL - padR;
@@ -1093,13 +1447,13 @@
         `;
       }
 
-      // Render Bill Quick Presets
+      // Presets Renderers
       function renderBillPresets() {
         const cfg = CURRENCIES[state.currency];
         $('lbl-curr-bill').textContent = cfg.symbol;
         $('lbl-curr-rate').textContent = cfg.symbol;
         $('bill-presets-container').innerHTML = cfg.presets.map((amt) => `
-          <button type="button" data-bill="${amt}" class="bill-preset-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 transition cursor-pointer">
+          <button type="button" data-bill="${amt}" class="bill-preset-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 transition cursor-pointer">
             ${cfg.symbol}${amt.toLocaleString()}
           </button>
         `).join('');
@@ -1108,16 +1462,103 @@
           btn.addEventListener('click', () => {
             state.monthlyBill = Number(btn.dataset.bill);
             $('inp-monthly-bill').value = state.monthlyBill;
-            // Estimate typical peak load neatly when switching preset bill
             const estMonthlyKwh = state.tariff > 0 ? state.monthlyBill / state.tariff : 0;
-            state.peakLoadKw = Math.max(1.5, Math.round(((estMonthlyKwh / 30) / 8) * 2) / 2);
+            state.monthlyKwhInput = Math.round(estMonthlyKwh);
+            $('inp-monthly-kwh').value = state.monthlyKwhInput;
+            state.peakLoadKw = Math.max(1.5, Math.round(((estMonthlyKwh / 30) / 7.5) * 2) / 2);
             $('inp-peak-load').value = state.peakLoadKw;
+            // Auto-switch to C&I Grid-Tied SW-KTL if commercial bill preset (>=10,000 kWh/mo) is clicked
+            if (estMonthlyKwh >= 9000 && state.invType !== 'Grid-Tied') {
+              state.invType = 'Grid-Tied';
+              populateInverterDropdownAndPresets();
+            }
             refreshAll(true);
           });
         });
       }
 
-      // Render Appliance Audit Table
+      function renderKwhPresets() {
+        $('kwh-presets-container').innerHTML = KWH_PRESETS.map((kwh) => `
+          <button type="button" data-kwh-preset="${kwh}" class="kwh-preset-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-white hover:bg-sky-100 text-sky-900 border border-sky-300 transition cursor-pointer">
+            ${kwh.toLocaleString()} kWh
+          </button>
+        `).join('');
+
+        document.querySelectorAll('.kwh-preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.monthlyKwhInput = Number(btn.dataset.kwhPreset);
+            $('inp-monthly-kwh').value = state.monthlyKwhInput;
+            const rawBill = state.monthlyKwhInput * state.tariff;
+            state.monthlyBill = state.currency === 'PHP' ? Math.round(rawBill) : Math.round(rawBill * 100) / 100;
+            $('inp-monthly-bill').value = state.monthlyBill;
+            state.peakLoadKw = Math.max(1.5, Math.round(((state.monthlyKwhInput / 30) / 7.5) * 2) / 2);
+            $('inp-peak-load').value = state.peakLoadKw;
+            if (state.monthlyKwhInput >= 9000 && state.invType !== 'Grid-Tied') {
+              state.invType = 'Grid-Tied';
+              populateInverterDropdownAndPresets();
+            }
+            refreshAll(true);
+          });
+        });
+      }
+
+      function setModeAndBasis(nextMode, nextBasis) {
+        const activeBtnCls = 'px-3 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition cursor-pointer';
+        const idleBtnCls = 'px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+
+        if (nextMode === 'audit') {
+          state.mode = 'audit';
+          $('panel-mode-utility').classList.add('hidden');
+          $('panel-mode-audit').classList.remove('hidden');
+          $('btn-mode-bill').className = idleBtnCls;
+          $('btn-mode-kwh').className = idleBtnCls;
+          $('btn-mode-audit').className = activeBtnCls;
+          renderApplianceTable();
+          refreshAll(true);
+          return;
+        }
+
+        if (state.utilityBasis !== nextBasis) {
+          if (nextBasis === 'kwh') {
+            state.monthlyKwhInput = Math.max(1, Math.round(state.tariff > 0 ? state.monthlyBill / state.tariff : 0));
+            $('inp-monthly-kwh').value = state.monthlyKwhInput;
+          } else {
+            const rawBill = state.monthlyKwhInput * state.tariff;
+            state.monthlyBill = state.currency === 'PHP' ? Math.round(rawBill) : Math.round(rawBill * 100) / 100;
+            $('inp-monthly-bill').value = state.monthlyBill;
+          }
+        }
+
+        state.mode = 'utility';
+        state.utilityBasis = nextBasis;
+
+        $('panel-mode-audit').classList.add('hidden');
+        $('panel-mode-utility').classList.remove('hidden');
+
+        $('btn-mode-bill').className = nextBasis === 'bill' ? activeBtnCls : idleBtnCls;
+        $('btn-mode-kwh').className = nextBasis === 'kwh' ? activeBtnCls : idleBtnCls;
+        $('btn-mode-audit').className = idleBtnCls;
+
+        if (nextBasis === 'bill') {
+          $('wrap-input-bill').classList.remove('hidden');
+          $('wrap-input-kwh').classList.add('hidden');
+          $('utility-primary-card').className = 'sm:col-span-7 bg-amber-50/60 border border-amber-200 rounded-xl p-4 space-y-2.5';
+          $('btn-basis-bill').className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500 text-slate-950 transition cursor-pointer';
+          $('btn-basis-kwh').className = 'px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+          $('lbl-tariff-hint').textContent = 'Converts monthly bill into estimated kWh usage.';
+        } else {
+          $('wrap-input-bill').classList.add('hidden');
+          $('wrap-input-kwh').classList.remove('hidden');
+          $('utility-primary-card').className = 'sm:col-span-7 bg-sky-50/60 border border-sky-200 rounded-xl p-4 space-y-2.5';
+          $('btn-basis-kwh').className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-sky-600 text-white transition cursor-pointer';
+          $('btn-basis-bill').className = 'px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+          $('lbl-tariff-hint').textContent = 'Estimates monthly bill & financial ROI from kWh.';
+        }
+
+        refreshAll(true);
+      }
+
+      // Appliance Audit Table
       function renderApplianceTable() {
         const tbody = $('appliance-tbody');
         tbody.innerHTML = state.appliances.map((a, idx) => {
@@ -1129,7 +1570,7 @@
               <td class="p-1.5"><input data-idx="${idx}" data-field="watts" type="number" min="0" value="${a.watts}" class="app-inp w-full rounded border border-slate-200 px-1.5 py-1 text-xs text-right" /></td>
               <td class="p-1.5"><input data-idx="${idx}" data-field="surge" type="number" min="1" step="0.1" value="${a.surge}" class="app-inp w-full rounded border border-slate-200 px-1.5 py-1 text-xs text-right" /></td>
               <td class="p-1.5"><input data-idx="${idx}" data-field="hours" type="number" min="0" max="24" step="0.5" value="${a.hours}" class="app-inp w-full rounded border border-slate-200 px-1.5 py-1 text-xs text-right" /></td>
-              <td class="p-1.5 text-center"><input data-idx="${idx}" data-field="critical" type="checkbox" ${a.critical ? 'checked' : ''} class="app-inp rounded text-amber-600" /></td>
+              <td class="p-1.5 text-center"><input data-idx="${idx}" data-field="critical" type="checkbox" ${a.critical ? 'checked' : ''} class="app-inp rounded text-sky-600" /></td>
               <td class="p-1.5 text-right font-bold text-slate-700 app-row-kwh">${kwhDay}</td>
               <td class="p-1.5 text-center"><button data-del="${idx}" type="button" class="text-rose-500 hover:text-rose-700 font-bold px-1">✕</button></td>
             </tr>
@@ -1140,13 +1581,10 @@
           inp.addEventListener('input', (e) => {
             const idx = Number(e.target.dataset.idx);
             const field = e.target.dataset.field;
-            if (field === 'critical') {
-              state.appliances[idx][field] = e.target.checked;
-            } else if (field === 'name') {
-              state.appliances[idx][field] = e.target.value;
-            } else {
-              state.appliances[idx][field] = Number(e.target.value) || 0;
-            }
+            if (field === 'critical') state.appliances[idx][field] = e.target.checked;
+            else if (field === 'name') state.appliances[idx][field] = e.target.value;
+            else state.appliances[idx][field] = Number(e.target.value) || 0;
+
             const row = e.target.closest('tr');
             const item = state.appliances[idx];
             row.querySelector('.app-row-kwh').textContent = ((item.qty * item.watts * item.hours) / 1000).toFixed(2);
@@ -1156,27 +1594,26 @@
 
         tbody.querySelectorAll('[data-del]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const idx = Number(btn.dataset.del);
-            state.appliances.splice(idx, 1);
+            state.appliances.splice(Number(btn.dataset.del), 1);
             renderApplianceTable();
             refreshAll(true);
           });
         });
       }
 
-      // Render BOM Table (rebuildStructure = true when hardware/currency changes; false when typing inside unit price box)
+      // BOM Table Renderer
       function renderBomTable(calc, rebuildStructure) {
         const tbody = $('bom-tbody');
         if (rebuildStructure || tbody.children.length !== calc.bomItems.length) {
           tbody.innerHTML = calc.bomItems.map((item) => `
-            <tr class="${item.qty === 0 ? 'opacity-50' : ''}">
+            <tr class="${item.qty === 0 ? 'opacity-45' : ''}">
               <td class="py-2.5 pr-2">
                 <div class="font-semibold text-slate-800">${item.title}</div>
                 <div class="text-[11px] text-slate-500">${item.spec}</div>
               </td>
               <td class="py-2.5 px-2 text-center font-bold text-slate-800">${item.qty}</td>
               <td class="py-2.5 px-2 text-right">
-                <input data-bom-key="${item.key}" type="number" min="0" step="any" value="${item.unitPrice}" class="bom-price-inp w-28 rounded-md border border-slate-300 px-2 py-1 text-right text-xs sm:text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+                <input data-bom-key="${item.key}" type="number" min="0" step="any" value="${item.unitPrice}" class="bom-price-inp w-28 rounded-md border border-slate-300 px-2 py-1 text-right text-xs sm:text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-sky-500 focus:outline-none" />
               </td>
               <td data-bom-total="${item.key}" class="py-2.5 pl-2 text-right font-bold text-slate-900">${fmtCurr(item.total)}</td>
             </tr>
@@ -1198,19 +1635,28 @@
         }
       }
 
-      // Render Client Proposal View
+      // Client Proposal Renderer
       function renderProposalView(calc) {
         const clientName = $('inp-client-name').value || 'Valued Client';
         const clientAddr = $('inp-client-address').value || 'Site Address';
-        const companyName = $('inp-company-name').value || 'SolarSpec Pro';
+        const companyName = $('inp-company-name').value || 'Skyworth Solar Partner';
         const companyContact = $('inp-company-contact').value || '';
-        const propRef = $('inp-prop-ref').value || 'SSP-2026-001';
+        const propRef = $('inp-prop-ref').value || 'SW-2026-001';
         const termsText = ($('inp-terms').value || '').split('\n').map((line) => `<p class="mb-1">${line.replace(/</g, '&lt;')}</p>`).join('');
         const todayStr = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
 
-        const effBattStr = state.invType === 'Grid-Tied' || state.battQty === 0
-          ? 'Grid-Tied (No Battery)'
-          : `${fmtNum(calc.nominalBattKwh, 2)} kWh ${state.battChem}`;
+        const effBattStr = calc.effBattQty === 0
+          ? 'Grid-Tied (No Battery Storage)'
+          : `${calc.effBattQty} × ${calc.battSpec.model} (${fmtNum(calc.nominalBattKwh, 2)} kWh LFP)`;
+
+        let baselineHeadline = '';
+        if (state.mode === 'audit') {
+          baselineHeadline = `Audited Load: ${fmtNum(calc.monthlyKwh, 0)} kWh/mo (Implied Bill: ${fmtCurr(calc.effectiveBill)}/mo)`;
+        } else if (state.utilityBasis === 'kwh') {
+          baselineHeadline = `Monthly Usage Basis: ${fmtNum(calc.monthlyKwh, 0)} kWh/mo (Est. Bill: ${fmtCurr(calc.effectiveBill)}/mo)`;
+        } else {
+          baselineHeadline = `Monthly Bill Basis: ${fmtCurr(calc.effectiveBill)}/mo (Est. Usage: ${fmtNum(calc.monthlyKwh, 0)} kWh/mo)`;
+        }
 
         const bomRowsHtml = calc.bomItems
           .filter((item) => item.qty > 0)
@@ -1230,42 +1676,42 @@
           <!-- Letterhead -->
           <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-slate-900 pb-5">
             <div>
-              <div class="text-xs font-bold uppercase tracking-widest text-amber-600">Solar PV Engineering &amp; Commercial Proposal</div>
+              <div class="text-xs font-bold uppercase tracking-widest text-sky-600">Skyworth Photovoltaic &amp; Energy Storage Proposal</div>
               <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">${companyName}</h1>
               <p class="text-xs text-slate-500 mt-0.5">${companyContact}</p>
             </div>
             <div class="text-left sm:text-right text-xs space-y-1">
-              <div><span class="text-slate-500">Reference:</span> <strong class="text-slate-900">${propRef}</strong></div>
+              <div><span class="text-slate-500">Proposal Ref:</span> <strong class="text-slate-900">${propRef}</strong></div>
               <div><span class="text-slate-500">Date Prepared:</span> <strong class="text-slate-900">${todayStr}</strong></div>
-              <div><span class="text-slate-500">System Type:</span> <strong class="text-amber-700">${state.invType} Solar PV System</strong></div>
+              <div><span class="text-slate-500">Architecture:</span> <strong class="text-sky-700">Skyworth ${state.invType} System</strong></div>
             </div>
           </div>
 
           <!-- Client Info -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 rounded-xl p-4 border border-slate-200 text-xs sm:text-sm">
             <div>
-              <span class="text-xs uppercase font-bold text-slate-400 block">Prepared Exclusively For</span>
+              <span class="text-xs uppercase font-bold text-slate-400 block">Prepared For</span>
               <div class="font-bold text-slate-900 text-base mt-0.5">${clientName}</div>
               <div class="text-slate-600">${clientAddr}</div>
             </div>
             <div class="sm:text-right">
               <span class="text-xs uppercase font-bold text-slate-400 block">Baseline Utility Profile</span>
-              <div class="font-semibold text-slate-800 mt-0.5">Current Bill: ${fmtCurr(calc.effectiveBill)}/mo (${fmtNum(calc.monthlyKwh, 0)} kWh/mo)</div>
-              <div class="text-slate-500 text-xs">Tariff: ${fmtCurr(state.tariff)}/kWh • Site Irradiance: ${state.psh} PSH (${state.deratePct}% PR)</div>
+              <div class="font-semibold text-slate-800 mt-0.5">${baselineHeadline}</div>
+              <div class="text-slate-500 text-xs">Tariff: ${fmtCurr(state.tariff)}/kWh • Irradiance: ${state.psh} PSH (${state.deratePct}% PR)</div>
             </div>
           </div>
 
           <!-- Executive KPI Summary -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 page-break-avoid">
-            <div class="rounded-xl border border-slate-200 p-3.5 bg-amber-50/50">
-              <div class="text-[11px] font-bold uppercase text-amber-800">Proposed PV Array</div>
+            <div class="rounded-xl border border-slate-200 p-3.5 bg-sky-50/60">
+              <div class="text-[11px] font-bold uppercase text-sky-800">Skyworth PV Array</div>
               <div class="text-xl font-extrabold text-slate-900 mt-1">${fmtNum(calc.pvKwp, 2)} kWp</div>
-              <div class="text-xs text-slate-600">${state.panelQty} × ${state.panelWatt}W Modules</div>
+              <div class="text-xs text-slate-600">${state.panelQty} × ${calc.panelSpec.model}</div>
             </div>
             <div class="rounded-xl border border-slate-200 p-3.5 bg-emerald-50/60">
               <div class="text-[11px] font-bold uppercase text-emerald-800">Est. Monthly Savings</div>
               <div class="text-xl font-extrabold text-emerald-700 mt-1">${fmtCurrWhole(calc.achievedMonthlySavings)}</div>
-              <div class="text-xs text-emerald-800">${fmtNum(calc.achievedSavingsPct, 1)}% Bill Reduction</div>
+              <div class="text-xs text-emerald-800">${fmtNum(calc.achievedSavingsPct, 1)}% Bill Offset</div>
             </div>
             <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50">
               <div class="text-[11px] font-bold uppercase text-slate-500">Turnkey Investment</div>
@@ -1275,29 +1721,29 @@
             <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50">
               <div class="text-[11px] font-bold uppercase text-slate-500">Modeled 25-Yr Net Gain</div>
               <div class="text-xl font-extrabold text-slate-900 mt-1">${fmtCurrWhole(calc.net25YrProfit)}</div>
-              <div class="text-xs text-slate-600">${state.escalationPct}%/yr Tariff Escalation</div>
+              <div class="text-xs text-slate-600">0.4%/yr Linear Degradation</div>
             </div>
           </div>
 
           <!-- Technical Specifications Summary -->
           <div class="page-break-avoid">
-            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-2">Technical System Specifications</h3>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-2">Skyworth Technical System Specifications</h3>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs bg-white border border-slate-200 rounded-xl p-3.5">
               <div>
-                <span class="text-slate-400 block">Inverter Capacity</span>
-                <strong class="text-slate-900">${state.invQty} × ${state.invUnitKw} kW ${state.invType} (${fmtNum(calc.totalInvKw, 1)} kW AC)</strong>
+                <span class="text-slate-400 block">PV Module Spec</span>
+                <strong class="text-slate-900">${calc.panelSpec.model} (${state.panelWatt}W, ${calc.panelSpec.eff}% Eff)</strong>
               </div>
               <div>
-                <span class="text-slate-400 block">Battery Bank</span>
+                <span class="text-slate-400 block">Inverter Model</span>
+                <strong class="text-slate-900">${state.invQty} × ${calc.invSpec.model} (${fmtNum(calc.totalInvKw, 1)} kW AC)</strong>
+              </div>
+              <div>
+                <span class="text-slate-400 block">Energy Storage Bank</span>
                 <strong class="text-slate-900">${effBattStr}</strong>
               </div>
               <div>
-                <span class="text-slate-400 block">Est. Annual Yield</span>
-                <strong class="text-slate-900">${fmtNum(calc.annualGenKwh, 0)} kWh / yr</strong>
-              </div>
-              <div>
-                <span class="text-slate-400 block">Est. Roof Footprint</span>
-                <strong class="text-slate-900">${fmtNum(calc.roofAreaM2, 1)} m² (${fmtNum(calc.roofAreaFt2, 0)} ft²)</strong>
+                <span class="text-slate-400 block">Roof Area &amp; PV Weight</span>
+                <strong class="text-slate-900">${fmtNum(calc.roofAreaM2, 1)} m² (${fmtNum(calc.totalPanelWeightKg, 0)} kg)</strong>
               </div>
             </div>
           </div>
@@ -1320,7 +1766,7 @@
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="border-b-2 border-slate-800 text-slate-600 text-xs uppercase">
-                  <th class="py-2 pr-3">Description &amp; Technical Scope</th>
+                  <th class="py-2 pr-3">Skyworth Equipment &amp; Technical Scope</th>
                   <th class="py-2 px-3 text-center w-16">Qty</th>
                   <th class="py-2 px-3 text-right w-28">Unit Price</th>
                   <th class="py-2 pl-3 text-right w-32">Amount</th>
@@ -1356,9 +1802,9 @@
           <!-- Terms & Acceptance -->
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 pt-4 border-t border-slate-200 text-xs text-slate-600 page-break-avoid">
             <div class="sm:col-span-7 space-y-1">
-              <div class="font-bold uppercase text-slate-800 mb-1">Terms, Warranties &amp; Assumptions</div>
+              <div class="font-bold uppercase text-slate-800 mb-1">Terms, Skyworth Warranties &amp; Modeling Assumptions</div>
               ${termsText}
-              <p class="text-[11px] text-slate-400 pt-1">Note: Solar generation and savings figures are engineering estimates modeled from typical meteorological irradiance, site derating, and current utility tariffs.</p>
+              <p class="text-[11px] text-slate-400 pt-1">Note: Generation and savings figures are engineering estimates modeled from typical meteorological irradiance, ${state.deratePct}% performance ratio, ${state.escalationPct}%/yr tariff escalation, and Skyworth datasheet parameters.</p>
             </div>
             <div class="sm:col-span-5 flex flex-col justify-between space-y-6 pt-2">
               <div>
@@ -1378,83 +1824,99 @@
       function refreshAll(rebuildBom = true) {
         const calc = computeSystem();
 
-        // Update Derived Billing / Audit Summaries
-        $('out-monthly-kwh').textContent = `${fmtNum(calc.monthlyKwh, 0)} kWh`;
+        // Derived Utility Card
+        if (state.utilityBasis === 'bill') {
+          $('lbl-derived-primary').textContent = 'Monthly Usage';
+          $('out-derived-primary').textContent = `${fmtNum(calc.monthlyKwh, 0)} kWh`;
+        } else {
+          $('lbl-derived-primary').textContent = 'Est. Monthly Bill';
+          $('out-derived-primary').textContent = fmtCurrWhole(calc.effectiveBill);
+        }
         $('out-daily-kwh').textContent = `${fmtNum(calc.dailyKwh, 1)} kWh/d`;
 
         if (state.mode === 'audit') {
           $('audit-summary-bar').innerHTML = `
             <div><span class="text-slate-500 block">Daily Energy</span><strong class="text-slate-900">${fmtNum(calc.dailyKwh, 2)} kWh/day</strong></div>
+            <div><span class="text-slate-500 block">Monthly Energy</span><strong class="text-slate-900">${fmtNum(calc.monthlyKwh, 0)} kWh/mo</strong></div>
             <div><span class="text-slate-500 block">Implied Monthly Bill</span><strong class="text-amber-700">${fmtCurr(calc.effectiveBill)}/mo</strong></div>
-            <div><span class="text-slate-500 block">Diversified Peak</span><strong class="text-slate-900">${fmtNum(calc.peakLoadKw, 2)} kW</strong></div>
-            <div><span class="text-slate-500 block">Peak Motor Surge</span><strong class="text-slate-900">${fmtNum(calc.peakSurgeKw, 2)} kW</strong></div>
+            <div><span class="text-slate-500 block">Peak / Motor Surge</span><strong class="text-slate-900">${fmtNum(calc.peakLoadKw, 1)} / ${fmtNum(calc.peakSurgeKw, 1)} kW</strong></div>
           `;
         }
 
-        // Update Preset Button Active Highlights
+        // Highlight Active Preset Pills
         document.querySelectorAll('.watt-btn').forEach((b) => {
-          const active = Number(b.dataset.watt) === state.panelWatt;
-          b.className = `watt-btn px-2.5 py-1 rounded-md text-xs font-semibold border cursor-pointer transition ${active ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}`;
+          const active = b.dataset.pmodel === state.panelModelId;
+          b.className = `watt-btn px-2 py-1 rounded-md text-[11px] font-semibold border cursor-pointer transition ${active ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}`;
         });
         document.querySelectorAll('.arch-btn').forEach((b) => {
           const active = b.dataset.arch === state.invType;
-          b.className = `arch-btn py-1.5 px-2 rounded-lg text-xs font-bold border cursor-pointer transition ${active ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}`;
+          b.className = `arch-btn py-1.5 px-2 rounded-lg text-xs font-bold border cursor-pointer transition ${active ? 'bg-sky-600 text-white border-sky-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}`;
         });
         document.querySelectorAll('.invkw-btn').forEach((b) => {
-          const active = Number(b.dataset.kw) === state.invUnitKw;
-          b.className = `invkw-btn px-2 py-1 rounded-md text-xs font-semibold border cursor-pointer transition ${active ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}`;
+          const active = b.dataset.imodel === state.invModelId;
+          b.className = `invkw-btn px-2 py-1 rounded-md text-[11px] font-semibold border cursor-pointer transition ${active ? 'bg-sky-600 text-white border-sky-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}`;
         });
         document.querySelectorAll('.battkwh-btn').forEach((b) => {
-          const active = Number(b.dataset.kwh) === state.battUnitKwh;
-          b.className = `battkwh-btn px-2 py-1 rounded-md text-xs font-semibold border cursor-pointer transition ${active ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}`;
+          const active = b.dataset.bmodel === state.battModelId;
+          b.className = `battkwh-btn px-2 py-1.5 rounded-md text-[11px] font-bold border cursor-pointer transition ${active ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}`;
         });
 
         // Recommendation Banner & Sync Badges
         const rec = state.recommended;
         const panelsMatch = state.panelQty === rec.panelQty;
-        const invMatch = (state.invUnitKw * state.invQty) >= (rec.invUnitKw * rec.invQty) * 0.95 && (state.invUnitKw * state.invQty) <= (rec.invUnitKw * rec.invQty) * 1.25;
-        const effBattQty = state.invType === 'Grid-Tied' ? 0 : state.battQty;
-        const battMatch = effBattQty === rec.battQty;
+        const invMatch = state.invModelId === rec.invModelId && state.invQty === rec.invQty && Math.abs(state.invUnitKw - rec.invUnitKw) < 0.1;
+        const battMatch = state.invType === 'Grid-Tied'
+          ? calc.effBattQty === 0
+          : (state.battModelId === rec.battModelId && calc.effBattQty === rec.battQty);
 
+        const recInvModelName = rec.invModelId === 'CUSTOM'
+          ? `${rec.invUnitKw} kW Grid-Tied`
+          : rec.invModelId;
+        const recBattObj = SKYWORTH_BATTERIES.find((b) => b.id === rec.battModelId);
         const recBattText = state.invType === 'Grid-Tied'
-          ? 'No Battery (Grid-Tied)'
-          : `${rec.battQty} × ${state.battUnitKwh} kWh ${state.battChem}`;
-        $('rec-summary-text').textContent = `For ${state.savingsGoalPct}% savings on ${fmtCurr(calc.effectiveBill)}/mo: ${rec.panelQty} × ${state.panelWatt}W Panels (${fmtNum(rec.reqPvKwp, 2)} kWp) • ${rec.invQty} × ${rec.invUnitKw} kW ${state.invType} Inverter • ${recBattText}`;
+          ? 'No Battery (On-Grid)'
+          : `${rec.battQty} × ${recBattObj ? recBattObj.model : (rec.battUnitKwh + ' kWh')}`;
+
+        const basisBannerDesc = (state.mode === 'utility' && state.utilityBasis === 'kwh')
+          ? `${fmtNum(calc.monthlyKwh, 0)} kWh/mo (${fmtCurrWhole(calc.effectiveBill)}/mo)`
+          : `${fmtCurr(calc.effectiveBill)}/mo (${fmtNum(calc.monthlyKwh, 0)} kWh/mo)`;
+
+        $('rec-summary-text').textContent = `For ${state.savingsGoalPct}% target on ${basisBannerDesc}: ${rec.panelQty} × ${calc.panelSpec.model} (${fmtNum(rec.reqPvKwp, 2)} kWp) • ${rec.invQty} × ${recInvModelName} • ${recBattText}`;
 
         const allMatch = panelsMatch && invMatch && battMatch;
         $('badge-sync-status').textContent = allMatch
-          ? '✓ Active hardware matches engineering suggestion'
-          : '⚡ Custom hardware override active — quotation updated';
+          ? '✓ Active hardware matches Skyworth datasheet suggestion'
+          : '⚡ Custom Skyworth hardware override active — quotation synced';
         $('badge-sync-status').className = `text-xs font-medium ${allMatch ? 'text-emerald-300' : 'text-amber-300'}`;
 
         $('badge-rec-panels').textContent = panelsMatch ? 'Suggested' : `Suggested: ${rec.panelQty} pcs`;
         $('badge-rec-panels').className = `text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${panelsMatch ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`;
 
-        $('badge-rec-inv').textContent = invMatch ? 'Suggested' : `Suggested: ${rec.invQty}×${rec.invUnitKw}kW`;
+        $('badge-rec-inv').textContent = invMatch ? 'Suggested' : `Suggested: ${rec.invQty}× ${recInvModelName}`;
         $('badge-rec-inv').className = `text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${invMatch ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`;
 
-        $('badge-rec-batt').textContent = battMatch ? 'Suggested' : `Suggested: ${rec.battQty} pcs`;
+        $('badge-rec-batt').textContent = battMatch ? 'Suggested' : `Suggested: ${rec.battQty}× ${rec.battModelId}`;
         $('badge-rec-batt').className = `text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${battMatch ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`;
 
-        // Hardware Stats Cards
+        // Hardware Card Technical Footers
         $('hw-panel-stats').innerHTML = `
-          <div class="flex justify-between"><span>Total DC Array Size:</span><strong class="text-slate-900">${fmtNum(calc.pvKwp, 2)} kWp</strong></div>
-          <div class="flex justify-between"><span>Est. Monthly Yield:</span><strong class="text-amber-700">${fmtNum(calc.monthlyGenKwh, 0)} kWh/mo</strong></div>
-          <div class="flex justify-between"><span>Est. Roof Area:</span><strong class="text-slate-800">${fmtNum(calc.roofAreaM2, 1)} m² (${fmtNum(calc.roofAreaFt2, 0)} ft²)</strong></div>
+          <div class="flex justify-between"><span>Total DC Array:</span><strong class="text-slate-900">${fmtNum(calc.pvKwp, 2)} kWp (${calc.panelSpec.eff}% Eff)</strong></div>
+          <div class="flex justify-between"><span>Vmp / Voc (STC):</span><strong class="text-slate-700">${calc.panelSpec.vmp.toFixed(1)}V / ${calc.panelSpec.voc.toFixed(1)}V</strong></div>
+          <div class="flex justify-between"><span>Roof Area &amp; Weight:</span><strong class="text-slate-800">${fmtNum(calc.roofAreaM2, 1)} m² • ${fmtNum(calc.totalPanelWeightKg, 0)} kg</strong></div>
         `;
 
         $('hw-inv-stats').innerHTML = `
-          <div class="flex justify-between"><span>Total AC Output:</span><strong class="text-slate-900">${fmtNum(calc.totalInvKw, 1)} kW AC</strong></div>
-          <div class="flex justify-between"><span>DC / AC Ratio:</span><strong class="${calc.dcAcRatio > 1.35 || calc.dcAcRatio < 0.75 ? 'text-amber-600' : 'text-emerald-700'}">${fmtNum(calc.dcAcRatio, 2)}</strong></div>
-          <div class="flex justify-between"><span>Peak Surge Capacity (~2×):</span><strong class="text-slate-800">${fmtNum(calc.totalInvKw * 2, 1)} kW</strong></div>
+          <div class="flex justify-between"><span>Nom / Max AC Output:</span><strong class="text-slate-900">${fmtNum(calc.totalInvKw, 1)} / ${fmtNum(calc.totalInvMaxAcKw, 1)} kW</strong></div>
+          <div class="flex justify-between"><span>Max PV Input / DC-AC:</span><strong class="${calc.pvKwp > calc.totalInvMaxPvKw ? 'text-rose-600' : 'text-emerald-700'}">${fmtNum(calc.totalInvMaxPvKw, 1)} kWp (${fmtNum(calc.dcAcRatio, 2)}×)</strong></div>
+          <div class="flex justify-between"><span>MPPT Window:</span><strong class="text-slate-700">${calc.invSpec.mppts * state.invQty} MPPT (${calc.invSpec.mpptRange})</strong></div>
         `;
 
         $('hw-batt-stats').innerHTML = state.invType === 'Grid-Tied'
-          ? `<div class="text-slate-500 py-2 text-center">Grid-Tied inverter selected — battery bank bypassed in calculation &amp; quotation.</div>`
+          ? `<div class="text-slate-500 py-2 text-center">Grid-Tied SW-KTL selected — battery storage bypassed in calculation &amp; quotation.</div>`
           : `
             <div class="flex justify-between"><span>Nominal / Usable:</span><strong class="text-slate-900">${fmtNum(calc.nominalBattKwh, 2)} / ${fmtNum(calc.usableBattKwh, 2)} kWh</strong></div>
-            <div class="flex justify-between"><span>Max BMS Discharge:</span><strong class="text-slate-800">${fmtNum(calc.maxBattDischargeKw, 2)} kW</strong></div>
-            <div class="flex justify-between"><span>Est. Critical Backup:</span><strong class="text-emerald-700">${fmtNum(calc.estBackupAutonomyHrs, 1)} hrs (@ ${fmtNum(calc.criticalLoadKw, 1)} kW)</strong></div>
+            <div class="flex justify-between"><span>BMS Std / Max Draw:</span><strong class="text-slate-800">${fmtNum(calc.battStdDischgKw, 1)} / ${fmtNum(calc.battMaxDischgKw, 1)} kW</strong></div>
+            <div class="flex justify-between"><span>Backup Autonomy:</span><strong class="text-emerald-700">${fmtNum(calc.estBackupAutonomyHrs, 1)} hrs (${fmtNum(calc.totalBattWeightKg, 0)} kg)</strong></div>
           `;
 
         // Savings Progress & Cards
@@ -1465,19 +1927,19 @@
 
         $('savings-comparison-cards').innerHTML = `
           <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
-            <span class="text-xs text-slate-500 block">Current Monthly Bill</span>
+            <span class="text-xs text-slate-500 block">Baseline Monthly Usage / Bill</span>
             <span class="text-xl font-extrabold text-slate-900">${fmtCurrWhole(calc.effectiveBill)}</span>
-            <span class="text-[11px] text-slate-400 block mt-0.5">${fmtNum(calc.monthlyKwh, 0)} kWh / month</span>
+            <span class="text-[11px] text-slate-500 block mt-0.5">${fmtNum(calc.monthlyKwh, 0)} kWh / month</span>
           </div>
           <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5">
             <span class="text-xs text-emerald-800 font-semibold block">Est. Monthly Savings</span>
             <span class="text-xl font-extrabold text-emerald-700">${fmtCurrWhole(calc.achievedMonthlySavings)}</span>
-            <span class="text-[11px] text-emerald-700 block mt-0.5">${fmtNum(calc.achievedSavingsPct, 1)}% reduction</span>
+            <span class="text-[11px] text-emerald-700 block mt-0.5">${fmtNum(calc.achievedSavingsPct, 1)}% offset • ${fmtNum(calc.monthlyGenKwh, 0)} kWh yield</span>
           </div>
           <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3.5">
             <span class="text-xs text-amber-900 font-semibold block">Est. New Monthly Bill</span>
             <span class="text-xl font-extrabold text-slate-900">${fmtCurrWhole(calc.newMonthlyBill)}</span>
-            <span class="text-[11px] text-slate-500 block mt-0.5">${calc.extraExportCredit > 0 ? '+' + fmtCurrWhole(calc.extraExportCredit) + ' rollover credit' : 'Remaining utility charge'}</span>
+            <span class="text-[11px] text-slate-500 block mt-0.5">${calc.extraExportCredit > 0 ? '+' + fmtCurrWhole(calc.extraExportCredit) + ' export credit' : 'Remaining utility charge'}</span>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
             <span class="text-xs text-slate-500 block">Year-1 Annual Savings</span>
@@ -1486,11 +1948,13 @@
           </div>
         `;
 
-        // 4 Engineering Diagnostics
-        const dcOk = calc.dcAcRatio >= 0.8 && calc.dcAcRatio <= 1.35;
-        const invLoadOk = state.invType === 'Grid-Tied' || (calc.totalInvKw >= calc.peakLoadKw * 1.15 && calc.totalInvKw * 2 >= calc.peakSurgeKw);
-        const bmsOk = state.invType === 'Grid-Tied' || calc.nominalBattKwh === 0 || calc.maxBattDischargeKw >= calc.criticalLoadKw;
-        const rechargeOk = state.invType === 'Grid-Tied' || calc.usableBattKwh === 0 || calc.surplusSolar >= (calc.usableBattKwh * 0.75);
+        // 4 Skyworth Datasheet Engineering Checks
+        const pvInputOk = calc.pvKwp <= calc.totalInvMaxPvKw && calc.dcAcRatio >= 0.75;
+        const stringCapacityMax = calc.totalMaxStrings * calc.maxPanelsPerString;
+        const stringFitOk = state.panelQty >= calc.minPanelsPerString && state.panelQty <= stringCapacityMax;
+        const invLoadOk = state.invType === 'Grid-Tied' || (calc.totalInvMaxAcKw >= calc.peakLoadKw && calc.totalInvSurgeKva >= calc.peakSurgeKw);
+        const parallelOk = calc.effBattQty <= calc.battSpec.maxParallel;
+        const bmsOk = state.invType === 'Grid-Tied' || calc.effBattQty === 0 || (calc.effectiveBackupDischgKw >= calc.criticalLoadKw && parallelOk);
 
         const badge = (ok, passTxt, warnTxt) => ok
           ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">${passTxt}</span>`
@@ -1498,20 +1962,20 @@
 
         $('diagnostics-grid').innerHTML = `
           <div class="rounded-xl border border-slate-200 p-3 text-xs space-y-1">
-            <div class="flex items-center justify-between"><strong class="text-slate-700">DC/AC Ratio</strong>${badge(dcOk, 'Optimal', 'Check Ratio')}</div>
-            <p class="text-slate-500">${fmtNum(calc.dcAcRatio, 2)} ratio (target 0.85–1.35 to minimize clipping).</p>
+            <div class="flex items-center justify-between"><strong class="text-slate-700">PV Input vs. Datasheet</strong>${badge(pvInputOk, 'Within Spec', 'Check PV kWp')}</div>
+            <p class="text-slate-500">${fmtNum(calc.pvKwp, 2)} kWp array vs. ${fmtNum(calc.totalInvMaxPvKw, 1)} kWp max DC rating (${fmtNum(calc.dcAcRatio, 2)} DC/AC).</p>
           </div>
           <div class="rounded-xl border border-slate-200 p-3 text-xs space-y-1">
-            <div class="flex items-center justify-between"><strong class="text-slate-700">Inverter Headroom</strong>${badge(invLoadOk, 'Pass', 'Undersized')}</div>
-            <p class="text-slate-500">${fmtNum(calc.totalInvKw, 1)} kW AC vs. ${fmtNum(calc.peakLoadKw, 1)} kW peak (${fmtNum(calc.peakSurgeKw, 1)} kW surge).</p>
+            <div class="flex items-center justify-between"><strong class="text-slate-700">MPPT String Window</strong>${badge(stringFitOk, 'Compatible', 'Check Strings')}</div>
+            <p class="text-slate-500">${calc.minPanelsPerString}–${calc.maxPanelsPerString} panels/string (@ ${calc.invSpec.maxDcV}V max, up to ${calc.totalMaxStrings} strings total).</p>
           </div>
           <div class="rounded-xl border border-slate-200 p-3 text-xs space-y-1">
-            <div class="flex items-center justify-between"><strong class="text-slate-700">Battery BMS C-Rate</strong>${badge(bmsOk, 'Safe', 'High Draw')}</div>
-            <p class="text-slate-500">${state.invType === 'Grid-Tied' ? 'N/A for Grid-Tied system.' : fmtNum(calc.maxBattDischargeKw, 1) + ' kW continuous BMS limit vs. ' + fmtNum(calc.criticalLoadKw, 1) + ' kW backup load.'}</p>
+            <div class="flex items-center justify-between"><strong class="text-slate-700">AC &amp; 10s Surge Headroom</strong>${badge(invLoadOk, 'Pass', 'Undersized')}</div>
+            <p class="text-slate-500">${state.invType === 'Grid-Tied' ? calc.invSpec.phase : fmtNum(calc.totalInvMaxAcKw, 1) + ' kW max AC (' + fmtNum(calc.totalInvSurgeKva, 1) + ' kVA 10s backup) vs. ' + fmtNum(calc.peakSurgeKw, 1) + ' kW surge.'}</p>
           </div>
           <div class="rounded-xl border border-slate-200 p-3 text-xs space-y-1">
-            <div class="flex items-center justify-between"><strong class="text-slate-700">Solar Battery Recharge</strong>${badge(rechargeOk, 'Sufficient', 'Low Surplus')}</div>
-            <p class="text-slate-500">${state.invType === 'Grid-Tied' ? 'Direct daytime grid feed.' : fmtNum(calc.surplusSolar, 1) + ' kWh/day daytime PV surplus available to charge ' + fmtNum(calc.usableBattKwh, 1) + ' kWh bank.'}</p>
+            <div class="flex items-center justify-between"><strong class="text-slate-700">SWR Battery BMS &amp; Parallel</strong>${badge(bmsOk, 'Safe', parallelOk ? 'High Draw' : '>16 Units')}</div>
+            <p class="text-slate-500">${state.invType === 'Grid-Tied' ? 'N/A for Grid-Tied SW-KTL.' : fmtNum(calc.effectiveBackupDischgKw, 1) + ' kW max discharge vs. ' + fmtNum(calc.criticalLoadKw, 1) + ' kW critical (' + calc.effBattQty + '/16 parallel).'}</p>
           </div>
         `;
 
@@ -1521,12 +1985,12 @@
         $('financial-summary-cards').innerHTML = `
           <div class="col-span-2 bg-slate-900 text-white rounded-2xl p-4 flex items-center justify-between">
             <div>
-              <span class="text-xs uppercase tracking-wider text-amber-400 font-bold block">Net Turnkey Quotation</span>
+              <span class="text-xs uppercase tracking-wider text-sky-400 font-bold block">Net Turnkey Quotation</span>
               <span class="text-2xl sm:text-3xl font-extrabold">${fmtCurr(calc.netContractPrice)}</span>
             </div>
             <div class="text-right text-xs text-slate-300">
-              <div>${ fmtCurr(calc.pvKwp > 0 ? calc.netContractPrice / calc.pvKwp : 0) } / kWp</div>
-              <div class="text-emerald-400 font-semibold mt-0.5">Live Auto-Synced Quote</div>
+              <div>${fmtCurr(calc.pvKwp > 0 ? calc.netContractPrice / calc.pvKwp : 0)} / kWp</div>
+              <div class="text-emerald-400 font-semibold mt-0.5">Skyworth BOM Auto-Synced</div>
             </div>
           </div>
           <div class="bg-white rounded-2xl border border-slate-200 p-4">
@@ -1535,32 +1999,44 @@
             <span class="text-[11px] text-emerald-700 font-semibold block mt-0.5">${fmtNum(calc.annualizedRoiPct, 1)}% Yr-1 Yield</span>
           </div>
           <div class="bg-white rounded-2xl border border-slate-200 p-4">
-            <span class="text-xs text-slate-500 block">25-Yr Net Profit</span>
+            <span class="text-xs text-slate-500 block">Modeled 25-Yr Net Gain</span>
             <span class="text-xl font-extrabold text-emerald-700">${fmtCurrWhole(calc.net25YrProfit)}</span>
-            <span class="text-[11px] text-slate-400 block mt-0.5">Incl. ${state.escalationPct}%/yr escalation</span>
+            <span class="text-[11px] text-slate-400 block mt-0.5">${state.escalationPct}%/yr escalation • 0.4%/yr deg.</span>
           </div>
         `;
 
-        // Update Charts
         $('chart-seasonal-calc').innerHTML = buildSeasonalSvg(calc.monthlyGenKwh, calc.monthlyKwh);
         $('chart-cashflow-calc').innerHTML = buildCashflowSvg(calc.cashflow);
 
-        // Keep Client Proposal View Fresh
         renderProposalView(calc);
       }
 
-      // Apply Recommended Hardware in 1 Click
+      // Apply Recommended Skyworth System in 1 Click
       function applyRecommendedSystem() {
         const rec = state.recommended;
         state.panelQty = rec.panelQty;
+        state.invModelId = rec.invModelId;
         state.invUnitKw = rec.invUnitKw;
         state.invQty = rec.invQty;
-        state.battQty = state.invType === 'Grid-Tied' ? 0 : rec.battQty;
+
+        if (state.invType === 'Grid-Tied') {
+          state.battQty = 0;
+        } else {
+          state.battModelId = rec.battModelId;
+          state.battUnitKwh = rec.battUnitKwh;
+          state.battQty = rec.battQty;
+        }
 
         $('inp-panel-qty').value = state.panelQty;
+        $('sel-inv-model').value = state.invModelId;
         $('inp-inv-kw').value = state.invUnitKw;
         $('inp-inv-qty').value = state.invQty;
+        $('sel-batt-model').value = state.battModelId;
+        $('inp-batt-kwh').value = state.battUnitKwh;
         $('inp-batt-qty').value = state.battQty;
+
+        state.customUnitPrices.inverter = null;
+        state.customUnitPrices.battery = null;
 
         refreshAll(true);
       }
@@ -1571,17 +2047,17 @@
         if (tab === 'calc') {
           $('view-calculator').classList.remove('hidden');
           $('view-proposal').classList.add('hidden');
-          $('tab-btn-calc').className = 'px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 transition';
-          $('tab-btn-proposal').className = 'px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition';
+          $('tab-btn-calc').className = 'px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-sky-500 text-slate-950 transition cursor-pointer';
+          $('tab-btn-proposal').className = 'px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer';
         } else {
           $('view-calculator').classList.add('hidden');
           $('view-proposal').classList.remove('hidden');
-          $('tab-btn-proposal').className = 'px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 transition';
-          $('tab-btn-calc').className = 'px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition';
+          $('tab-btn-proposal').className = 'px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-sky-500 text-slate-950 transition cursor-pointer';
+          $('tab-btn-calc').className = 'px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer';
         }
       }
 
-      // Bind Event Listeners
+      // Bind All Event Listeners
       function initEvents() {
         $('tab-btn-calc').addEventListener('click', () => setTab('calc'));
         $('tab-btn-proposal').addEventListener('click', () => setTab('proposal'));
@@ -1596,24 +2072,31 @@
           state.currency = e.target.value;
           const nextCfg = CURRENCIES[state.currency];
           state.tariff = nextCfg.rate;
-          state.monthlyBill = nextCfg.presets[1];
-          // Scale discount & reset custom unit prices so BOM reflects new currency cleanly
+
+          if (state.utilityBasis === 'kwh') {
+            const rawBill = state.monthlyKwhInput * state.tariff;
+            state.monthlyBill = state.currency === 'PHP' ? Math.round(rawBill) : Math.round(rawBill * 100) / 100;
+          } else {
+            state.monthlyBill = nextCfg.presets[1];
+            state.monthlyKwhInput = Math.round(state.monthlyBill / state.tariff);
+          }
+
           state.discount = Math.round((state.discount / prevMult) * nextCfg.mult);
           Object.keys(state.customUnitPrices).forEach((k) => { state.customUnitPrices[k] = null; });
 
           $('inp-tariff').value = state.tariff;
           $('inp-monthly-bill').value = state.monthlyBill;
+          $('inp-monthly-kwh').value = state.monthlyKwhInput;
           $('inp-discount').value = state.discount;
           renderBillPresets();
           refreshAll(true);
         });
 
-        // Client metadata updates proposal live
         ['inp-client-name', 'inp-client-address', 'inp-company-name', 'inp-company-contact', 'inp-prop-ref', 'inp-terms'].forEach((id) => {
           $(id).addEventListener('input', () => refreshAll(false));
         });
 
-        // Site PSH & Derate
+        // PSH & Derate
         $('sel-psh-preset').addEventListener('change', (e) => {
           if (e.target.value !== 'custom') {
             state.psh = parseFloat(e.target.value);
@@ -1634,28 +2117,20 @@
           refreshAll(true);
         });
 
-        // Mode Switch
-        $('btn-mode-bill').addEventListener('click', () => {
-          state.mode = 'bill';
-          $('panel-mode-bill').classList.remove('hidden');
-          $('panel-mode-audit').classList.add('hidden');
-          $('btn-mode-bill').className = 'px-3 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition';
-          $('btn-mode-audit').className = 'px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
-          refreshAll(true);
-        });
-        $('btn-mode-audit').addEventListener('click', () => {
-          state.mode = 'audit';
-          $('panel-mode-audit').classList.remove('hidden');
-          $('panel-mode-bill').classList.add('hidden');
-          $('btn-mode-audit').className = 'px-3 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition';
-          $('btn-mode-bill').className = 'px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
-          renderApplianceTable();
-          refreshAll(true);
-        });
+        // Mode & Basis Switchers
+        $('btn-mode-bill').addEventListener('click', () => setModeAndBasis('utility', 'bill'));
+        $('btn-mode-kwh').addEventListener('click', () => setModeAndBasis('utility', 'kwh'));
+        $('btn-mode-audit').addEventListener('click', () => setModeAndBasis('audit', state.utilityBasis));
+        $('btn-basis-bill').addEventListener('click', () => setModeAndBasis('utility', 'bill'));
+        $('btn-basis-kwh').addEventListener('click', () => setModeAndBasis('utility', 'kwh'));
 
-        // Billing & Goal Inputs
+        // Utility & Goal Inputs
         $('inp-monthly-bill').addEventListener('input', (e) => {
           state.monthlyBill = Math.max(0, parseFloat(e.target.value) || 0);
+          refreshAll(true);
+        });
+        $('inp-monthly-kwh').addEventListener('input', (e) => {
+          state.monthlyKwhInput = Math.max(0, parseFloat(e.target.value) || 0);
           refreshAll(true);
         });
         $('inp-tariff').addEventListener('input', (e) => {
@@ -1690,7 +2165,7 @@
           refreshAll(true);
         });
 
-        // Audit controls
+        // Appliance Audit
         $('btn-add-appliance').addEventListener('click', () => {
           state.appliances.push({ id: Date.now(), name: 'New Appliance', qty: 1, watts: 200, surge: 1.0, hours: 4, critical: false });
           renderApplianceTable();
@@ -1702,20 +2177,41 @@
           refreshAll(true);
         });
 
-        // Apply Suggested System Button
         $('btn-apply-suggested').addEventListener('click', applyRecommendedSystem);
 
-        // Hardware Customizer: Panels
+        // Skyworth PV Module Controls
+        $('sel-panel-model').addEventListener('change', (e) => {
+          state.panelModelId = e.target.value;
+          const found = SKYWORTH_PANELS.find((p) => p.id === state.panelModelId);
+          if (found) {
+            state.panelWatt = found.watt;
+            $('inp-panel-watt').value = found.watt;
+          }
+          state.customUnitPrices.panel = null;
+          state.customUnitPrices.racking = null;
+          refreshAll(true);
+        });
         document.querySelectorAll('.watt-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
-            state.panelWatt = Number(btn.dataset.watt);
-            $('inp-panel-watt').value = state.panelWatt;
-            if (state.customUnitPrices.panel !== null) state.customUnitPrices.panel = null;
-            refreshAll(true);
+            const found = SKYWORTH_PANELS.find((p) => p.id === btn.dataset.pmodel);
+            if (found) {
+              state.panelModelId = found.id;
+              state.panelWatt = found.watt;
+              $('sel-panel-model').value = found.id;
+              $('inp-panel-watt').value = found.watt;
+              state.customUnitPrices.panel = null;
+              state.customUnitPrices.racking = null;
+              refreshAll(true);
+            }
           });
         });
         $('inp-panel-watt').addEventListener('input', (e) => {
-          state.panelWatt = Math.max(50, parseFloat(e.target.value) || 50);
+          const w = Math.max(50, parseFloat(e.target.value) || 50);
+          state.panelWatt = w;
+          const exact = SKYWORTH_PANELS.find((p) => p.watt === w);
+          state.panelModelId = exact ? exact.id : 'CUSTOM';
+          $('sel-panel-model').value = state.panelModelId;
+          state.customUnitPrices.panel = null;
           refreshAll(true);
         });
         $('btn-panel-dec').addEventListener('click', () => {
@@ -1733,7 +2229,7 @@
           refreshAll(true);
         });
 
-        // Hardware Customizer: Inverter
+        // Skyworth Inverter Controls
         document.querySelectorAll('.arch-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.invType = btn.dataset.arch;
@@ -1744,20 +2240,27 @@
               state.battQty = 1;
               $('inp-batt-qty').value = 1;
             }
+            populateInverterDropdownAndPresets();
             state.customUnitPrices.inverter = null;
             refreshAll(true);
           });
         });
-        document.querySelectorAll('.invkw-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.invUnitKw = Number(btn.dataset.kw);
-            $('inp-inv-kw').value = state.invUnitKw;
-            state.customUnitPrices.inverter = null;
-            refreshAll(true);
-          });
+        $('sel-inv-model').addEventListener('change', (e) => {
+          state.invModelId = e.target.value;
+          const found = getActiveInverterCatalog().find((i) => i.id === state.invModelId);
+          if (found) {
+            state.invUnitKw = found.kw;
+            $('inp-inv-kw').value = found.kw;
+          }
+          state.customUnitPrices.inverter = null;
+          refreshAll(true);
         });
         $('inp-inv-kw').addEventListener('input', (e) => {
-          state.invUnitKw = Math.max(0.5, parseFloat(e.target.value) || 0.5);
+          const kw = Math.max(0.5, parseFloat(e.target.value) || 0.5);
+          state.invUnitKw = kw;
+          const exact = getActiveInverterCatalog().find((i) => Math.abs(i.kw - kw) < 0.01);
+          state.invModelId = exact ? exact.id : 'CUSTOM';
+          $('sel-inv-model').value = state.invModelId;
           state.customUnitPrices.inverter = null;
           refreshAll(true);
         });
@@ -1776,22 +2279,44 @@
           refreshAll(true);
         });
 
-        // Hardware Customizer: Battery
-        $('sel-batt-chem').addEventListener('change', (e) => {
-          state.battChem = e.target.value;
+        // Skyworth Battery Controls
+        $('sel-batt-model').addEventListener('change', (e) => {
+          state.battModelId = e.target.value;
+          const found = SKYWORTH_BATTERIES.find((b) => b.id === state.battModelId);
+          if (found) {
+            state.battUnitKwh = found.kwh;
+            $('inp-batt-kwh').value = found.kwh;
+          }
           state.customUnitPrices.battery = null;
           refreshAll(true);
         });
         document.querySelectorAll('.battkwh-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
-            state.battUnitKwh = Number(btn.dataset.kwh);
-            $('inp-batt-kwh').value = state.battUnitKwh;
-            state.customUnitPrices.battery = null;
-            refreshAll(true);
+            const found = SKYWORTH_BATTERIES.find((b) => b.id === btn.dataset.bmodel);
+            if (found) {
+              if (state.invType === 'Grid-Tied') {
+                state.invType = 'Hybrid';
+                populateInverterDropdownAndPresets();
+                if (state.battQty === 0) {
+                  state.battQty = 1;
+                  $('inp-batt-qty').value = 1;
+                }
+              }
+              state.battModelId = found.id;
+              state.battUnitKwh = found.kwh;
+              $('sel-batt-model').value = found.id;
+              $('inp-batt-kwh').value = found.kwh;
+              state.customUnitPrices.battery = null;
+              refreshAll(true);
+            }
           });
         });
         $('inp-batt-kwh').addEventListener('input', (e) => {
-          state.battUnitKwh = Math.max(0.5, parseFloat(e.target.value) || 0.5);
+          const kwh = Math.max(0.5, parseFloat(e.target.value) || 0.5);
+          state.battUnitKwh = kwh;
+          const exact = SKYWORTH_BATTERIES.find((b) => Math.abs(b.kwh - kwh) < 0.01);
+          state.battModelId = exact ? exact.id : 'CUSTOM';
+          $('sel-batt-model').value = state.battModelId;
           state.customUnitPrices.battery = null;
           refreshAll(true);
         });
@@ -1801,7 +2326,10 @@
           refreshAll(true);
         });
         $('btn-batt-inc').addEventListener('click', () => {
-          if (state.invType === 'Grid-Tied') state.invType = 'Hybrid';
+          if (state.invType === 'Grid-Tied') {
+            state.invType = 'Hybrid';
+            populateInverterDropdownAndPresets();
+          }
           state.battQty += 1;
           $('inp-batt-qty').value = state.battQty;
           refreshAll(true);
@@ -1830,8 +2358,12 @@
         });
       }
 
-      // Initialize App
+      // Initialize Application
+      populatePanelDropdown();
+      populateInverterDropdownAndPresets();
+      populateBatteryDropdown();
       renderBillPresets();
+      renderKwhPresets();
       initEvents();
       refreshAll(true);
       applyRecommendedSystem();
