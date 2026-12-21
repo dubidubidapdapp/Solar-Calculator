@@ -59,9 +59,9 @@
         <div>
           <div class="flex items-center gap-2">
             <span class="font-bold text-lg tracking-tight">SolarSpec Pro</span>
-            <span class="text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-semibold">Skyworth PV &amp; ESS Edition</span>
+            <span class="text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-semibold">Skyworth 1Ø &amp; 3Ø Edition</span>
           </div>
-          <p class="text-xs text-slate-400">Skyworth QM Modules • SWH Hybrid • SW C&amp;I KTL • SWR LFP Storage</p>
+          <p class="text-xs text-slate-400">QM Modules (620W–730W) • SWH 1Ø Hybrid (3–12kW) • SW 3Ø KTL (30–125kW) • SWR LFP</p>
         </div>
       </div>
 
@@ -105,48 +105,86 @@
   <!-- ========================================================= -->
   <main id="view-calculator" class="no-print flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- TOP ROW: CLIENT DETAILS + BILLING / kWh / LOAD INPUTS -->
+    <!-- TOP ROW: CLIENT & ELECTRICAL SYSTEM + BILLING / kWh / LOAD INPUTS -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-      <!-- LEFT COLUMN (4 cols): Client & Site Conditions -->
+      <!-- LEFT COLUMN (4 cols): Client, Electrical Phase/Voltage & Site Conditions -->
       <section class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
           <h2 class="font-bold text-slate-800 text-base flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
-            Client &amp; Site Profile
+            Client &amp; Electrical Supply
           </h2>
           <span class="text-xs text-slate-400 font-medium">Step 1</span>
         </div>
 
-        <div class="space-y-3">
+        <div class="space-y-2.5">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Client / Account Name</label>
-            <input id="inp-client-name" type="text" value="Juan Dela Cruz Residence" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+            <input id="inp-client-name" type="text" value="Juan Dela Cruz Residence" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Installation Address</label>
-            <input id="inp-client-address" type="text" value="Makati City, Metro Manila" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+            <input id="inp-client-address" type="text" value="Makati City, Metro Manila" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
           </div>
-          <div class="grid grid-cols-2 gap-2.5">
+          <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Your Company Name</label>
-              <input id="inp-company-name" type="text" value="Skyworth Solar Partner" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+              <input id="inp-company-name" type="text" value="Skyworth Solar Partner" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs sm:text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Proposal Ref #</label>
-              <input id="inp-prop-ref" type="text" value="SW-2026-104" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+              <input id="inp-prop-ref" type="text" value="SW-2026-104" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs sm:text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
             </div>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Prepared By / Contact Info</label>
-            <input id="inp-company-contact" type="text" value="Solar Engineering Team • Authorized Skyworth PV Installer" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+            <input id="inp-company-contact" type="text" value="Solar Engineering Team • Authorized Skyworth PV Installer" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none" />
           </div>
         </div>
 
-        <div class="pt-2 border-t border-slate-100 space-y-3">
+        <!-- CLIENT ELECTRICAL PHASE & VOLTAGE SELECTOR -->
+        <div class="p-3.5 rounded-xl bg-sky-50/80 border border-sky-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-950">Client Electrical System</span>
+            <span id="lbl-elec-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-600 text-white">1Ø • 230V</span>
+          </div>
+
+          <!-- Single Phase vs Three Phase -->
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="btn-phase-1p" type="button" class="py-2 px-2.5 rounded-lg text-xs font-bold border transition cursor-pointer bg-sky-600 text-white border-sky-600 shadow-xs">
+              Single Phase (1Ø)
+            </button>
+            <button id="btn-phase-3p" type="button" class="py-2 px-2.5 rounded-lg text-xs font-bold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
+              Three Phase (3Ø)
+            </button>
+          </div>
+
+          <!-- 1-Phase Voltage Info -->
+          <div id="wrap-1p-volt" class="text-[11px] text-sky-900/80 bg-white/80 rounded-lg px-2.5 py-1.5 border border-sky-100">
+            Standard <strong>220V / 230V AC</strong> Single-Phase (L/N/PE) — matches Skyworth <strong>SWH 3kW–12kW</strong> series.
+          </div>
+
+          <!-- 3-Phase Voltage Selector (230V vs 400V) -->
+          <div id="wrap-3p-volt" class="hidden space-y-1.5 pt-1 border-t border-sky-200/80">
+            <label class="block text-[11px] font-bold text-sky-950">Three-Phase Line Voltage:</label>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="btn-3p-230" type="button" class="py-1.5 px-2 rounded-lg text-xs font-bold border transition cursor-pointer">
+                3Ø • 230V (127/220V)
+              </button>
+              <button id="btn-3p-400" type="button" class="py-1.5 px-2 rounded-lg text-xs font-bold border transition cursor-pointer">
+                3Ø • 400V (230/400V)
+              </button>
+            </div>
+            <p id="lbl-3p-hint" class="text-[11px] text-sky-900/80 leading-snug"></p>
+          </div>
+        </div>
+
+        <!-- Site Irradiance & Derating -->
+        <div class="pt-2 border-t border-slate-100 space-y-2.5">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Regional Solar Irradiance Preset</label>
-            <select id="sel-psh-preset" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:ring-2 focus:ring-sky-500 focus:outline-none">
+            <select id="sel-psh-preset" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs sm:text-sm bg-slate-50 focus:ring-2 focus:ring-sky-500 focus:outline-none">
               <option value="4.6">Metro Manila / Luzon (4.6 Peak Sun Hrs)</option>
               <option value="4.8">Cebu / Visayas (4.8 Peak Sun Hrs)</option>
               <option value="5.0">Davao / Mindanao (5.0 Peak Sun Hrs)</option>
@@ -157,21 +195,21 @@
             </select>
           </div>
 
-          <div>
-            <div class="flex justify-between text-xs font-semibold mb-1">
-              <span class="text-slate-600">Peak Sun Hours (PSH)</span>
-              <span id="lbl-psh" class="text-sky-700 font-bold">4.6 hrs/day</span>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold mb-1">
+                <span class="text-slate-600">Peak Sun Hrs</span>
+                <span id="lbl-psh" class="text-sky-700 font-bold">4.6 h</span>
+              </div>
+              <input id="inp-psh" type="range" min="2.5" max="7.0" step="0.1" value="4.6" class="w-full" />
             </div>
-            <input id="inp-psh" type="range" min="2.5" max="7.0" step="0.1" value="4.6" class="w-full" />
-          </div>
-
-          <div>
-            <div class="flex justify-between text-xs font-semibold mb-1">
-              <span class="text-slate-600">System Performance Ratio (Derating)</span>
-              <span id="lbl-derate" class="text-slate-800 font-bold">82%</span>
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold mb-1">
+                <span class="text-slate-600">Perf. Ratio</span>
+                <span id="lbl-derate" class="text-slate-800 font-bold">82%</span>
+              </div>
+              <input id="inp-derate" type="range" min="65" max="92" step="1" value="82" class="w-full" />
             </div>
-            <input id="inp-derate" type="range" min="65" max="92" step="1" value="82" class="w-full" />
-            <p class="text-[11px] text-slate-400 mt-0.5">Accounts for temperature, wiring, inverter &amp; soiling losses.</p>
           </div>
         </div>
       </section>
@@ -184,7 +222,7 @@
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
               Client Consumption Basis &amp; Desired Savings Goal
             </h2>
-            <p class="text-xs text-slate-500">Size Residential (SWH + SWR) or C&amp;I (SW030KTL–SW125KTL) systems from Monthly Bill, Monthly kWh, or Load Audit.</p>
+            <p class="text-xs text-slate-500">Size Residential (1Ø SWH + SWR) or Commercial 3Ø (SW030KTL–SW125KTL) systems from Monthly Bill, kWh, or Load Audit.</p>
           </div>
 
           <!-- 3-Way Basis / Mode Switch -->
@@ -339,7 +377,7 @@
           <div class="md:col-span-3 bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
             <div>
               <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Est. Peak Load (kW)</label>
-              <input id="inp-peak-load" type="number" min="0.5" max="1000" step="0.5" value="4.5" class="w-full rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-900" />
+              <input id="inp-peak-load" type="number" min="0.5" max="2000" step="0.5" value="4.5" class="w-full rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-900" />
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Target Backup Hours</label>
@@ -355,6 +393,7 @@
       <div class="space-y-1 max-w-4xl">
         <div class="flex flex-wrap items-center gap-2">
           <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-400 text-slate-950">Skyworth Recommended System</span>
+          <span id="badge-elec-summary" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-sky-300 border border-sky-700/60">1Ø • 230V Supply</span>
           <span id="badge-sync-status" class="text-xs text-emerald-300 font-medium">✓ Active hardware matches Skyworth datasheet recommendation</span>
         </div>
         <p id="rec-summary-text" class="text-sm sm:text-base font-semibold text-slate-100">
@@ -371,8 +410,8 @@
     <!-- ========================================================= -->
     <section class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="font-bold text-slate-800 text-lg">Skyworth Equipment Customizer</h2>
-        <p class="text-xs text-slate-500">Select exact Skyworth models or enter custom specs — every adjustment updates savings, string diagnostics &amp; BOM pricing.</p>
+        <h2 class="font-bold text-slate-800 text-lg">Skyworth Equipment Customizer (3 kW – 125 kW+ Scalable)</h2>
+        <p class="text-xs text-slate-500">All Single-Phase SWH (3–12kW) and Three-Phase SW-KTL (30–125kW) inverters are directly selectable below.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -391,9 +430,7 @@
             <!-- Skyworth PV Model Dropdown -->
             <div>
               <label for="sel-panel-model" class="block text-xs font-semibold text-slate-600 mb-1">Skyworth Module Model</label>
-              <select id="sel-panel-model" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold bg-slate-50 text-slate-900 focus:ring-2 focus:ring-sky-500 focus:outline-none">
-                <!-- Populated from SKYWORTH_PANELS -->
-              </select>
+              <select id="sel-panel-model" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold bg-slate-50 text-slate-900 focus:ring-2 focus:ring-sky-500 focus:outline-none"></select>
             </div>
 
             <!-- Quick Wattage Presets + Custom Wattage -->
@@ -419,7 +456,7 @@
               <label class="block text-xs font-semibold text-slate-600 mb-1">Number of Solar Panels</label>
               <div class="flex items-center gap-2">
                 <button id="btn-panel-dec" type="button" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 font-extrabold text-lg text-slate-700 cursor-pointer">−</button>
-                <input id="inp-panel-qty" type="number" min="0" max="5000" step="1" value="13" class="flex-1 text-center rounded-lg border border-slate-300 py-2 text-lg font-extrabold text-slate-900" />
+                <input id="inp-panel-qty" type="number" min="0" max="10000" step="1" value="13" class="flex-1 text-center rounded-lg border border-slate-300 py-2 text-lg font-extrabold text-slate-900" />
                 <button id="btn-panel-inc" type="button" class="w-10 h-10 rounded-lg bg-amber-500 hover:bg-amber-400 font-extrabold text-lg text-slate-950 cursor-pointer">+</button>
               </div>
             </div>
@@ -428,7 +465,7 @@
           <div id="hw-panel-stats" class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-xs space-y-1.5"></div>
         </div>
 
-        <!-- 2. SKYWORTH SOLAR INVERTER CARD -->
+        <!-- 2. SKYWORTH SOLAR INVERTER CARD (ALL 1Ø & 3Ø MODELS VISIBLE) -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
@@ -449,33 +486,45 @@
               </div>
             </div>
 
-            <!-- Skyworth Inverter Model Dropdown -->
+            <!-- Skyworth Full Catalog Model Dropdown (1Ø 3-12kW + 3Ø 30-125kW ALWAYS SHOWN) -->
             <div>
-              <label for="sel-inv-model" class="block text-xs font-semibold text-slate-600 mb-1">Skyworth Inverter Model</label>
-              <select id="sel-inv-model" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold bg-slate-50 text-slate-900 focus:ring-2 focus:ring-sky-500 focus:outline-none">
-                <!-- Populated dynamically based on architecture -->
-              </select>
+              <label for="sel-inv-model" class="block text-xs font-semibold text-slate-600 mb-1">Skyworth Inverter Model (1Ø &amp; 3Ø Full Lineup)</label>
+              <select id="sel-inv-model" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold bg-slate-50 text-slate-900 focus:ring-2 focus:ring-sky-500 focus:outline-none"></select>
             </div>
 
-            <!-- Quick kW Pills + Manual Unit kW -->
-            <div>
-              <div id="inv-kw-presets" class="flex flex-wrap gap-1 mb-2">
-                <!-- Populated dynamically for SWH (3–12kW) or SW KTL (30–125kW) -->
+            <!-- Always-Visible Quick kW Pills for BOTH 1-Phase SWH & 3-Phase SW-KTL -->
+            <div class="space-y-1.5">
+              <div>
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">1Ø 230V Hybrid SWH Series (3kW – 12kW):</span>
+                <div id="inv-1p-presets" class="flex flex-wrap gap-1"></div>
               </div>
-              <div class="flex items-center gap-2">
+              <div>
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">3Ø C&amp;I On-Grid SW-KTL Series (30kW – 125kW):</span>
+                <div id="inv-3p-presets" class="flex flex-wrap gap-1"></div>
+              </div>
+              <div class="flex items-center gap-2 pt-1">
                 <input id="inp-inv-kw" type="number" min="1" max="500" step="0.1" value="8" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-900" />
-                <span class="text-xs font-semibold text-slate-500">kW / unit</span>
+                <span class="text-xs font-semibold text-slate-500 whitespace-nowrap">kW / unit</span>
               </div>
             </div>
 
             <!-- Inverter Qty -->
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Inverter Quantity (Parallel)</label>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Inverter Quantity (Parallel Units)</label>
               <div class="flex items-center gap-2">
                 <button id="btn-inv-dec" type="button" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 font-extrabold text-lg text-slate-700 cursor-pointer">−</button>
-                <input id="inp-inv-qty" type="number" min="1" max="50" step="1" value="1" class="flex-1 text-center rounded-lg border border-slate-300 py-2 text-lg font-extrabold text-slate-900" />
+                <input id="inp-inv-qty" type="number" min="1" max="100" step="1" value="1" class="flex-1 text-center rounded-lg border border-slate-300 py-2 text-lg font-extrabold text-slate-900" />
                 <button id="btn-inv-inc" type="button" class="w-10 h-10 rounded-lg bg-sky-600 hover:bg-sky-500 font-extrabold text-lg text-white cursor-pointer">+</button>
               </div>
+            </div>
+
+            <!-- Conditional 3-Phase Voltage Matching / Step Transformer Toggle -->
+            <div id="wrap-xfmr-option" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-xs space-y-1.5">
+              <div id="xfmr-alert-text" class="text-[11px] text-amber-900 font-medium leading-snug"></div>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input id="chk-include-xfmr" type="checkbox" checked class="rounded text-amber-600 focus:ring-amber-500 w-4 h-4" />
+                <span class="text-[11px] font-bold text-amber-950">Include 3Ø 230V/400V Transformer in Quote</span>
+              </label>
             </div>
           </div>
 
@@ -496,9 +545,7 @@
             <!-- Skyworth Battery Model Dropdown -->
             <div>
               <label for="sel-batt-model" class="block text-xs font-semibold text-slate-600 mb-1">Skyworth Storage Battery Model</label>
-              <select id="sel-batt-model" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold bg-slate-50 text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                <!-- Populated from SKYWORTH_BATTERIES -->
-              </select>
+              <select id="sel-batt-model" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold bg-slate-50 text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none"></select>
             </div>
 
             <!-- Module kWh Quick Buttons -->
@@ -515,11 +562,11 @@
               </div>
             </div>
 
-            <!-- Battery Qty (1-16 parallel per Skyworth datasheet) -->
+            <!-- Battery Qty (1-16 parallel per inverter bank) -->
             <div>
               <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1">
                 <span>Battery Quantity (Parallel)</span>
-                <span class="text-[11px] text-slate-400">Max 16 parallel</span>
+                <span class="text-[11px] text-slate-400">1–16 units / bank</span>
               </div>
               <div class="flex items-center gap-2">
                 <button id="btn-batt-dec" type="button" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 font-extrabold text-lg text-slate-700 cursor-pointer">−</button>
@@ -540,7 +587,7 @@
     <!-- ========================================================= -->
     <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-        <h2 class="font-bold text-slate-800 text-base">Achieved Monthly Offset &amp; Skyworth Datasheet Diagnostics</h2>
+        <h2 class="font-bold text-slate-800 text-base">Achieved Monthly Offset &amp; Skyworth Electrical Diagnostics</h2>
         <span id="goal-progress-label" class="text-xs font-bold text-emerald-700">Achieved vs. Goal</span>
       </div>
 
@@ -552,7 +599,7 @@
       <!-- Before / After Bill Cards -->
       <div id="savings-comparison-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
-      <!-- 4 Datasheet Engineering Checks -->
+      <!-- 4 Datasheet Engineering Checks (Phase/Voltage, PV Input, String Window, BMS/Surge) -->
       <div id="diagnostics-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2"></div>
     </section>
 
@@ -565,7 +612,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
             <h2 class="font-bold text-slate-800 text-base">Live Skyworth Itemized Quotation (Bill of Materials)</h2>
-            <p class="text-xs text-slate-500">Model numbers &amp; quantities sync automatically. Edit any unit price to match your dealer cost sheet.</p>
+            <p class="text-xs text-slate-500">Model numbers, phase accessories &amp; quantities sync automatically. Edit any unit price to match your cost sheet.</p>
           </div>
           <button id="btn-reset-prices" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
             Reset Default Pricing
@@ -647,14 +694,12 @@
 
       // Skyworth Bifacial Dual-Glass N-Type PV Modules (QM210R, QM192, QM210N)
       const SKYWORTH_PANELS = [
-        // QM210R THCD-xxx-66 Series (132 cells, 2382x1134x30mm = 2.701 m², 32.5kg)
         { id: 'QM210R-620', series: 'QM210R (620W–640W)', model: 'QM210R THCD-620-66', watt: 620, eff: 23.0, vmp: 41.40, imp: 14.99, voc: 49.60, isc: 15.91, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.5, cells: '132 (66×2) N-Type Bifacial Dual-Glass' },
         { id: 'QM210R-625', series: 'QM210R (620W–640W)', model: 'QM210R THCD-625-66', watt: 625, eff: 23.2, vmp: 41.70, imp: 15.00, voc: 49.90, isc: 15.92, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.5, cells: '132 (66×2) N-Type Bifacial Dual-Glass' },
         { id: 'QM210R-630', series: 'QM210R (620W–640W)', model: 'QM210R THCD-630-66', watt: 630, eff: 23.4, vmp: 42.00, imp: 15.01, voc: 50.20, isc: 15.93, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.5, cells: '132 (66×2) N-Type Bifacial Dual-Glass' },
         { id: 'QM210R-635', series: 'QM210R (620W–640W)', model: 'QM210R THCD-635-66', watt: 635, eff: 23.6, vmp: 42.30, imp: 15.02, voc: 50.50, isc: 15.94, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.5, cells: '132 (66×2) N-Type Bifacial Dual-Glass' },
         { id: 'QM210R-640', series: 'QM210R (620W–640W)', model: 'QM210R THCD-640-66', watt: 640, eff: 23.7, vmp: 42.60, imp: 15.03, voc: 50.80, isc: 15.95, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.5, cells: '132 (66×2) N-Type Bifacial Dual-Glass' },
 
-        // QM192 AFCD-xxx-72 Series (144 cells, 2382x1134x30mm = 2.701 m², 32.2kg, Fire Class A)
         { id: 'QM192-650', series: 'QM192 (650W–685W)', model: 'QM192 AFCD-650-72', watt: 650, eff: 24.1, vmp: 45.30, imp: 14.35, voc: 54.00, isc: 15.06, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.2, cells: '144 (72×2) Bifacial Dual-Glass • Class A' },
         { id: 'QM192-655', series: 'QM192 (650W–685W)', model: 'QM192 AFCD-655-72', watt: 655, eff: 24.2, vmp: 45.40, imp: 14.43, voc: 54.10, isc: 15.12, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.2, cells: '144 (72×2) Bifacial Dual-Glass • Class A' },
         { id: 'QM192-660', series: 'QM192 (650W–685W)', model: 'QM192 AFCD-660-72', watt: 660, eff: 24.4, vmp: 45.50, imp: 14.51, voc: 54.20, isc: 15.18, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.2, cells: '144 (72×2) Bifacial Dual-Glass • Class A' },
@@ -664,7 +709,6 @@
         { id: 'QM192-680', series: 'QM192 (650W–685W)', model: 'QM192 AFCD-680-72', watt: 680, eff: 25.2, vmp: 45.90, imp: 14.82, voc: 55.00, isc: 15.42, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.2, cells: '144 (72×2) Bifacial Dual-Glass • Class A' },
         { id: 'QM192-685', series: 'QM192 (650W–685W)', model: 'QM192 AFCD-685-72', watt: 685, eff: 25.4, vmp: 46.00, imp: 14.90, voc: 55.20, isc: 15.48, dim: '2382×1134×30 mm', areaM2: 2.701, weightKg: 32.2, cells: '144 (72×2) Bifacial Dual-Glass • Class A' },
 
-        // QM210N THCD-xxx-66 Series (132 cells, 2384x1303x33mm = 3.106 m², 37.9kg)
         { id: 'QM210N-710', series: 'QM210N (710W–730W)', model: 'QM210N THCD-710-66', watt: 710, eff: 22.9, vmp: 40.90, imp: 17.36, voc: 49.00, isc: 18.40, dim: '2384×1303×33 mm', areaM2: 3.106, weightKg: 37.9, cells: '132 (66×2) Large-Format Bifacial Dual-Glass' },
         { id: 'QM210N-715', series: 'QM210N (710W–730W)', model: 'QM210N THCD-715-66', watt: 715, eff: 23.1, vmp: 41.10, imp: 17.40, voc: 49.20, isc: 18.44, dim: '2384×1303×33 mm', areaM2: 3.106, weightKg: 37.9, cells: '132 (66×2) Large-Format Bifacial Dual-Glass' },
         { id: 'QM210N-720', series: 'QM210N (710W–730W)', model: 'QM210N THCD-720-66', watt: 720, eff: 23.2, vmp: 41.30, imp: 17.44, voc: 49.40, isc: 18.49, dim: '2384×1303×33 mm', areaM2: 3.106, weightKg: 37.9, cells: '132 (66×2) Large-Format Bifacial Dual-Glass' },
@@ -672,27 +716,29 @@
         { id: 'QM210N-730', series: 'QM210N (710W–730W)', model: 'QM210N THCD-730-66', watt: 730, eff: 23.6, vmp: 41.70, imp: 17.52, voc: 49.80, isc: 18.57, dim: '2384×1303×33 mm', areaM2: 3.106, weightKg: 37.9, cells: '132 (66×2) Large-Format Bifacial Dual-Glass' }
       ];
 
-      // Skyworth SWH Single-Phase 48V Hybrid Inverters (3.0kW – 12.0kW)
+      // Skyworth SWH Single-Phase 230V 48V Hybrid Inverters (3.0kW – 12.0kW)
       const SKYWORTH_HYBRID_INVERTERS = [
-        { id: 'SWH3000L-S1-G2', model: 'SWH3000L-S1-G2', kw: 3.0, maxAcKw: 3.3, maxPvKw: 6.0, maxDcV: 600, mpptRange: '60–550V', mppts: 1, strings: 1, battMaxA: 70, battDischgKw: 3.3, surgeKva10s: 6.0, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 14.5, ip: 'IP66' },
-        { id: 'SWH3600L-S1-G2', model: 'SWH3600L-S1-G2', kw: 3.6, maxAcKw: 3.96, maxPvKw: 7.2, maxDcV: 600, mpptRange: '60–550V', mppts: 2, strings: 2, battMaxA: 90, battDischgKw: 3.96, surgeKva10s: 7.2, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 15.5, ip: 'IP66' },
-        { id: 'SWH5000L-S1-G2', model: 'SWH5000L-S1-G2', kw: 5.0, maxAcKw: 5.5, maxPvKw: 10.0, maxDcV: 600, mpptRange: '60–550V', mppts: 2, strings: 2, battMaxA: 120, battDischgKw: 5.0, surgeKva10s: 10.0, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 15.5, ip: 'IP66' },
-        { id: 'SWH6000L-S1-G2', model: 'SWH6000L-S1-G2', kw: 6.0, maxAcKw: 6.6, maxPvKw: 12.0, maxDcV: 600, mpptRange: '60–550V', mppts: 2, strings: 2, battMaxA: 140, battDischgKw: 6.6, surgeKva10s: 12.0, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 15.5, ip: 'IP66' },
-        { id: 'SWH8000L-S1-G2', model: 'SWH8000L-S1-G2', kw: 8.0, maxAcKw: 8.8, maxPvKw: 16.0, maxDcV: 600, mpptRange: '60–550V', mppts: 2, strings: 3, battMaxA: 160, battDischgKw: 8.8, surgeKva10s: 16.0, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 27.0, ip: 'IP66' },
-        { id: 'SWH010KL-S1-G2', model: 'SWH010KL-S1-G2', kw: 10.0, maxAcKw: 11.0, maxPvKw: 20.0, maxDcV: 600, mpptRange: '60–550V', mppts: 2, strings: 4, battMaxA: 200, battDischgKw: 11.0, surgeKva10s: 20.0, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 29.0, ip: 'IP66' },
-        { id: 'SWH012KL-S1-G2', model: 'SWH012KL-S1-G2', kw: 12.0, maxAcKw: 13.2, maxPvKw: 24.0, maxDcV: 600, mpptRange: '60–550V', mppts: 2, strings: 4, battMaxA: 240, battDischgKw: 13.2, surgeKva10s: 24.0, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 29.0, ip: 'IP66' }
+        { id: 'SWH3000L-S1-G2', cat: 'hybrid', phaseType: '1P', gridVolt: 230, model: 'SWH3000L-S1-G2', kw: 3.0, maxAcKw: 3.3, maxPvKw: 6.0, maxDcV: 600, mpptRange: '60–550V', mppts: 1, strings: 1, battMaxA: 70, battDischgKw: 3.3, surgeKva10s: 6.0, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 14.5, ip: 'IP66' },
+        { id: 'SWH3600L-S1-G2', cat: 'hybrid', phaseType: '1P', gridVolt: 230, model: 'SWH3600L-S1-G2', kw: 3.6, maxAcKw: 3.96, maxPvKw: 7.2, maxDcV: 600, mpptRange: '60–550V', mppts: 2, strings: 2, battMaxA: 90, battDischgKw: 3.96, surgeKva10s: 7.2, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 15.5, ip: 'IP66' },
+        { id: 'SWH5000L-S1-G2', cat: 'hybrid', phaseType: '1P', gridVolt: 230, model: 'SWH5000L-S1-G2', kw: 5.0, maxAcKw: 5.5, maxPvKw: 10.0, maxDcV: 600, mpptRange: '60–550V', mppts: 2, strings: 2, battMaxA: 120, battDischgKw: 5.0, surgeKva10s: 10.0, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 15.5, ip: 'IP66' },
+        { id: 'SWH6000L-S1-G2', cat: 'hybrid', phaseType: '1P', gridVolt: 230, model: 'SWH6000L-S1-G2', kw: 6.0, maxAcKw: 6.6, maxPvKw: 12.0, maxDcV: 600, mpptRange: '60–550V', mppts: 2, strings: 2, battMaxA: 140, battDischgKw: 6.6, surgeKva10s: 12.0, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 15.5, ip: 'IP66' },
+        { id: 'SWH8000L-S1-G2', cat: 'hybrid', phaseType: '1P', gridVolt: 230, model: 'SWH8000L-S1-G2', kw: 8.0, maxAcKw: 8.8, maxPvKw: 16.0, maxDcV: 600, mpptRange: '60–550V', mppts: 2, strings: 3, battMaxA: 160, battDischgKw: 8.8, surgeKva10s: 16.0, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 27.0, ip: 'IP66' },
+        { id: 'SWH010KL-S1-G2', cat: 'hybrid', phaseType: '1P', gridVolt: 230, model: 'SWH010KL-S1-G2', kw: 10.0, maxAcKw: 11.0, maxPvKw: 20.0, maxDcV: 600, mpptRange: '60–550V', mppts: 2, strings: 4, battMaxA: 200, battDischgKw: 11.0, surgeKva10s: 20.0, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 29.0, ip: 'IP66' },
+        { id: 'SWH012KL-S1-G2', cat: 'hybrid', phaseType: '1P', gridVolt: 230, model: 'SWH012KL-S1-G2', kw: 12.0, maxAcKw: 13.2, maxPvKw: 24.0, maxDcV: 600, mpptRange: '60–550V', mppts: 2, strings: 4, battMaxA: 240, battDischgKw: 13.2, surgeKva10s: 24.0, phase: '1-Phase 220/230/240V', eff: 97.6, weightKg: 29.0, ip: 'IP66' }
       ];
 
-      // Skyworth SW Three-Phase C&I On-Grid Inverters (30kW – 125kW)
+      // Skyworth SW Three-Phase C&I On-Grid Inverters (30kW – 125kW; includes 75kW 220/230V LV & 30–125kW 400V)
       const SKYWORTH_GRID_INVERTERS = [
-        { id: 'SW030KTL-T1-G2', model: 'SW030KTL-T1-G2', kw: 30.0, maxAcKw: 33.0, maxPvKw: 45.0, maxDcV: 1100, mpptRange: '140–1000V', mppts: 2, strings: 4, phase: '3-Phase 220/380V, 230/400V', eff: 98.6, weightKg: 21.1, ip: 'IP66' },
-        { id: 'SW040KTL-T1-G2', model: 'SW040KTL-T1-G2', kw: 40.0, maxAcKw: 40.0, maxPvKw: 60.0, maxDcV: 1100, mpptRange: '140–1000V', mppts: 3, strings: 6, phase: '3-Phase 220/380V, 230/400V', eff: 98.6, weightKg: 28.0, ip: 'IP66' },
-        { id: 'SW050KTL-T1-G2', model: 'SW050KTL-T1-G2', kw: 50.0, maxAcKw: 50.0, maxPvKw: 75.0, maxDcV: 1100, mpptRange: '140–1000V', mppts: 4, strings: 8, phase: '3-Phase 220/380V, 230/400V', eff: 98.7, weightKg: 33.0, ip: 'IP66' },
-        { id: 'SW075KTL-T1-L-G2', model: 'SW075KTL-T1-L-G2', kw: 75.0, maxAcKw: 75.0, maxPvKw: 112.5, maxDcV: 800, mpptRange: '180–800V', mppts: 8, strings: 16, phase: '3-Phase 127/220V (Low-Voltage)', eff: 98.8, weightKg: 88.0, ip: 'IP66' },
-        { id: 'SW100KTL-T1-G2', model: 'SW100KTL-T1-G2', kw: 100.0, maxAcKw: 110.0, maxPvKw: 150.0, maxDcV: 1100, mpptRange: '180–1000V', mppts: 8, strings: 16, phase: '3-Phase 220/380V, 230/400V', eff: 98.8, weightKg: 85.0, ip: 'IP66' },
-        { id: 'SW110KTL-T1-G2', model: 'SW110KTL-T1-G2', kw: 110.0, maxAcKw: 121.0, maxPvKw: 165.0, maxDcV: 1100, mpptRange: '180–1000V', mppts: 10, strings: 20, phase: '3-Phase 220/380V, 230/400V', eff: 98.8, weightKg: 88.0, ip: 'IP66' },
-        { id: 'SW125KTL-T1-G2', model: 'SW125KTL-T1-G2', kw: 125.0, maxAcKw: 137.5, maxPvKw: 187.5, maxDcV: 1100, mpptRange: '180–1000V', mppts: 10, strings: 20, phase: '3-Phase 220/380V, 230/400V', eff: 99.0, weightKg: 88.0, ip: 'IP66' }
+        { id: 'SW030KTL-T1-G2', cat: 'grid', phaseType: '3P', gridVolt: 400, model: 'SW030KTL-T1-G2', kw: 30.0, maxAcKw: 33.0, maxPvKw: 45.0, maxDcV: 1100, mpptRange: '140–1000V', mppts: 2, strings: 4, phase: '3-Phase 400V (220/380V, 230/400V)', eff: 98.6, weightKg: 21.1, ip: 'IP66' },
+        { id: 'SW040KTL-T1-G2', cat: 'grid', phaseType: '3P', gridVolt: 400, model: 'SW040KTL-T1-G2', kw: 40.0, maxAcKw: 40.0, maxPvKw: 60.0, maxDcV: 1100, mpptRange: '140–1000V', mppts: 3, strings: 6, phase: '3-Phase 400V (220/380V, 230/400V)', eff: 98.6, weightKg: 28.0, ip: 'IP66' },
+        { id: 'SW050KTL-T1-G2', cat: 'grid', phaseType: '3P', gridVolt: 400, model: 'SW050KTL-T1-G2', kw: 50.0, maxAcKw: 50.0, maxPvKw: 75.0, maxDcV: 1100, mpptRange: '140–1000V', mppts: 4, strings: 8, phase: '3-Phase 400V (220/380V, 230/400V)', eff: 98.7, weightKg: 33.0, ip: 'IP66' },
+        { id: 'SW075KTL-T1-L-G2', cat: 'grid', phaseType: '3P', gridVolt: 230, model: 'SW075KTL-T1-L-G2', kw: 75.0, maxAcKw: 75.0, maxPvKw: 112.5, maxDcV: 800, mpptRange: '180–800V', mppts: 8, strings: 16, phase: '3-Phase 230V LV (127/220V, 176–245V)', eff: 98.8, weightKg: 88.0, ip: 'IP66' },
+        { id: 'SW100KTL-T1-G2', cat: 'grid', phaseType: '3P', gridVolt: 400, model: 'SW100KTL-T1-G2', kw: 100.0, maxAcKw: 110.0, maxPvKw: 150.0, maxDcV: 1100, mpptRange: '180–1000V', mppts: 8, strings: 16, phase: '3-Phase 400V (220/380V, 230/400V)', eff: 98.8, weightKg: 85.0, ip: 'IP66' },
+        { id: 'SW110KTL-T1-G2', cat: 'grid', phaseType: '3P', gridVolt: 400, model: 'SW110KTL-T1-G2', kw: 110.0, maxAcKw: 121.0, maxPvKw: 165.0, maxDcV: 1100, mpptRange: '180–1000V', mppts: 10, strings: 20, phase: '3-Phase 400V (220/380V, 230/400V)', eff: 98.8, weightKg: 88.0, ip: 'IP66' },
+        { id: 'SW125KTL-T1-G2', cat: 'grid', phaseType: '3P', gridVolt: 400, model: 'SW125KTL-T1-G2', kw: 125.0, maxAcKw: 137.5, maxPvKw: 187.5, maxDcV: 1100, mpptRange: '180–1000V', mppts: 10, strings: 20, phase: '3-Phase 400V (220/380V, 230/400V)', eff: 99.0, weightKg: 88.0, ip: 'IP66' }
       ];
+
+      const ALL_SKYWORTH_INVERTERS = [...SKYWORTH_HYBRID_INVERTERS, ...SKYWORTH_GRID_INVERTERS];
 
       // Skyworth SWR 51.2V LFP Storage Batteries (5.12kWh – 16.07kWh)
       const SKYWORTH_BATTERIES = [
@@ -702,16 +748,16 @@
         { id: 'CUSTOM-AGM', model: '48V Lead-Acid / Tubular Bank', kwh: 4.80, voltage: 48.0, ah: 100, chem: 'Lead-Acid', cycles: 1200, maxParallel: 16, stdA: 20, maxA: 40, peakA3s: 60, weightKg: 130, dim: 'Custom Rack', dod: 0.50, rtEff: 0.82 }
       ];
 
-      // Currency & Preset Configurations (Residential + C&I)
+      // Currency & Preset Configurations (Residential + Commercial 3Ø)
       const CURRENCIES = {
-        PHP: { symbol: '₱', rate: 15.59, mult: 1.0, presets: [8000, 18000, 32000, 65000, 220000, 550000] },
-        USD: { symbol: '$', rate: 0.18, mult: 0.018, presets: [150, 300, 600, 1200, 3500, 8500] },
-        EUR: { symbol: '€', rate: 0.28, mult: 0.0165, presets: [150, 320, 650, 1400, 4200, 9500] },
-        GBP: { symbol: '£', rate: 0.26, mult: 0.0145, presets: [120, 280, 550, 1200, 3800, 8500] },
-        AUD: { symbol: 'A$', rate: 0.32, mult: 0.027, presets: [200, 420, 850, 1800, 5200, 12000] }
+        PHP: { symbol: '₱', rate: 15.59, mult: 1.0, presets: [8000, 18000, 35000, 85000, 240000, 600000] },
+        USD: { symbol: '$', rate: 0.18, mult: 0.018, presets: [150, 300, 650, 1500, 4200, 9500] },
+        EUR: { symbol: '€', rate: 0.28, mult: 0.0165, presets: [150, 320, 700, 1600, 4500, 10500] },
+        GBP: { symbol: '£', rate: 0.26, mult: 0.0145, presets: [120, 280, 600, 1400, 4000, 9000] },
+        AUD: { symbol: 'A$', rate: 0.32, mult: 0.027, presets: [200, 420, 900, 2100, 5800, 13000] }
       };
 
-      const KWH_PRESETS = [500, 1150, 2200, 4500, 15000, 35000];
+      const KWH_PRESETS = [500, 1150, 2500, 5500, 15000, 38000];
       const SEASONAL_FACTORS = [0.94, 1.02, 1.12, 1.16, 1.10, 0.96, 0.88, 0.86, 0.92, 0.98, 1.02, 1.04];
       const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -719,8 +765,14 @@
       const state = {
         activeTab: 'calc',
         currency: 'PHP',
-        mode: 'utility',        // 'utility' | 'audit'
-        utilityBasis: 'bill',   // 'bill' | 'kwh'
+
+        // Client Electrical System
+        phaseSupply: '1P',     // '1P' | '3P'
+        threePhaseVolt: 400,   // 230 | 400 (used when phaseSupply === '3P')
+        includeXfmr: true,     // Auto-include 230V/400V 3Ø transformer if 3Ø inverter voltage != 3Ø grid voltage
+
+        mode: 'utility',       // 'utility' | 'audit'
+        utilityBasis: 'bill',  // 'bill' | 'kwh'
         monthlyBill: 18000,
         monthlyKwhInput: 1155,
         tariff: 15.59,
@@ -753,6 +805,7 @@
           panel: null,
           inverter: null,
           battery: null,
+          transformer: null,
           racking: null,
           bos: null,
           labor: null
@@ -772,6 +825,7 @@
 
         recommended: {
           panelQty: 13,
+          invType: 'Hybrid',
           invModelId: 'SWH8000L-S1-G2',
           invUnitKw: 8.0,
           invQty: 1,
@@ -782,7 +836,7 @@
         }
       };
 
-      // Lookup Helpers
+      // Helpers
       const $ = (id) => document.getElementById(id);
       const fmtNum = (n, dec = 0) => Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: dec, maximumFractionDigits: dec });
       const fmtCurr = (n) => {
@@ -794,6 +848,18 @@
         const sym = CURRENCIES[state.currency].symbol;
         return sym + Math.round(Number(n || 0)).toLocaleString();
       };
+
+      function getElectricalSupplyLabel() {
+        if (state.phaseSupply === '1P') return 'Single-Phase (1Ø • 230V)';
+        return state.threePhaseVolt === 230
+          ? 'Three-Phase (3Ø • 230V Low-Voltage, 127/220V)'
+          : 'Three-Phase (3Ø • 400V Standard, 230/400V Wye)';
+      }
+
+      function getElectricalShortBadge() {
+        if (state.phaseSupply === '1P') return '1Ø • 230V';
+        return state.threePhaseVolt === 230 ? '3Ø • 230V' : '3Ø • 400V';
+      }
 
       function getActivePanelSpec() {
         const found = SKYWORTH_PANELS.find((p) => p.id === state.panelModelId);
@@ -815,29 +881,29 @@
         };
       }
 
-      function getActiveInverterCatalog() {
-        return state.invType === 'Grid-Tied' ? SKYWORTH_GRID_INVERTERS : SKYWORTH_HYBRID_INVERTERS;
-      }
-
       function getActiveInverterSpec() {
-        const list = getActiveInverterCatalog();
-        const found = list.find((i) => i.id === state.invModelId);
+        const found = ALL_SKYWORTH_INVERTERS.find((i) => i.id === state.invModelId);
         if (found) return found;
         const isGrid = state.invType === 'Grid-Tied';
+        const is3P = state.phaseSupply === '3P' || state.invUnitKw >= 20;
+        const gVolt = is3P ? state.threePhaseVolt : 230;
         return {
           id: 'CUSTOM',
-          model: `Skyworth ${state.invUnitKw} kW ${state.invType} Inverter`,
+          cat: isGrid ? 'grid' : 'hybrid',
+          phaseType: is3P ? '3P' : '1P',
+          gridVolt: gVolt,
+          model: `Skyworth ${state.invUnitKw} kW ${is3P ? '3Ø' : '1Ø'} ${state.invType} Inverter`,
           kw: state.invUnitKw,
           maxAcKw: state.invUnitKw * 1.1,
           maxPvKw: state.invUnitKw * (isGrid ? 1.5 : 2.0),
-          maxDcV: isGrid ? 1100 : 600,
-          mpptRange: isGrid ? '140–1000V' : '60–550V',
-          mppts: isGrid ? 2 : 2,
-          strings: isGrid ? 4 : 2,
+          maxDcV: isGrid && is3P ? 1100 : 600,
+          mpptRange: isGrid && is3P ? '140–1000V' : '60–550V',
+          mppts: is3P ? 3 : 2,
+          strings: is3P ? 6 : 2,
           battMaxA: isGrid ? 0 : Math.round((state.invUnitKw * 1000) / 50),
           battDischgKw: isGrid ? 0 : state.invUnitKw * 1.1,
           surgeKva10s: isGrid ? state.invUnitKw * 1.1 : state.invUnitKw * 2.0,
-          phase: state.invUnitKw >= 20 ? '3-Phase 220/380V, 230/400V' : '1-Phase 220/230/240V',
+          phase: is3P ? `3-Phase ${gVolt}V` : '1-Phase 220/230/240V',
           eff: isGrid ? 98.5 : 97.6,
           weightKg: 25.0,
           ip: 'IP66'
@@ -866,15 +932,42 @@
         };
       }
 
+      // Check if 3-Phase Grid Voltage vs 3-Phase Inverter Voltage requires a 230V/400V Transformer
+      function checkThreePhaseTransformerNeed(invSpec) {
+        if (state.phaseSupply !== '3P') return { needed: false, kva: 0, label: '' };
+        if (invSpec.phaseType === '3P' && invSpec.gridVolt !== state.threePhaseVolt) {
+          const totalKw = state.invUnitKw * state.invQty;
+          const kva = Math.max(15, Math.ceil((totalKw * 1.15) / 5) * 5);
+          const dir = state.threePhaseVolt === 230 ? '230V to 400V Step-Up' : '400V to 230V Step-Down';
+          return {
+            needed: true,
+            kva,
+            dir,
+            label: `${kva} kVA 3-Phase Dry-Type Transformer (${dir})`
+          };
+        }
+        // Also if 3x 1-Phase 230V SWH units are installed on a 3-Phase 230V Delta (no 230V L-N Wye neutral)
+        if (invSpec.phaseType === '1P' && state.invQty >= 3 && state.threePhaseVolt === 230) {
+          const totalKw = state.invUnitKw * state.invQty;
+          const kva = Math.max(15, Math.ceil((totalKw * 1.15) / 5) * 5);
+          return {
+            needed: true,
+            optionalDeltaNote: true,
+            kva,
+            dir: '230V Delta to 230/400V Wye Neutral-Forming',
+            label: `${kva} kVA 3-Phase Isolation / Zig-Zag Transformer (230V 3Ø Balancing)`
+          };
+        }
+        return { needed: false, kva: 0, label: '' };
+      }
+
       // Illustrative Skyworth Equipment Unit Price Estimator (editable in BOM)
-      function getDefaultUnitPrices() {
+      function getDefaultUnitPrices(xfmrKva) {
         const m = CURRENCIES[state.currency].mult;
         const roundNice = (val) => state.currency === 'PHP' ? Math.round(val / 50) * 50 : Math.round(val * 100) / 100;
 
-        // Skyworth Bifacial Dual-Glass N-Type Module ~ ₱11.20/Wp illustrative base
         const panelPrice = roundNice(state.panelWatt * 11.2 * m);
 
-        // Skyworth SWH Hybrid vs SW C&I KTL Grid-Tied
         let invBasePhp = 0;
         if (state.invType === 'Grid-Tied') {
           invBasePhp = state.invUnitKw >= 30
@@ -885,66 +978,93 @@
         }
         const inverterPrice = roundNice(invBasePhp * m);
 
-        // Skyworth SWR LFP 51.2V Battery
         const battSpec = getActiveBatterySpec();
         const perKwhPhp = battSpec.chem === 'LiFePO4' ? 13800 : 8500;
         const batteryPrice = roundNice(state.battUnitKwh * perKwhPhp * m);
 
-        // Racking per panel (scaled slightly for larger 710W-730W QM210N modules)
+        // 3-Phase Dry-Type Copper/Aluminum Step Transformer illustrative estimate
+        const transformerPrice = roundNice((18000 + (xfmrKva || 30) * 1450) * m);
+
         const pSpec = getActivePanelSpec();
         const rackPerPanelPhp = pSpec.areaM2 > 2.9 ? 2100 : 1850;
         const rackingPrice = roundNice(rackPerPanelPhp * m);
 
-        // Electrical BOS
         const effBattQty = state.invType === 'Grid-Tied' ? 0 : state.battQty;
         const pvKwp = (state.panelWatt * state.panelQty) / 1000;
-        const bosPrice = roundNice((14000 + pvKwp * 2650 + (effBattQty > 0 ? 6500 : 0)) * m);
+        const bosPrice = roundNice((14000 + pvKwp * 2650 + (effBattQty > 0 ? 6500 : 0) + (state.phaseSupply === '3P' ? 8500 : 0)) * m);
 
-        // Turnkey Engineering & Installation Labor
-        const laborPrice = roundNice((18000 + state.panelQty * 1200 + effBattQty * 3500) * m);
+        const laborPrice = roundNice((18000 + state.panelQty * 1200 + effBattQty * 3500 + (state.phaseSupply === '3P' ? 7500 : 0)) * m);
 
         return {
           panel: panelPrice,
           inverter: inverterPrice,
           battery: batteryPrice,
+          transformer: transformerPrice,
           racking: rackingPrice,
           bos: bosPrice,
           labor: laborPrice
         };
       }
 
-      // Suggest Skyworth Inverter Model & Quantity from Datasheet Lineup
+      // Suggest Skyworth Inverter Model & Quantity Based on Phase (1Ø vs 3Ø), Voltage (230V vs 400V) & Architecture
       function suggestSkyworthInverter(reqAcKw, pvKwp) {
-        if (state.invType === 'Grid-Tied') {
-          // Check Skyworth SW030KTL - SW125KTL C&I Series
-          if (reqAcKw < 20 && pvKwp < 24) {
-            // Small residential Grid-Tied (<20kW): allow clean custom on-grid size so residential on-grid isn't forced to 30kW 3-phase
-            const smallSizes = [3, 3.6, 5, 6, 8, 10, 12, 15, 20];
-            const picked = smallSizes.find((s) => s >= reqAcKw) || 20;
-            return { modelId: 'CUSTOM', unitKw: picked, qty: 1, note: 'Residential Grid-Tied size (uploaded SW-KTL 3-phase sheets start at 30 kW)' };
-          }
-          for (const inv of SKYWORTH_GRID_INVERTERS) {
-            if (inv.maxAcKw >= reqAcKw && inv.maxPvKw >= pvKwp * 0.92) {
-              return { modelId: inv.id, unitKw: inv.kw, qty: 1, note: inv.model };
+        // CASE A: THREE-PHASE CLIENT (3Ø • 230V or 3Ø • 400V)
+        if (state.phaseSupply === '3P') {
+          if (state.invType === 'Grid-Tied') {
+            // If 3-Phase 230V and load fits SW075KTL-T1-L-G2 (native 127/220V LV 75kW) cleanly (~52kW to 85kW, or multiples of 75kW)
+            const lv75 = SKYWORTH_GRID_INVERTERS.find((i) => i.id === 'SW075KTL-T1-L-G2');
+            if (state.threePhaseVolt === 230 && reqAcKw >= 52 && reqAcKw <= 82 && pvKwp <= lv75.maxPvKw) {
+              return { invType: 'Grid-Tied', modelId: lv75.id, unitKw: lv75.kw, qty: 1 };
             }
-          }
-          const largest = SKYWORTH_GRID_INVERTERS[SKYWORTH_GRID_INVERTERS.length - 1]; // SW125KTL-T1-G2
-          const qty = Math.max(1, Math.ceil(Math.max(reqAcKw / largest.kw, pvKwp / largest.maxPvKw)));
-          return { modelId: largest.id, unitKw: largest.kw, qty, note: `${qty}× ${largest.model}` };
-        } else {
-          // Skyworth SWH3000L - SWH012KL Single-Phase 48V Hybrid Series
-          for (const inv of SKYWORTH_HYBRID_INVERTERS) {
-            if (inv.kw >= reqAcKw * 0.96 && inv.maxPvKw >= pvKwp) {
-              return { modelId: inv.id, unitKw: inv.kw, qty: 1, note: inv.model };
+            if (state.threePhaseVolt === 230 && reqAcKw > 130 && reqAcKw <= 160) {
+              return { invType: 'Grid-Tied', modelId: lv75.id, unitKw: lv75.kw, qty: 2 };
             }
+
+            // Standard 3-Phase SW030KTL – SW125KTL lineup (30, 40, 50, 75-LV or 100, 110, 125)
+            const candidates = state.threePhaseVolt === 400
+              ? SKYWORTH_GRID_INVERTERS.filter((i) => i.gridVolt === 400)
+              : SKYWORTH_GRID_INVERTERS; // on 230V, 30/40/50/100/110/125 use step-up xfmr while 75kW is native LV
+
+            for (const inv of candidates) {
+              if (inv.maxAcKw >= reqAcKw && inv.maxPvKw >= pvKwp * 0.90) {
+                return { invType: 'Grid-Tied', modelId: inv.id, unitKw: inv.kw, qty: 1 };
+              }
+            }
+            const largest = SKYWORTH_GRID_INVERTERS[SKYWORTH_GRID_INVERTERS.length - 1]; // SW125KTL-T1-G2 (125kW)
+            const qty = Math.max(1, Math.ceil(Math.max(reqAcKw / largest.kw, pvKwp / largest.maxPvKw)));
+            return { invType: 'Grid-Tied', modelId: largest.id, unitKw: largest.kw, qty };
+          } else {
+            // 3-Phase Hybrid / Off-Grid using Skyworth SWH 1-Phase units balanced in sets of 3 (L1, L2, L3)
+            const perPhaseAc = reqAcKw / 3;
+            const perPhasePv = pvKwp / 3;
+            for (const inv of SKYWORTH_HYBRID_INVERTERS) {
+              if (inv.kw >= perPhaseAc * 0.95 && inv.maxPvKw >= perPhasePv) {
+                return { invType: state.invType, modelId: inv.id, unitKw: inv.kw, qty: 3 };
+              }
+            }
+            const largestH = SKYWORTH_HYBRID_INVERTERS[SKYWORTH_HYBRID_INVERTERS.length - 1]; // SWH012KL (12kW/unit -> 36kW per trio)
+            const trios = Math.max(1, Math.ceil(Math.max(reqAcKw / (largestH.kw * 3), pvKwp / (largestH.maxPvKw * 3))));
+            return { invType: state.invType, modelId: largestH.id, unitKw: largestH.kw, qty: trios * 3 };
           }
-          const largestH = SKYWORTH_HYBRID_INVERTERS[SKYWORTH_HYBRID_INVERTERS.length - 1]; // SWH012KL-S1-G2 (12kW AC / 24kWp PV)
-          const qty = Math.max(1, Math.ceil(Math.max(reqAcKw / largestH.kw, pvKwp / largestH.maxPvKw)));
-          return { modelId: largestH.id, unitKw: largestH.kw, qty, note: `${qty}× ${largestH.model}` };
         }
+
+        // CASE B: SINGLE-PHASE CLIENT (1Ø • 230V)
+        if (state.invType === 'Grid-Tied') {
+          const smallSizes = [3, 3.6, 5, 6, 8, 10, 12, 15, 20];
+          const picked = smallSizes.find((s) => s >= reqAcKw) || 20;
+          return { invType: 'Grid-Tied', modelId: 'CUSTOM', unitKw: picked, qty: 1 };
+        }
+        for (const inv of SKYWORTH_HYBRID_INVERTERS) {
+          if (inv.kw >= reqAcKw * 0.96 && inv.maxPvKw >= pvKwp) {
+            return { invType: state.invType, modelId: inv.id, unitKw: inv.kw, qty: 1 };
+          }
+        }
+        const largestH = SKYWORTH_HYBRID_INVERTERS[SKYWORTH_HYBRID_INVERTERS.length - 1];
+        const qty = Math.max(1, Math.ceil(Math.max(reqAcKw / largestH.kw, pvKwp / largestH.maxPvKw)));
+        return { invType: state.invType, modelId: largestH.id, unitKw: largestH.kw, qty };
       }
 
-      // Suggest Skyworth SWR Battery Model & Parallel Count (1-16 units)
+      // Suggest Skyworth SWR Battery Model & Parallel Count
       function suggestSkyworthBattery(reqNominalKwh, criticalLoadKw) {
         if (state.invType === 'Grid-Tied' || reqNominalKwh <= 0) {
           return { modelId: state.battModelId, unitKwh: state.battUnitKwh, qty: 0 };
@@ -956,20 +1076,19 @@
           const qtyByCurrent = maxDischgPerUnitKw > 0 ? Math.ceil(criticalLoadKw / maxDischgPerUnitKw) : 1;
           const qty = Math.max(1, qtyByEnergy, qtyByCurrent);
 
-          // If user's selected small model needs > 3 units, check if a larger SWR module is cleaner, but still return suggestion clearly
           if (currBatt.id === 'SWR5.12' && reqNominalKwh >= 9.5) {
             const alt = reqNominalKwh >= 14.5 ? SKYWORTH_BATTERIES[2] : SKYWORTH_BATTERIES[1];
             const altQty = Math.max(1, Math.ceil(reqNominalKwh / alt.kwh));
-            return { modelId: alt.id, unitKwh: alt.kwh, qty: altQty, qtyForCurrentModel: qty };
+            return { modelId: alt.id, unitKwh: alt.kwh, qty: altQty };
           }
           if (currBatt.id === 'SWR10.49' && reqNominalKwh >= 14.8 && reqNominalKwh <= 16.5) {
-            const alt = SKYWORTH_BATTERIES[2]; // SWR16.07
-            return { modelId: alt.id, unitKwh: alt.kwh, qty: 1, qtyForCurrentModel: qty };
+            const alt = SKYWORTH_BATTERIES[2];
+            return { modelId: alt.id, unitKwh: alt.kwh, qty: 1 };
           }
-          return { modelId: currBatt.id, unitKwh: currBatt.kwh, qty, qtyForCurrentModel: qty };
+          return { modelId: currBatt.id, unitKwh: currBatt.kwh, qty };
         }
         const qty = Math.max(1, Math.ceil(reqNominalKwh / Math.max(0.5, state.battUnitKwh)));
-        return { modelId: 'CUSTOM', unitKwh: state.battUnitKwh, qty, qtyForCurrentModel: qty };
+        return { modelId: 'CUSTOM', unitKwh: state.battUnitKwh, qty };
       }
 
       // Core Engineering & Financial Calculation Engine
@@ -1027,7 +1146,7 @@
         const dod = battSpec.dod;
         const rtEff = battSpec.rtEff;
 
-        // 2. Recommended Skyworth System for Desired Savings Goal
+        // 2. Recommended Skyworth System
         const goalFrac = state.savingsGoalPct / 100;
         const targetOffsetDailyKwh = dailyKwh * goalFrac;
 
@@ -1071,17 +1190,17 @@
 
         state.recommended = {
           panelQty: recPanelQty,
+          invType: recInv.invType,
           invModelId: recInv.modelId,
           invUnitKw: recInv.unitKw,
           invQty: recInv.qty,
-          invNote: recInv.note,
           battModelId: recBatt.modelId,
           battUnitKwh: recBatt.unitKwh,
           battQty: recBatt.qty,
           reqPvKwp: recPvActualKwp
         };
 
-        // 3. Active Skyworth Hardware Simulation
+        // 3. Active Hardware Simulation
         const pvKwp = (state.panelWatt * state.panelQty) / 1000;
         const totalInvKw = state.invUnitKw * state.invQty;
         const totalInvMaxAcKw = invSpec.maxAcKw * state.invQty;
@@ -1089,25 +1208,25 @@
         const totalInvSurgeKva = (invSpec.surgeKva10s || (state.invUnitKw * 2)) * state.invQty;
         const dcAcRatio = totalInvKw > 0 ? pvKwp / totalInvKw : 0;
 
-        // String sizing check based on Skyworth module Voc (with 1.08 cold-morning safety factor) vs Inverter Max DC V
+        // Transformer Check for 3-Phase 230V vs 400V
+        const xfmrInfo = checkThreePhaseTransformerNeed(invSpec);
+
+        // String Window Check
         const coldVoc = panelSpec.voc * 1.08;
         const maxPanelsPerString = coldVoc > 0 ? Math.floor(invSpec.maxDcV / coldVoc) : 10;
         const minPanelsPerString = panelSpec.vmp > 0 ? Math.max(2, Math.ceil((state.invType === 'Grid-Tied' ? 180 : 90) / panelSpec.vmp)) : 3;
         const totalMaxStrings = (invSpec.strings || 2) * state.invQty;
 
-        // Clipping check (SWH allows up to 2.0x DC/AC input into battery+AC, AC clipping above ~1.35 if no battery headroom)
         const clipThreshold = state.invType === 'Grid-Tied' ? 1.35 : 1.55;
         const clipFactor = dcAcRatio > clipThreshold ? Math.max(0.72, 1 - (dcAcRatio - clipThreshold) * 0.22) : 1.0;
         const dailyGenKwh = pvKwp * yieldPerKwpDaily * clipFactor;
         const monthlyGenKwh = dailyGenKwh * 30;
         const annualGenKwh = dailyGenKwh * 365;
 
-        // Exact Roof Area & Weight from Skyworth Mechanical Specs (+5% clamp gap allowance)
         const roofAreaM2 = state.panelQty * panelSpec.areaM2 * 1.05;
         const roofAreaFt2 = roofAreaM2 * 10.7639;
         const totalPanelWeightKg = state.panelQty * panelSpec.weightKg;
 
-        // Battery Bank Specs (from SWR5.12 / SWR10.49 / SWR16.07 Datasheet)
         const effBattQty = state.invType === 'Grid-Tied' ? 0 : state.battQty;
         const nominalBattKwh = effBattQty * state.battUnitKwh;
         const usableBattKwh = nominalBattKwh * dod;
@@ -1140,11 +1259,12 @@
         const annualSavingsYr1 = achievedMonthlySavings * 12;
 
         // 4. Skyworth Itemized Bill of Materials
-        const defaults = getDefaultUnitPrices();
+        const defaults = getDefaultUnitPrices(xfmrInfo.kva);
         const unitPrices = {
           panel: state.customUnitPrices.panel !== null ? state.customUnitPrices.panel : defaults.panel,
           inverter: state.customUnitPrices.inverter !== null ? state.customUnitPrices.inverter : defaults.inverter,
           battery: state.customUnitPrices.battery !== null ? state.customUnitPrices.battery : defaults.battery,
+          transformer: state.customUnitPrices.transformer !== null ? state.customUnitPrices.transformer : defaults.transformer,
           racking: state.customUnitPrices.racking !== null ? state.customUnitPrices.racking : defaults.racking,
           bos: state.customUnitPrices.bos !== null ? state.customUnitPrices.bos : defaults.bos,
           labor: state.customUnitPrices.labor !== null ? state.customUnitPrices.labor : defaults.labor
@@ -1176,7 +1296,22 @@
             qty: effBattQty,
             unitPrice: unitPrices.battery,
             total: effBattQty * unitPrices.battery
-          },
+          }
+        ];
+
+        // Include 3-Phase Voltage Matching Transformer row when needed & enabled
+        if (xfmrInfo.needed && state.includeXfmr) {
+          bomItems.push({
+            key: 'transformer',
+            title: xfmrInfo.label,
+            spec: `Interfaces ${invSpec.phase} inverter output with client ${getElectricalShortBadge()} service`,
+            qty: 1,
+            unitPrice: unitPrices.transformer,
+            total: unitPrices.transformer
+          });
+        }
+
+        bomItems.push(
           {
             key: 'racking',
             title: 'Anodized Aluminum Solar Roof Mounting Structure & Hardware',
@@ -1187,8 +1322,8 @@
           },
           {
             key: 'bos',
-            title: 'Electrical Balance of System (DC/AC Breakers, Type II SPD, PV Cable)',
-            spec: '1500V DC UV-rated cabling, combiner protection, grounding & conduits',
+            title: `Electrical Balance of System (${state.phaseSupply === '3P' ? '3-Phase ' + state.threePhaseVolt + 'V' : '1-Phase 230V'} AC/DC Protection & Cabling)`,
+            spec: '1500V DC UV-rated PV cable, molded case / miniature breakers, Type II SPD, grounding & conduits',
             qty: 1,
             unitPrice: unitPrices.bos,
             total: unitPrices.bos
@@ -1196,19 +1331,19 @@
           {
             key: 'labor',
             title: 'System Engineering, Installation, Testing & Commissioning',
-            spec: 'Turnkey installation, single-line diagram, Skyworth Cloud Wi-Fi setup & handover',
+            spec: `Turnkey ${getElectricalShortBadge()} installation, single-line diagram, Skyworth Cloud setup & handover`,
             qty: 1,
             unitPrice: unitPrices.labor,
             total: unitPrices.labor
           }
-        ];
+        );
 
         const subtotal = bomItems.reduce((acc, item) => acc + item.total, 0);
         const afterDiscount = Math.max(0, subtotal - (state.discount || 0));
         const taxAmount = afterDiscount * ((state.taxPct || 0) / 100);
         const netContractPrice = afterDiscount + taxAmount;
 
-        // 5. 25-Year Cash Flow Projection (Skyworth Datasheet 0.4%/yr Linear PV Degradation)
+        // 5. 25-Year Cash Flow Projection (0.4%/yr Skyworth Dual-Glass Linear PV Degradation)
         const cashflow = [-netContractPrice];
         let cum = -netContractPrice;
         let paybackYears = null;
@@ -1232,6 +1367,7 @@
           panelSpec,
           invSpec,
           battSpec,
+          xfmrInfo,
           effBattQty,
           dailyKwh,
           monthlyKwh,
@@ -1239,8 +1375,6 @@
           peakLoadKw,
           peakSurgeKw,
           criticalLoadKw,
-          daytimeLoadKwh,
-          nighttimeLoadKwh,
           pvKwp,
           totalInvKw,
           totalInvMaxAcKw,
@@ -1260,7 +1394,6 @@
           usableBattKwh,
           battStdDischgKw,
           battMaxDischgKw,
-          invBattPortLimKw,
           effectiveBackupDischgKw,
           estBackupAutonomyHrs,
           totalBattWeightKg,
@@ -1277,12 +1410,11 @@
           cashflow,
           paybackYears,
           net25YrProfit,
-          annualizedRoiPct,
-          dod
+          annualizedRoiPct
         };
       }
 
-      // Populate Skyworth Dropdown Menus
+      // Populate Skyworth Dropdown Menus (All 1Ø and 3Ø models ALWAYS visible)
       function populatePanelDropdown() {
         const sel = $('sel-panel-model');
         const groups = {};
@@ -1303,46 +1435,75 @@
         sel.value = state.panelModelId;
       }
 
-      function populateInverterDropdownAndPresets() {
-        const sel = $('sel-inv-model');
-        const list = getActiveInverterCatalog();
-        const groupLabel = state.invType === 'Grid-Tied'
-          ? 'Skyworth SW-KTL-G2 3-Phase C&I On-Grid (30kW–125kW)'
-          : 'Skyworth SWH-L-S1-G2 1-Phase 48V Hybrid (3kW–12kW)';
+      function selectSkyworthInverterById(modelId) {
+        const picked = ALL_SKYWORTH_INVERTERS.find((i) => i.id === modelId);
+        if (!picked) return;
+        state.invModelId = picked.id;
+        state.invUnitKw = picked.kw;
 
-        let html = `<optgroup label="${groupLabel}">`;
-        list.forEach((inv) => {
-          html += `<option value="${inv.id}">${inv.model} — ${inv.kw} kW (${inv.mppts} MPPT, Max PV ${inv.maxPvKw} kWp)</option>`;
-        });
-        html += `</optgroup><optgroup label="Manual Override"><option value="CUSTOM">Custom ${state.invType} Inverter Size</option></optgroup>`;
-        sel.innerHTML = html;
-
-        if (!list.some((i) => i.id === state.invModelId) && state.invModelId !== 'CUSTOM') {
-          state.invModelId = list[0].id;
-          state.invUnitKw = list[0].kw;
-          $('inp-inv-kw').value = state.invUnitKw;
+        // Auto-sync architecture so 3-phase SW-KTL models work immediately when clicked
+        if (picked.cat === 'grid') {
+          state.invType = 'Grid-Tied';
+          state.battQty = 0;
+          $('inp-batt-qty').value = 0;
+        } else if (state.invType === 'Grid-Tied') {
+          state.invType = 'Hybrid';
+          if (state.battQty === 0) {
+            state.battQty = 1;
+            $('inp-batt-qty').value = 1;
+          }
         }
+
+        $('sel-inv-model').value = picked.id;
+        $('inp-inv-kw').value = picked.kw;
+        state.customUnitPrices.inverter = null;
+        state.customUnitPrices.transformer = null;
+        refreshAll(true);
+      }
+
+      function populateFullInverterCatalogUI() {
+        const sel = $('sel-inv-model');
+        const lv3p = SKYWORTH_GRID_INVERTERS.filter((i) => i.gridVolt === 230);
+        const hv3p = SKYWORTH_GRID_INVERTERS.filter((i) => i.gridVolt === 400);
+
+        let html = `<optgroup label="1Ø • 230V Hybrid Series (SWH 3.0 kW – 12.0 kW • 48V Batt)">`;
+        SKYWORTH_HYBRID_INVERTERS.forEach((inv) => {
+          html += `<option value="${inv.id}">${inv.model} — ${inv.kw} kW AC (1Ø 230V • Max PV ${inv.maxPvKw} kWp)</option>`;
+        });
+        html += `</optgroup>`;
+
+        html += `<optgroup label="3Ø • 220/230V Low-Voltage C&I On-Grid (Native 127/220V)">`;
+        lv3p.forEach((inv) => {
+          html += `<option value="${inv.id}">${inv.model} — ${inv.kw} kW AC (3Ø 230V LV • ${inv.mppts} MPPT)</option>`;
+        });
+        html += `</optgroup>`;
+
+        html += `<optgroup label="3Ø • 400V Standard C&I On-Grid (SW 30 kW – 125 kW)">`;
+        hv3p.forEach((inv) => {
+          html += `<option value="${inv.id}">${inv.model} — ${inv.kw} kW AC (3Ø 400V • ${inv.mppts} MPPT, Max AC ${inv.maxAcKw} kW)</option>`;
+        });
+        html += `</optgroup>`;
+
+        html += `<optgroup label="Manual Override"><option value="CUSTOM">Custom Inverter Rating (kW)</option></optgroup>`;
+        sel.innerHTML = html;
         sel.value = state.invModelId;
 
-        // Render Quick kW Preset Buttons for current Skyworth series
-        $('inv-kw-presets').innerHTML = list.map((inv) => `
+        // Render Row 1: 1-Phase SWH Pills
+        $('inv-1p-presets').innerHTML = SKYWORTH_HYBRID_INVERTERS.map((inv) => `
           <button type="button" data-imodel="${inv.id}" class="invkw-btn px-2 py-1 rounded-md text-[11px] font-semibold border cursor-pointer">
             ${inv.kw}kW
           </button>
         `).join('');
 
+        // Render Row 2: 3-Phase SW-KTL Pills (30kW up to 125kW ALWAYS VISIBLE)
+        $('inv-3p-presets').innerHTML = SKYWORTH_GRID_INVERTERS.map((inv) => `
+          <button type="button" data-imodel="${inv.id}" class="invkw-btn px-2 py-1 rounded-md text-[11px] font-semibold border cursor-pointer">
+            ${inv.kw}kW${inv.gridVolt === 230 ? ' (230V)' : ''}
+          </button>
+        `).join('');
+
         document.querySelectorAll('.invkw-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const picked = list.find((i) => i.id === btn.dataset.imodel);
-            if (picked) {
-              state.invModelId = picked.id;
-              state.invUnitKw = picked.kw;
-              $('sel-inv-model').value = picked.id;
-              $('inp-inv-kw').value = picked.kw;
-              state.customUnitPrices.inverter = null;
-              refreshAll(true);
-            }
-          });
+          btn.addEventListener('click', () => selectSkyworthInverterById(btn.dataset.imodel));
         });
       }
 
@@ -1357,9 +1518,35 @@
         sel.value = state.battModelId;
       }
 
+      // Update Electrical Phase & Voltage UI Controls
+      function updateElectricalSupplyUI() {
+        const is3P = state.phaseSupply === '3P';
+        $('btn-phase-1p').className = `py-2 px-2.5 rounded-lg text-xs font-bold border transition cursor-pointer ${!is3P ? 'bg-sky-600 text-white border-sky-600 shadow-xs' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`;
+        $('btn-phase-3p').className = `py-2 px-2.5 rounded-lg text-xs font-bold border transition cursor-pointer ${is3P ? 'bg-sky-600 text-white border-sky-600 shadow-xs' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`;
+
+        if (!is3P) {
+          $('wrap-1p-volt').classList.remove('hidden');
+          $('wrap-3p-volt').classList.add('hidden');
+        } else {
+          $('wrap-1p-volt').classList.add('hidden');
+          $('wrap-3p-volt').classList.remove('hidden');
+          const is230 = state.threePhaseVolt === 230;
+          $('btn-3p-230').className = `py-1.5 px-2 rounded-lg text-xs font-bold border transition cursor-pointer ${is230 ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`;
+          $('btn-3p-400').className = `py-1.5 px-2 rounded-lg text-xs font-bold border transition cursor-pointer ${!is230 ? 'bg-sky-700 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`;
+
+          $('lbl-3p-hint').innerHTML = is230
+            ? `<strong>3Ø 230V:</strong> Native match for <strong>SW075KTL-T1-L-G2 (75kW LV)</strong>. Using 400V models (30–50kW, 100–125kW) adds an optional 230V/400V step-up transformer.`
+            : `<strong>3Ø 400V:</strong> Native match for <strong>SW030KTL–SW050KTL</strong> &amp; <strong>SW100KTL–SW125KTL</strong> (230/400V Wye), or 3× SWH 230V L-N hybrid banks.`;
+        }
+
+        const badgeTxt = getElectricalShortBadge();
+        $('lbl-elec-badge').textContent = badgeTxt;
+        $('badge-elec-summary').textContent = `${badgeTxt} Supply`;
+      }
+
       // SVG Charts
       function buildSeasonalSvg(monthlyGenKwh, monthlyDemandKwh) {
-        const w = 560, h = 215, padL = 46, padR = 16, padT = 18, padB = 30;
+        const w = 560, h = 215, padL = 48, padR = 16, padT = 18, padB = 30;
         const plotW = w - padL - padR;
         const plotH = h - padT - padB;
         const vals = SEASONAL_FACTORS.map((f) => monthlyGenKwh * f);
@@ -1467,10 +1654,10 @@
             $('inp-monthly-kwh').value = state.monthlyKwhInput;
             state.peakLoadKw = Math.max(1.5, Math.round(((estMonthlyKwh / 30) / 7.5) * 2) / 2);
             $('inp-peak-load').value = state.peakLoadKw;
-            // Auto-switch to C&I Grid-Tied SW-KTL if commercial bill preset (>=10,000 kWh/mo) is clicked
-            if (estMonthlyKwh >= 9000 && state.invType !== 'Grid-Tied') {
+            if (estMonthlyKwh >= 5000) {
+              state.phaseSupply = '3P';
               state.invType = 'Grid-Tied';
-              populateInverterDropdownAndPresets();
+              updateElectricalSupplyUI();
             }
             refreshAll(true);
           });
@@ -1493,9 +1680,10 @@
             $('inp-monthly-bill').value = state.monthlyBill;
             state.peakLoadKw = Math.max(1.5, Math.round(((state.monthlyKwhInput / 30) / 7.5) * 2) / 2);
             $('inp-peak-load').value = state.peakLoadKw;
-            if (state.monthlyKwhInput >= 9000 && state.invType !== 'Grid-Tied') {
+            if (state.monthlyKwhInput >= 5000) {
+              state.phaseSupply = '3P';
               state.invType = 'Grid-Tied';
-              populateInverterDropdownAndPresets();
+              updateElectricalSupplyUI();
             }
             refreshAll(true);
           });
@@ -1651,7 +1839,7 @@
 
         let baselineHeadline = '';
         if (state.mode === 'audit') {
-          baselineHeadline = `Audited Load: ${fmtNum(calc.monthlyKwh, 0)} kWh/mo (Implied Bill: ${fmtCurr(calc.effectiveBill)}/mo)`;
+          baselineHeadline = `Audited Load: ${fmtNum(calc.monthlyKwh, 0)} kWh/mo (Est. Bill: ${fmtCurr(calc.effectiveBill)}/mo)`;
         } else if (state.utilityBasis === 'kwh') {
           baselineHeadline = `Monthly Usage Basis: ${fmtNum(calc.monthlyKwh, 0)} kWh/mo (Est. Bill: ${fmtCurr(calc.effectiveBill)}/mo)`;
         } else {
@@ -1683,7 +1871,7 @@
             <div class="text-left sm:text-right text-xs space-y-1">
               <div><span class="text-slate-500">Proposal Ref:</span> <strong class="text-slate-900">${propRef}</strong></div>
               <div><span class="text-slate-500">Date Prepared:</span> <strong class="text-slate-900">${todayStr}</strong></div>
-              <div><span class="text-slate-500">Architecture:</span> <strong class="text-sky-700">Skyworth ${state.invType} System</strong></div>
+              <div><span class="text-slate-500">Electrical Supply:</span> <strong class="text-sky-700">${getElectricalSupplyLabel()}</strong></div>
             </div>
           </div>
 
@@ -1695,9 +1883,9 @@
               <div class="text-slate-600">${clientAddr}</div>
             </div>
             <div class="sm:text-right">
-              <span class="text-xs uppercase font-bold text-slate-400 block">Baseline Utility Profile</span>
+              <span class="text-xs uppercase font-bold text-slate-400 block">Baseline Utility &amp; Grid Profile</span>
               <div class="font-semibold text-slate-800 mt-0.5">${baselineHeadline}</div>
-              <div class="text-slate-500 text-xs">Tariff: ${fmtCurr(state.tariff)}/kWh • Irradiance: ${state.psh} PSH (${state.deratePct}% PR)</div>
+              <div class="text-slate-500 text-xs">${getElectricalShortBadge()} Grid • Tariff: ${fmtCurr(state.tariff)}/kWh • ${state.psh} PSH (${state.deratePct}% PR)</div>
             </div>
           </div>
 
@@ -1734,8 +1922,8 @@
                 <strong class="text-slate-900">${calc.panelSpec.model} (${state.panelWatt}W, ${calc.panelSpec.eff}% Eff)</strong>
               </div>
               <div>
-                <span class="text-slate-400 block">Inverter Model</span>
-                <strong class="text-slate-900">${state.invQty} × ${calc.invSpec.model} (${fmtNum(calc.totalInvKw, 1)} kW AC)</strong>
+                <span class="text-slate-400 block">Inverter &amp; Grid Tie</span>
+                <strong class="text-slate-900">${state.invQty} × ${calc.invSpec.model} (${fmtNum(calc.totalInvKw, 1)} kW • ${calc.invSpec.phase})</strong>
               </div>
               <div>
                 <span class="text-slate-400 block">Energy Storage Bank</span>
@@ -1822,6 +2010,7 @@
 
       // Main Reactive Refresh
       function refreshAll(rebuildBom = true) {
+        updateElectricalSupplyUI();
         const calc = computeSystem();
 
         // Derived Utility Card
@@ -1861,6 +2050,17 @@
           b.className = `battkwh-btn px-2 py-1.5 rounded-md text-[11px] font-bold border cursor-pointer transition ${active ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}`;
         });
 
+        // Show / Hide 3-Phase Voltage Matching Transformer Box
+        if (calc.xfmrInfo.needed) {
+          $('wrap-xfmr-option').classList.remove('hidden');
+          $('chk-include-xfmr').checked = state.includeXfmr;
+          $('xfmr-alert-text').textContent = calc.xfmrInfo.optionalDeltaNote
+            ? `3Ø 230V service with ${state.invQty}× 1Ø 230V SWH units: include ${calc.xfmrInfo.kva} kVA balancing/neutral transformer if site lacks 230V L-N Wye neutral.`
+            : `${calc.invSpec.model} is rated ${calc.invSpec.gridVolt}V 3Ø while client supply is ${state.threePhaseVolt}V 3Ø (${calc.xfmrInfo.dir} ${calc.xfmrInfo.kva} kVA).`;
+        } else {
+          $('wrap-xfmr-option').classList.add('hidden');
+        }
+
         // Recommendation Banner & Sync Badges
         const rec = state.recommended;
         const panelsMatch = state.panelQty === rec.panelQty;
@@ -1870,7 +2070,7 @@
           : (state.battModelId === rec.battModelId && calc.effBattQty === rec.battQty);
 
         const recInvModelName = rec.invModelId === 'CUSTOM'
-          ? `${rec.invUnitKw} kW Grid-Tied`
+          ? `${rec.invUnitKw} kW ${state.phaseSupply === '3P' ? '3Ø' : '1Ø'} Grid-Tied`
           : rec.invModelId;
         const recBattObj = SKYWORTH_BATTERIES.find((b) => b.id === rec.battModelId);
         const recBattText = state.invType === 'Grid-Tied'
@@ -1881,7 +2081,7 @@
           ? `${fmtNum(calc.monthlyKwh, 0)} kWh/mo (${fmtCurrWhole(calc.effectiveBill)}/mo)`
           : `${fmtCurr(calc.effectiveBill)}/mo (${fmtNum(calc.monthlyKwh, 0)} kWh/mo)`;
 
-        $('rec-summary-text').textContent = `For ${state.savingsGoalPct}% target on ${basisBannerDesc}: ${rec.panelQty} × ${calc.panelSpec.model} (${fmtNum(rec.reqPvKwp, 2)} kWp) • ${rec.invQty} × ${recInvModelName} • ${recBattText}`;
+        $('rec-summary-text').textContent = `For ${state.savingsGoalPct}% target on ${basisBannerDesc} [${getElectricalShortBadge()}]: ${rec.panelQty} × ${calc.panelSpec.model} (${fmtNum(rec.reqPvKwp, 2)} kWp) • ${rec.invQty} × ${recInvModelName} (${fmtNum(rec.invQty * rec.invUnitKw, 1)} kW AC) • ${recBattText}`;
 
         const allMatch = panelsMatch && invMatch && battMatch;
         $('badge-sync-status').textContent = allMatch
@@ -1906,13 +2106,13 @@
         `;
 
         $('hw-inv-stats').innerHTML = `
-          <div class="flex justify-between"><span>Nom / Max AC Output:</span><strong class="text-slate-900">${fmtNum(calc.totalInvKw, 1)} / ${fmtNum(calc.totalInvMaxAcKw, 1)} kW</strong></div>
-          <div class="flex justify-between"><span>Max PV Input / DC-AC:</span><strong class="${calc.pvKwp > calc.totalInvMaxPvKw ? 'text-rose-600' : 'text-emerald-700'}">${fmtNum(calc.totalInvMaxPvKw, 1)} kWp (${fmtNum(calc.dcAcRatio, 2)}×)</strong></div>
-          <div class="flex justify-between"><span>MPPT Window:</span><strong class="text-slate-700">${calc.invSpec.mppts * state.invQty} MPPT (${calc.invSpec.mpptRange})</strong></div>
+          <div class="flex justify-between"><span>Total AC Output:</span><strong class="text-slate-900">${fmtNum(calc.totalInvKw, 1)} kW (Max ${fmtNum(calc.totalInvMaxAcKw, 1)} kW)</strong></div>
+          <div class="flex justify-between"><span>Inverter AC Spec:</span><strong class="text-sky-700">${calc.invSpec.phase}</strong></div>
+          <div class="flex justify-between"><span>Max PV Input / MPPT:</span><strong class="${calc.pvKwp > calc.totalInvMaxPvKw ? 'text-rose-600' : 'text-emerald-700'}">${fmtNum(calc.totalInvMaxPvKw, 1)} kWp • ${calc.invSpec.mppts * state.invQty} MPPT</strong></div>
         `;
 
         $('hw-batt-stats').innerHTML = state.invType === 'Grid-Tied'
-          ? `<div class="text-slate-500 py-2 text-center">Grid-Tied SW-KTL selected — battery storage bypassed in calculation &amp; quotation.</div>`
+          ? `<div class="text-slate-500 py-2 text-center">Grid-Tied SW-KTL mode — battery storage bypassed in calculation &amp; quotation.</div>`
           : `
             <div class="flex justify-between"><span>Nominal / Usable:</span><strong class="text-slate-900">${fmtNum(calc.nominalBattKwh, 2)} / ${fmtNum(calc.usableBattKwh, 2)} kWh</strong></div>
             <div class="flex justify-between"><span>BMS Std / Max Draw:</span><strong class="text-slate-800">${fmtNum(calc.battStdDischgKw, 1)} / ${fmtNum(calc.battMaxDischgKw, 1)} kW</strong></div>
@@ -1948,19 +2148,54 @@
           </div>
         `;
 
-        // 4 Skyworth Datasheet Engineering Checks
+        // 4 Skyworth Engineering Diagnostics (including Phase & Voltage Compatibility!)
+        let phaseVoltOk = true;
+        let phaseVoltMsg = '';
+        if (state.phaseSupply === '1P' && calc.invSpec.phaseType === '3P') {
+          phaseVoltOk = false;
+          phaseVoltMsg = `3-Phase inverter (${calc.invSpec.model}) selected on a 1-Phase 230V client service. Switch client to 3Ø or select SWH 1Ø inverter.`;
+        } else if (state.phaseSupply === '3P' && calc.invSpec.phaseType === '1P') {
+          if (state.invQty % 3 === 0) {
+            phaseVoltOk = true;
+            phaseVoltMsg = `${state.invQty}× 1Ø SWH units balanced across L1/L2/L3 (${state.invQty / 3} per phase) on ${getElectricalShortBadge()} supply.`;
+          } else {
+            phaseVoltOk = false;
+            phaseVoltMsg = `${state.invQty}× 1Ø SWH unit(s) on 3Ø supply creates phase unbalance — use 3× SWH units or a 3Ø SW-KTL inverter.`;
+          }
+        } else if (state.phaseSupply === '3P' && calc.invSpec.phaseType === '3P') {
+          if (calc.invSpec.gridVolt === state.threePhaseVolt) {
+            phaseVoltOk = true;
+            phaseVoltMsg = `Native ${getElectricalShortBadge()} match (${calc.invSpec.model} rated ${calc.invSpec.phase}) — no step transformer needed.`;
+          } else if (state.includeXfmr) {
+            phaseVoltOk = true;
+            phaseVoltMsg = `${calc.invSpec.gridVolt}V inverter matched to ${state.threePhaseVolt}V 3Ø grid via ${calc.xfmrInfo.kva} kVA transformer in BOM.`;
+          } else {
+            phaseVoltOk = false;
+            phaseVoltMsg = `Voltage mismatch: ${calc.invSpec.model} is ${calc.invSpec.gridVolt}V 3Ø on a ${state.threePhaseVolt}V 3Ø grid (enable transformer or pick ${state.threePhaseVolt === 230 ? 'SW075KTL-T1-L-G2' : '400V SW-KTL'}).`;
+          }
+        } else {
+          phaseVoltOk = true;
+          phaseVoltMsg = `Native 1Ø 230V match (${calc.invSpec.model} rated 220/230/240V L/N/PE).`;
+        }
+
         const pvInputOk = calc.pvKwp <= calc.totalInvMaxPvKw && calc.dcAcRatio >= 0.75;
         const stringCapacityMax = calc.totalMaxStrings * calc.maxPanelsPerString;
         const stringFitOk = state.panelQty >= calc.minPanelsPerString && state.panelQty <= stringCapacityMax;
-        const invLoadOk = state.invType === 'Grid-Tied' || (calc.totalInvMaxAcKw >= calc.peakLoadKw && calc.totalInvSurgeKva >= calc.peakSurgeKw);
-        const parallelOk = calc.effBattQty <= calc.battSpec.maxParallel;
-        const bmsOk = state.invType === 'Grid-Tied' || calc.effBattQty === 0 || (calc.effectiveBackupDischgKw >= calc.criticalLoadKw && parallelOk);
+        const parallelLimit = calc.battSpec.maxParallel * Math.max(1, state.invQty);
+        const parallelOk = calc.effBattQty <= parallelLimit;
+        const bmsOrAcOk = state.invType === 'Grid-Tied'
+          ? (calc.totalInvMaxAcKw >= calc.peakLoadKw * 0.7)
+          : ((calc.effBattQty === 0 || (calc.effectiveBackupDischgKw >= calc.criticalLoadKw && parallelOk)) && calc.totalInvSurgeKva >= calc.peakSurgeKw);
 
         const badge = (ok, passTxt, warnTxt) => ok
           ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">${passTxt}</span>`
           : `<span class="text-[11px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">${warnTxt}</span>`;
 
         $('diagnostics-grid').innerHTML = `
+          <div class="rounded-xl border border-slate-200 p-3 text-xs space-y-1">
+            <div class="flex items-center justify-between"><strong class="text-slate-700">Phase &amp; Grid Voltage</strong>${badge(phaseVoltOk, 'Matched', 'Mismatch')}</div>
+            <p class="text-slate-500">${phaseVoltMsg}</p>
+          </div>
           <div class="rounded-xl border border-slate-200 p-3 text-xs space-y-1">
             <div class="flex items-center justify-between"><strong class="text-slate-700">PV Input vs. Datasheet</strong>${badge(pvInputOk, 'Within Spec', 'Check PV kWp')}</div>
             <p class="text-slate-500">${fmtNum(calc.pvKwp, 2)} kWp array vs. ${fmtNum(calc.totalInvMaxPvKw, 1)} kWp max DC rating (${fmtNum(calc.dcAcRatio, 2)} DC/AC).</p>
@@ -1970,12 +2205,8 @@
             <p class="text-slate-500">${calc.minPanelsPerString}–${calc.maxPanelsPerString} panels/string (@ ${calc.invSpec.maxDcV}V max, up to ${calc.totalMaxStrings} strings total).</p>
           </div>
           <div class="rounded-xl border border-slate-200 p-3 text-xs space-y-1">
-            <div class="flex items-center justify-between"><strong class="text-slate-700">AC &amp; 10s Surge Headroom</strong>${badge(invLoadOk, 'Pass', 'Undersized')}</div>
-            <p class="text-slate-500">${state.invType === 'Grid-Tied' ? calc.invSpec.phase : fmtNum(calc.totalInvMaxAcKw, 1) + ' kW max AC (' + fmtNum(calc.totalInvSurgeKva, 1) + ' kVA 10s backup) vs. ' + fmtNum(calc.peakSurgeKw, 1) + ' kW surge.'}</p>
-          </div>
-          <div class="rounded-xl border border-slate-200 p-3 text-xs space-y-1">
-            <div class="flex items-center justify-between"><strong class="text-slate-700">SWR Battery BMS &amp; Parallel</strong>${badge(bmsOk, 'Safe', parallelOk ? 'High Draw' : '>16 Units')}</div>
-            <p class="text-slate-500">${state.invType === 'Grid-Tied' ? 'N/A for Grid-Tied SW-KTL.' : fmtNum(calc.effectiveBackupDischgKw, 1) + ' kW max discharge vs. ' + fmtNum(calc.criticalLoadKw, 1) + ' kW critical (' + calc.effBattQty + '/16 parallel).'}</p>
+            <div class="flex items-center justify-between"><strong class="text-slate-700">${state.invType === 'Grid-Tied' ? 'C&I AC Capacity' : 'Backup BMS & Surge'}</strong>${badge(bmsOrAcOk, 'Pass', 'Check Load')}</div>
+            <p class="text-slate-500">${state.invType === 'Grid-Tied' ? fmtNum(calc.totalInvKw, 1) + ' kW nom / ' + fmtNum(calc.totalInvMaxAcKw, 1) + ' kW max AC output.' : fmtNum(calc.effectiveBackupDischgKw, 1) + ' kW BMS discharge & ' + fmtNum(calc.totalInvSurgeKva, 1) + ' kVA 10s surge.'}</p>
           </div>
         `;
 
@@ -1985,7 +2216,7 @@
         $('financial-summary-cards').innerHTML = `
           <div class="col-span-2 bg-slate-900 text-white rounded-2xl p-4 flex items-center justify-between">
             <div>
-              <span class="text-xs uppercase tracking-wider text-sky-400 font-bold block">Net Turnkey Quotation</span>
+              <span class="text-xs uppercase tracking-wider text-sky-400 font-bold block">Net Turnkey Quotation (${getElectricalShortBadge()})</span>
               <span class="text-2xl sm:text-3xl font-extrabold">${fmtCurr(calc.netContractPrice)}</span>
             </div>
             <div class="text-right text-xs text-slate-300">
@@ -2015,6 +2246,7 @@
       function applyRecommendedSystem() {
         const rec = state.recommended;
         state.panelQty = rec.panelQty;
+        state.invType = rec.invType;
         state.invModelId = rec.invModelId;
         state.invUnitKw = rec.invUnitKw;
         state.invQty = rec.invQty;
@@ -2037,6 +2269,7 @@
 
         state.customUnitPrices.inverter = null;
         state.customUnitPrices.battery = null;
+        state.customUnitPrices.transformer = null;
 
         refreshAll(true);
       }
@@ -2064,6 +2297,60 @@
         $('btn-print').addEventListener('click', () => {
           refreshAll(false);
           window.print();
+        });
+
+        // Client Electrical Phase & Voltage Controls
+        $('btn-phase-1p').addEventListener('click', () => {
+          state.phaseSupply = '1P';
+          // If currently on a 3-Phase SW-KTL inverter, switch cleanly to recommended 1-Phase SWH setup
+          const curInv = getActiveInverterSpec();
+          if (curInv.phaseType === '3P') {
+            state.invType = 'Hybrid';
+            state.invModelId = 'SWH8000L-S1-G2';
+            state.invUnitKw = 8.0;
+            state.invQty = 1;
+            if (state.battQty === 0) state.battQty = 1;
+            $('sel-inv-model').value = state.invModelId;
+            $('inp-inv-kw').value = state.invUnitKw;
+            $('inp-inv-qty').value = state.invQty;
+            $('inp-batt-qty').value = state.battQty;
+          }
+          state.customUnitPrices.bos = null;
+          state.customUnitPrices.labor = null;
+          refreshAll(true);
+        });
+
+        $('btn-phase-3p').addEventListener('click', () => {
+          state.phaseSupply = '3P';
+          // Default to 3-Phase SW-KTL Grid-Tied if single 1Ø unit was active so user immediately sees 3-Phase sizing
+          if (state.invType === 'Grid-Tied' || state.invQty === 1) {
+            state.invType = 'Grid-Tied';
+            state.battQty = 0;
+            $('inp-batt-qty').value = 0;
+            refreshAll(true);
+            applyRecommendedSystem();
+            return;
+          }
+          state.customUnitPrices.bos = null;
+          state.customUnitPrices.labor = null;
+          refreshAll(true);
+        });
+
+        $('btn-3p-230').addEventListener('click', () => {
+          state.threePhaseVolt = 230;
+          state.customUnitPrices.transformer = null;
+          refreshAll(true);
+        });
+
+        $('btn-3p-400').addEventListener('click', () => {
+          state.threePhaseVolt = 400;
+          state.customUnitPrices.transformer = null;
+          refreshAll(true);
+        });
+
+        $('chk-include-xfmr').addEventListener('change', (e) => {
+          state.includeXfmr = e.target.checked;
+          refreshAll(true);
         });
 
         // Currency change
@@ -2101,14 +2388,14 @@
           if (e.target.value !== 'custom') {
             state.psh = parseFloat(e.target.value);
             $('inp-psh').value = state.psh;
-            $('lbl-psh').textContent = `${state.psh.toFixed(1)} hrs/day`;
+            $('lbl-psh').textContent = `${state.psh.toFixed(1)} h`;
             refreshAll(true);
           }
         });
         $('inp-psh').addEventListener('input', (e) => {
           state.psh = parseFloat(e.target.value);
           $('sel-psh-preset').value = 'custom';
-          $('lbl-psh').textContent = `${state.psh.toFixed(1)} hrs/day`;
+          $('lbl-psh').textContent = `${state.psh.toFixed(1)} h`;
           refreshAll(true);
         });
         $('inp-derate').addEventListener('input', (e) => {
@@ -2236,46 +2523,72 @@
             if (state.invType === 'Grid-Tied') {
               state.battQty = 0;
               $('inp-batt-qty').value = 0;
-            } else if (state.battQty === 0) {
-              state.battQty = 1;
-              $('inp-batt-qty').value = 1;
+              if (state.phaseSupply === '3P' && getActiveInverterSpec().phaseType === '1P') {
+                const def3p = state.threePhaseVolt === 230 ? 'SW075KTL-T1-L-G2' : 'SW030KTL-T1-G2';
+                selectSkyworthInverterById(def3p);
+                return;
+              }
+            } else {
+              if (state.battQty === 0) {
+                state.battQty = 1;
+                $('inp-batt-qty').value = 1;
+              }
+              // If switching to Hybrid from a 3Ø SW-KTL on-grid unit, switch to SWH (3x for 3Ø or 1x for 1Ø)
+              if (getActiveInverterSpec().cat === 'grid') {
+                state.invModelId = 'SWH012KL-S1-G2';
+                state.invUnitKw = 12.0;
+                state.invQty = state.phaseSupply === '3P' ? 3 : 1;
+                $('sel-inv-model').value = state.invModelId;
+                $('inp-inv-kw').value = state.invUnitKw;
+                $('inp-inv-qty').value = state.invQty;
+              }
             }
-            populateInverterDropdownAndPresets();
             state.customUnitPrices.inverter = null;
+            state.customUnitPrices.transformer = null;
             refreshAll(true);
           });
         });
+
         $('sel-inv-model').addEventListener('change', (e) => {
-          state.invModelId = e.target.value;
-          const found = getActiveInverterCatalog().find((i) => i.id === state.invModelId);
-          if (found) {
-            state.invUnitKw = found.kw;
-            $('inp-inv-kw').value = found.kw;
+          if (e.target.value === 'CUSTOM') {
+            state.invModelId = 'CUSTOM';
+            state.customUnitPrices.inverter = null;
+            refreshAll(true);
+          } else {
+            selectSkyworthInverterById(e.target.value);
           }
-          state.customUnitPrices.inverter = null;
-          refreshAll(true);
         });
+
         $('inp-inv-kw').addEventListener('input', (e) => {
           const kw = Math.max(0.5, parseFloat(e.target.value) || 0.5);
           state.invUnitKw = kw;
-          const exact = getActiveInverterCatalog().find((i) => Math.abs(i.kw - kw) < 0.01);
-          state.invModelId = exact ? exact.id : 'CUSTOM';
-          $('sel-inv-model').value = state.invModelId;
+          const exact = ALL_SKYWORTH_INVERTERS.find((i) => Math.abs(i.kw - kw) < 0.01);
+          if (exact) {
+            selectSkyworthInverterById(exact.id);
+            return;
+          }
+          state.invModelId = 'CUSTOM';
+          $('sel-inv-model').value = 'CUSTOM';
           state.customUnitPrices.inverter = null;
+          state.customUnitPrices.transformer = null;
           refreshAll(true);
         });
+
         $('btn-inv-dec').addEventListener('click', () => {
           state.invQty = Math.max(1, state.invQty - 1);
           $('inp-inv-qty').value = state.invQty;
+          state.customUnitPrices.transformer = null;
           refreshAll(true);
         });
         $('btn-inv-inc').addEventListener('click', () => {
           state.invQty += 1;
           $('inp-inv-qty').value = state.invQty;
+          state.customUnitPrices.transformer = null;
           refreshAll(true);
         });
         $('inp-inv-qty').addEventListener('input', (e) => {
           state.invQty = Math.max(1, parseInt(e.target.value, 10) || 1);
+          state.customUnitPrices.transformer = null;
           refreshAll(true);
         });
 
@@ -2296,7 +2609,14 @@
             if (found) {
               if (state.invType === 'Grid-Tied') {
                 state.invType = 'Hybrid';
-                populateInverterDropdownAndPresets();
+                if (getActiveInverterSpec().cat === 'grid') {
+                  state.invModelId = 'SWH012KL-S1-G2';
+                  state.invUnitKw = 12.0;
+                  state.invQty = state.phaseSupply === '3P' ? 3 : 1;
+                  $('sel-inv-model').value = state.invModelId;
+                  $('inp-inv-kw').value = state.invUnitKw;
+                  $('inp-inv-qty').value = state.invQty;
+                }
                 if (state.battQty === 0) {
                   state.battQty = 1;
                   $('inp-batt-qty').value = 1;
@@ -2328,7 +2648,14 @@
         $('btn-batt-inc').addEventListener('click', () => {
           if (state.invType === 'Grid-Tied') {
             state.invType = 'Hybrid';
-            populateInverterDropdownAndPresets();
+            if (getActiveInverterSpec().cat === 'grid') {
+              state.invModelId = 'SWH012KL-S1-G2';
+              state.invUnitKw = 12.0;
+              state.invQty = state.phaseSupply === '3P' ? 3 : 1;
+              $('sel-inv-model').value = state.invModelId;
+              $('inp-inv-kw').value = state.invUnitKw;
+              $('inp-inv-qty').value = state.invQty;
+            }
           }
           state.battQty += 1;
           $('inp-batt-qty').value = state.battQty;
@@ -2360,7 +2687,7 @@
 
       // Initialize Application
       populatePanelDropdown();
-      populateInverterDropdownAndPresets();
+      populateFullInverterCatalogUI();
       populateBatteryDropdown();
       renderBillPresets();
       renderKwhPresets();
